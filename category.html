@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Category — ANSH KUMAR</title>
+    <meta
+      name="description"
+      content="Dynamic portfolio category gallery generated from folder contents."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="category">
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <header class="site-header" id="siteHeader"></header>
+
+    <main id="mainContent">
+      <section class="category-hero">
+        <div class="category-hero-bg" data-parallax="0.18" aria-hidden="true">
+          <img id="catBannerImg" src="" alt="" />
+        </div>
+        <div class="container category-hero-content">
+          <span class="eyebrow hero-reveal" id="catEyebrow">Portfolio Folder</span>
+          <h1 class="category-title-lg hero-reveal hero-reveal-delay-1" id="catTitle">Category</h1>
+          <p class="section-sub hero-reveal hero-reveal-delay-2" id="catDesc"></p>
+        </div>
+      </section>
+
+      <section class="section" style="border-bottom: none">
+        <div class="container">
+          <div id="livePrototypesWrap" style="display: none"></div>
+
+          <div class="filter-bar">
+            <div class="filter-pills" id="filterPills" role="group" aria-label="Filter projects"></div>
+            <div class="font-mono" id="catCountLabel" style="font-size: 0.78rem; color: var(--text-muted)"></div>
+          </div>
+
+          <div class="masonry-gallery" id="categoryGallery"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter"></footer>
+
+    <script src="js/portfolio-data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/experience-addons.js"></script>
+    <script src="js/bot-widget.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1116 @@
+/* ==========================================================================
+   REDMAGIC OFFICIAL PRODUCT DETAIL PAGES STYLESHEET
+   Matches REDMAGIC reference aesthetic: Pure black, dark charcoal, red accents,
+   futuristic typography, sleek borders, spacious responsive layouts.
+   ========================================================================== */
+
+:root {
+    --rm-pure-black: #000000;
+    --rm-dark-charcoal: #0e0e0e;
+    --rm-card-bg: #151515;
+    --rm-card-hover: #1c1c1c;
+    --rm-border-subtle: rgba(255, 255, 255, 0.08);
+    --rm-border-light: rgba(255, 255, 255, 0.14);
+    --rm-red-accent: #ff003c;
+    --rm-red-hover: #e00035;
+    --rm-red-glow: rgba(255, 0, 60, 0.25);
+    --rm-text-primary: #ffffff;
+    --rm-text-secondary: #999999;
+    --rm-text-muted: #6e6e73;
+    --rm-font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --rm-font-heading: 'Rajdhani', sans-serif;
+    --rm-font-display: 'Orbitron', sans-serif;
+}
+
+body.rm-product-page {
+    background-color: var(--rm-pure-black) !important;
+    color: var(--rm-text-primary) !important;
+    font-family: var(--rm-font-sans) !important;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   STICKY SUBNAV (Overview | Features | Specifications | FAQs | Buy Now)
+   -------------------------------------------------------------------------- */
+.rm-subnav-bar {
+    position: sticky;
+    top: 72px;
+    z-index: 1010;
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rm-border-subtle);
+    transition: all 0.3s ease;
+}
+
+.rm-subnav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+}
+
+.rm-subnav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rm-subnav-link {
+    color: var(--rm-text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.rm-subnav-link:hover,
+.rm-subnav-link.active {
+    color: var(--rm-text-primary);
+}
+
+.rm-subnav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--rm-red-accent);
+}
+
+.rm-subnav-cta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.rm-subnav-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--rm-text-primary);
+}
+
+.rm-subnav-price {
+    font-family: var(--rm-font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--rm-text-primary);
+}
+
+.rm-btn-subnav-buy {
+    background-color: var(--rm-red-accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 0.45rem 1.25rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.rm-btn-subnav-buy:hover {
+    background-color: var(--rm-red-hover);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 2: PRODUCT HERO / PURCHASE SECTION
+   -------------------------------------------------------------------------- */
+.rm-hero-purchase-section {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    background-color: var(--rm-pure-black);
+}
+
+.rm-hero-gallery-wrap {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.rm-thumb-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.rm-thumb-btn {
+    width: 76px;
+    height: 76px;
+    border-radius: 6px;
+    border: 1px solid var(--rm-border-subtle);
+    background-color: #0d0d0d;
+    padding: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rm-thumb-btn img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.rm-thumb-btn:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.rm-thumb-btn.active {
+    border-color: var(--rm-red-accent);
+    background-color: #141414;
+    box-shadow: 0 0 12px var(--rm-red-glow);
+}
+
+.rm-stage-main-wrap {
+    flex-grow: 1;
+    background-color: #0b0b0b;
+    border-radius: 8px;
+    border: 1px solid var(--rm-border-subtle);
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem;
+}
+
+.rm-stage-main-img {
+    max-width: 90%;
+    max-height: 480px;
+    object-fit: contain;
+    transition: opacity 0.28s ease, transform 0.35s ease;
+}
+
+.rm-stage-badge-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(8px);
+}
+
+/* Hero Purchase Panel (Right side) */
+.rm-product-info-panel {
+    padding-left: 1.5rem;
+}
+
+.rm-product-brand-kicker {
+    font-family: var(--rm-font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--rm-red-accent);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.rm-product-main-title {
+    font-family: var(--rm-font-sans);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+}
+
+.rm-product-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.rm-stars-yellow {
+    color: #ffb703;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.rm-rating-score {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.rm-rating-count {
+    color: var(--rm-text-muted);
+    font-size: 0.85rem;
+}
+
+.rm-product-price-row {
+    margin-bottom: 1.5rem;
+}
+
+.rm-product-price {
+    font-family: var(--rm-font-heading);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.rm-product-bullets-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    border-top: 1px solid var(--rm-border-subtle);
+    border-bottom: 1px solid var(--rm-border-subtle);
+    padding: 1.25rem 0;
+}
+
+.rm-product-bullet-item {
+    color: #bab7b7;
+    font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.rm-product-bullet-item i {
+    color: var(--rm-red-accent);
+    font-size: 0.75rem;
+}
+
+/* Variant Selector Pills */
+.rm-option-group {
+    margin-bottom: 1.25rem;
+}
+
+.rm-option-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--rm-text-secondary);
+    margin-bottom: 0.6rem;
+}
+
+.rm-pill-selector-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.rm-choice-pill {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid var(--rm-border-subtle);
+    background-color: #111;
+    color: #ddd;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rm-choice-pill.active {
+    border-color: var(--rm-red-accent);
+    background-color: rgba(255, 0, 60, 0.08);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Quantity & Action Buttons */
+.rm-purchase-action-row {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.rm-quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--rm-border-light);
+    border-radius: 4px;
+    background: #0d0d0d;
+    height: 46px;
+    margin-bottom: 1rem;
+}
+
+.rm-qty-btn {
+    width: 44px;
+    height: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.rm-qty-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.rm-qty-display {
+    width: 48px;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+.rm-btn-grid-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.rm-btn-cart-outline {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    height: 48px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.rm-btn-cart-outline:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+.rm-btn-buy-solid {
+    background-color: var(--rm-red-accent);
+    color: #ffffff;
+    border: 1px solid var(--rm-red-accent);
+    border-radius: 4px;
+    height: 48px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rm-btn-buy-solid:hover {
+    background-color: var(--rm-red-hover);
+    border-color: var(--rm-red-hover);
+    color: #fff;
+}
+
+/* Shipping / Trust Perks */
+.rm-trust-perks-list {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rm-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.rm-trust-perk-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--rm-text-secondary);
+}
+
+.rm-trust-perk-item i {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.rm-payment-badge-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    opacity: 0.8;
+}
+
+.rm-payment-badge-icons img {
+    height: 22px;
+    object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 3: PRODUCT INTRODUCTION (Centered Hero Header)
+   -------------------------------------------------------------------------- */
+.rm-intro-section {
+    padding: 90px 0 60px;
+    background-color: var(--rm-pure-black);
+    text-align: center;
+}
+
+.rm-intro-badge {
+    display: inline-block;
+    color: var(--rm-red-accent);
+    font-family: var(--rm-font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.rm-intro-title {
+    font-family: var(--rm-font-sans);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.rm-intro-subtitle {
+    font-size: 1.15rem;
+    color: var(--rm-text-secondary);
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 4: PREMIUM PRODUCT FEATURE GRID / BENTO GRID
+   -------------------------------------------------------------------------- */
+.rm-bento-grid-section {
+    padding: 40px 0 80px;
+    background-color: var(--rm-pure-black);
+}
+
+.rm-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.rm-bento-card {
+    background-color: var(--rm-card-bg);
+    border: 1px solid var(--rm-border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.rm-bento-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.rm-bento-card.col-span-2 {
+    grid-column: span 2;
+}
+
+.rm-bento-card.col-span-3 {
+    grid-column: span 3;
+}
+
+.rm-bento-card.row-span-2 {
+    grid-row: span 2;
+}
+
+.rm-bento-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+}
+
+.rm-bento-card-desc {
+    font-size: 0.86rem;
+    color: var(--rm-text-secondary);
+    line-height: 1.45;
+}
+
+.rm-bento-card-img {
+    margin-top: 1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rm-bento-card-img img {
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Alternating Feature Rows */
+.rm-feature-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.rm-feature-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.rm-feature-img-col {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #0d0d0d;
+    border: 1px solid var(--rm-border-subtle);
+}
+
+.rm-feature-img-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.rm-feature-img-col:hover img {
+    transform: scale(1.02);
+}
+
+.rm-feature-text-col {
+    flex: 1;
+    padding: 3rem;
+}
+
+.rm-feature-eyebrow {
+    color: var(--rm-red-accent);
+    font-family: var(--rm-font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.rm-feature-title {
+    font-family: var(--rm-font-sans);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.rm-feature-desc {
+    font-size: 1rem;
+    color: #a0a0a0;
+    line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 5: MAIN PRODUCT TECHNOLOGY (Cinematic Section)
+   -------------------------------------------------------------------------- */
+.rm-cinematic-section {
+    background-color: #070707;
+    border-top: 1px solid var(--rm-border-subtle);
+    border-bottom: 1px solid var(--rm-border-subtle);
+    padding: 90px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.rm-cinematic-title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.8rem;
+}
+
+.rm-cinematic-subtitle {
+    font-size: 1.05rem;
+    color: var(--rm-text-secondary);
+    max-width: 800px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+}
+
+.rm-cinematic-media-wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rm-border-subtle);
+}
+
+.rm-cinematic-media-wrap img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.rm-tech-badges-row {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.rm-tech-badge-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: #d1d1d6;
+    font-family: var(--rm-font-heading);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.rm-tech-badge-item i {
+    color: var(--rm-red-accent);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 6: PRODUCT BENEFITS (Benchmarks, speed cards, multi-device cards)
+   -------------------------------------------------------------------------- */
+.rm-benefits-section {
+    padding: 70px 0;
+    background-color: var(--rm-pure-black);
+}
+
+.rm-benchmark-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.rm-benchmark-card {
+    background-color: var(--rm-card-bg);
+    border: 1px solid var(--rm-border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rm-benchmark-card img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 7: SPECIFICATIONS (2-Column Clean Table)
+   -------------------------------------------------------------------------- */
+.rm-specs-section {
+    padding: 80px 0;
+    background-color: var(--rm-pure-black);
+}
+
+.rm-specs-heading {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.rm-specs-table-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.rm-specs-row {
+    display: flex;
+    border-bottom: 1px solid var(--rm-border-subtle);
+    padding: 1.25rem 0;
+}
+
+.rm-specs-row:first-child {
+    border-top: 1px solid var(--rm-border-subtle);
+}
+
+.rm-specs-key {
+    width: 35%;
+    font-weight: 600;
+    color: var(--rm-text-secondary);
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+.rm-specs-val {
+    width: 65%;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 8: FAQ ACCORDION
+   -------------------------------------------------------------------------- */
+.rm-faq-section {
+    padding: 80px 0 100px;
+    background-color: var(--rm-pure-black);
+}
+
+.rm-faq-heading {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.rm-faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.rm-faq-item {
+    border-bottom: 1px solid var(--rm-border-subtle);
+}
+
+.rm-faq-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1.4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.rm-faq-header:hover {
+    color: var(--rm-red-accent);
+}
+
+.rm-faq-icon {
+    font-size: 1.2rem;
+    color: var(--rm-text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.rm-faq-item.active .rm-faq-icon {
+    transform: rotate(45deg);
+    color: var(--rm-red-accent);
+}
+
+.rm-faq-collapse {
+    display: none;
+    padding-bottom: 1.4rem;
+    color: #b0b0b0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.rm-faq-item.active .rm-faq-collapse {
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 9: AUTHENTIC REDMAGIC FOOTER
+   -------------------------------------------------------------------------- */
+.rm-official-footer {
+    background-color: #0a0a0a;
+    border-top: 1px solid var(--rm-border-subtle);
+    padding: 80px 0 40px;
+    color: #888888;
+}
+
+.rm-newsletter-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--rm-border-subtle);
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.rm-newsletter-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.3rem;
+}
+
+.rm-newsletter-sub {
+    font-size: 0.88rem;
+    color: #888888;
+}
+
+.rm-newsletter-form {
+    display: flex;
+    width: 420px;
+    max-width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 6px;
+}
+
+.rm-newsletter-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.rm-newsletter-input::placeholder {
+    color: #666;
+}
+
+.rm-newsletter-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.rm-newsletter-btn:hover {
+    color: var(--rm-red-accent);
+    transform: translateX(4px);
+}
+
+.rm-footer-cols-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.5rem;
+    margin-bottom: 60px;
+}
+
+.rm-footer-col-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 1.2rem;
+}
+
+.rm-footer-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.rm-footer-links-list a {
+    color: #888888;
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: color 0.2s ease;
+}
+
+.rm-footer-links-list a:hover {
+    color: #ffffff;
+}
+
+.rm-footer-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 30px;
+    border-top: 1px solid var(--rm-border-subtle);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.rm-footer-social-icons {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 1.15rem;
+}
+
+.rm-footer-social-icons a {
+    color: #888888;
+    transition: color 0.2s;
+}
+
+.rm-footer-social-icons a:hover {
+    color: var(--rm-red-accent);
+}
+
+.rm-footer-payment-methods {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.rm-footer-payment-methods span {
+    display: inline-block;
+    padding: 3px 8px;
+    background: #181818;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    color: #ccc;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rm-footer-copyright {
+    font-size: 0.82rem;
+    color: #666666;
+    width: 100%;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991px) {
+    .rm-hero-purchase-section {
+        padding-top: 80px;
+    }
+
+    .rm-hero-gallery-wrap {
+        flex-direction: column-reverse;
+    }
+
+    .rm-thumb-strip {
+        flex-direction: row;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+
+    .rm-stage-main-wrap {
+        width: 100%;
+        min-height: 380px;
+        padding: 1.5rem;
+    }
+
+    .rm-product-info-panel {
+        padding-left: 0;
+        margin-top: 2rem;
+    }
+
+    .rm-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rm-bento-card.col-span-2,
+    .rm-bento-card.col-span-3 {
+        grid-column: span 2;
+    }
+
+    .rm-feature-row {
+        flex-direction: column !important;
+        margin-bottom: 3.5rem;
+    }
+
+    .rm-feature-text-col {
+        padding: 2rem 0 0 0;
+    }
+
+    .rm-footer-cols-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .rm-subnav-bar {
+        top: 60px;
+    }
+
+    .rm-subnav-title,
+    .rm-subnav-price {
+        display: none;
+    }
+
+    .rm-benchmark-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .rm-product-main-title {
+        font-size: 1.6rem;
+    }
+
+    .rm-intro-title {
+        font-size: 1.8rem;
+    }
+
+    .rm-cinematic-title {
+        font-size: 1.7rem;
+    }
+
+    .rm-feature-title {
+        font-size: 1.5rem;
+    }
+
+    .rm-specs-heading,
+    .rm-faq-heading {
+        font-size: 1.7rem;
+    }
+
+    .rm-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rm-bento-card.col-span-2,
+    .rm-bento-card.col-span-3 {
+        grid-column: span 1;
+    }
+
+    .rm-btn-grid-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .rm-footer-cols-row {
+        grid-template-columns: 1fr;
+    }
+
+    .rm-specs-row {
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .rm-specs-key {
+        width: 100%;
+    }
+
+    .rm-specs-val {
+        width: 100%;
+    }
+}

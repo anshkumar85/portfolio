@@ -1,0 +1,3306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDMAGIC | Phone Details</title>
+    <meta name="description" content="Explore full specifications, features, and pricing of REDMAGIC gaming phones.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="red.css">
+    <style>
+        :root {
+            --rm-red: #ff1725;
+            --rm-red-dark: #b80d17;
+            --rm-red-glow: rgba(255, 23, 37, .35);
+            --rm-cyan: #00f0ff;
+            --rm-cyan-glow: rgba(0, 240, 255, .3);
+            --rm-bg-dark: #080a0f;
+            --rm-card-bg: linear-gradient(180deg, #131824 0%, #0b0f17 100%);
+            --rm-card-border: rgba(255, 255, 255, .08);
+            --rm-text-muted: #8e9bb0
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--rm-header-height, 84px); 
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        body {
+            background: #080a0f;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            font-family: 'Space Grotesk', sans-serif;
+            padding-top: 0;
+            margin: 0;
+        }
+
+        /* HERO */
+        .phone-hero {
+            min-height: 100vh;
+            padding-top: 74px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 70% 50%, rgba(255, 23, 37, .08) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(0, 240, 255, .05) 0%, transparent 50%), linear-gradient(180deg, #0d1118 0%, #080a0f 100%);
+        }
+
+        .phone-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, .015) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            animation: gridPulse 8s ease-in-out infinite
+        }
+
+        @keyframes gridPulse {
+
+            0%,
+            100% {
+                opacity: .5
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .phone-hero::after {
+            content: "";
+            position: absolute;
+            top: 80px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--rm-red) 40%, var(--rm-red) 60%, transparent 100%);
+            opacity: .3
+        }
+
+        .phone-img-hero-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+            max-height: 520px;
+            width: 100%;
+            padding: 10px
+        }
+
+        .phone-img-hero-wrap::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 23, 37, .15) 0%, transparent 70%);
+            animation: glowPulse 4s ease-in-out infinite
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: .8
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1
+            }
+        }
+
+        .phone-img-hero {
+            position: relative;
+            max-height: 480px;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(255, 23, 37, .35)) drop-shadow(0 10px 20px rgba(0, 0, 0, .9));
+            z-index: 2;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+            will-change: transform, filter;
+            animation: cyberFloatPhone 6s ease-in-out infinite;
+        }
+
+        /* CONTENT */
+        /* FLOATING FIXED BACK BUTTON (TOP RIGHT, JUST BELOW FIXED NAVBAR) */
+        .floating-fixed-back-btn {
+            position: fixed;
+            top: 74px;
+            right: clamp(14px, 2.5vw, 28px);
+            z-index: 1045;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(10, 14, 22, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 23, 37, 0.4);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 7px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 23, 37, 0.25);
+            transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .floating-fixed-back-btn:hover {
+            background: var(--rm-red);
+            border-color: #ff1725;
+            color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 23, 37, 0.75), 0 6px 20px rgba(0, 0, 0, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .floating-fixed-back-btn i {
+            font-size: 1rem;
+            transition: transform 0.25s ease;
+        }
+
+        .floating-fixed-back-btn:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Adjust smoothly when fixed navbar compacts on scroll */
+        .rm-header-sticky.scrolled ~ .floating-fixed-back-btn {
+            top: 64px;
+        }
+
+        @media (max-width: 576px) {
+            .floating-fixed-back-btn {
+                top: 70px;
+                padding: 6px 14px;
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+            }
+
+            .rm-header-sticky.scrolled ~ .floating-fixed-back-btn {
+                top: 60px;
+            }
+        }
+
+        .hero-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem
+        }
+
+        .hero-series-badge {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--rm-red);
+            background: rgba(255, 23, 37, .1);
+            border: 1px solid rgba(255, 23, 37, .35);
+            padding: 5px 14px;
+            border-radius: 20px;
+            text-transform: uppercase
+        }
+
+        .hero-edition-badge {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #00f0ff;
+            background: rgba(0, 240, 255, .08);
+            border: 1px solid rgba(0, 240, 255, .3);
+            padding: 5px 14px;
+            border-radius: 20px;
+            text-transform: uppercase
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 0%, #e2e8f0 50%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: .5rem
+        }
+
+        .hero-variant {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.15rem;
+            color: var(--rm-text-muted);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem
+        }
+
+        .hero-tagline {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 2rem
+        }
+
+        .price-display {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 2rem
+        }
+
+        .price-label {
+            font-size: .8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .price-old {
+            font-size: 1.1rem;
+            color: #475569;
+            text-decoration: line-through
+        }
+
+        .price-current {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem
+        }
+
+        .btn-buy-now {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--rm-red) 0%, var(--rm-red-dark) 100%);
+            border: none;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+            padding: 14px 36px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all .3s ease;
+            box-shadow: 0 6px 25px rgba(255, 23, 37, .4);
+            text-decoration: none
+        }
+
+        .btn-buy-now:hover {
+            background: linear-gradient(135deg, #ff3340 0%, #d80e1a 100%);
+            box-shadow: 0 10px 35px rgba(255, 23, 37, .6);
+            transform: translateY(-3px);
+            color: #fff
+        }
+
+        .btn-wishlist {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #cbd5e1;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all .25s ease;
+            text-decoration: none
+        }
+
+        .btn-wishlist:hover {
+            background: rgba(255, 255, 255, .1);
+            border-color: rgba(255, 255, 255, .3);
+            color: #fff
+        }
+
+        .quick-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .stat-chip {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: .82rem;
+            color: #94a3b8
+        }
+
+        .stat-chip i {
+            color: var(--rm-red);
+            font-size: 1rem
+        }
+
+        .stat-chip strong {
+            color: #fff
+        }
+
+        /* SPECS SECTION */
+        .specs-section {
+            background: linear-gradient(180deg, #0a0d15 0%, #080a0f 100%);
+            padding: 80px 0;
+            position: relative
+        }
+
+        .specs-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, .015) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none
+        }
+
+        .section-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2.5rem);
+            font-weight: 800;
+            background: linear-gradient(180deg, #fff 40%, #9cb1cf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--rm-red);
+            background: rgba(255, 23, 37, .1);
+            border: 1px solid rgba(255, 23, 37, .3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: .75rem
+        }
+
+        .spec-card {
+            background: var(--rm-card-bg);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all .3s ease;
+            height: 100%
+        }
+
+        .spec-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rm-red), transparent);
+            opacity: 0;
+            transition: opacity .3s ease
+        }
+
+        .spec-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 23, 37, .25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .6), 0 0 20px rgba(255, 23, 37, .15)
+        }
+
+        .spec-card:hover::before {
+            opacity: 1
+        }
+
+        .spec-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255, 23, 37, .1);
+            border: 1px solid rgba(255, 23, 37, .2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--rm-red);
+            margin-bottom: 1rem
+        }
+
+        .spec-card-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: .4rem
+        }
+
+        .spec-card-value {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.3
+        }
+
+        .spec-card-sub {
+            font-size: .82rem;
+            color: var(--rm-text-muted);
+            margin-top: .3rem;
+            line-height: 1.5
+        }
+
+        /* BENCHMARK */
+        .benchmark-section {
+            background: radial-gradient(ellipse at 50% 0%, #151c2c 0%, #080a0f 80%);
+            padding: 80px 0;
+            border-top: 1px solid rgba(255, 255, 255, .05)
+        }
+
+        .benchmark-item {
+            margin-bottom: 1.5rem
+        }
+
+        .benchmark-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .5rem
+        }
+
+        .benchmark-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: .95rem;
+            color: #cbd5e1;
+            letter-spacing: .5px
+        }
+
+        .benchmark-score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--rm-red)
+        }
+
+        .bench-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, .07);
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .bench-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #ff1725, #ff6a00);
+            position: relative;
+            transition: width 1.5s cubic-bezier(.165, .84, .44, 1)
+        }
+
+        .bench-fill.cyan {
+            background: linear-gradient(90deg, #00f0ff, #0088ff)
+        }
+
+        .bench-fill.gold {
+            background: linear-gradient(90deg, #ffd700, #ff8800)
+        }
+
+        /* FEATURES */
+        .features-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #080a0f 0%, #0d1118 100%);
+            border-top: 1px solid rgba(255, 255, 255, .05)
+        }
+
+        .feature-block {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            background: var(--rm-card-bg);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 16px;
+            transition: all .3s ease;
+            height: 100%
+        }
+
+        .feature-block:hover {
+            border-color: rgba(255, 23, 37, .2);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .5)
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 12px;
+            background: rgba(255, 23, 37, .12);
+            border: 1px solid rgba(255, 23, 37, .25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--rm-red)
+        }
+
+        .feature-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: .4rem;
+            letter-spacing: .5px
+        }
+
+        .feature-desc {
+            font-size: .85rem;
+            color: var(--rm-text-muted);
+            line-height: 1.6;
+            margin: 0
+        }
+
+        /* BUY */
+        .buy-section {
+            padding: 80px 0;
+            background: radial-gradient(ellipse at 50% 100%, rgba(255, 23, 37, .08) 0%, transparent 60%), linear-gradient(180deg, #0d1118 0%, #080a0f 100%);
+            border-top: 1px solid rgba(255, 255, 255, .05)
+        }
+
+        .buy-card {
+            background: linear-gradient(135deg, #131824 0%, #0b0f17 100%);
+            border: 1px solid rgba(255, 23, 37, .25);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 0 60px rgba(255, 23, 37, .08), 0 30px 60px rgba(0, 0, 0, .6);
+            position: relative;
+            overflow: hidden
+        }
+
+        .buy-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rm-red), transparent)
+        }
+
+        /* TOAST */
+        .toast-custom {
+            background: #0d111a;
+            border: 1px solid rgba(255, 23, 37, .4);
+            color: #fff;
+            border-radius: 12px
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .75s cubic-bezier(0.16, 1, 0.3, 1), transform .75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.pending-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal.visible,
+        .reveal.revealed {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* THUMBS */
+        .thumb-list,
+        #thumbList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 20px;
+            overscroll-behavior: contain !important;
+            overscroll-behavior-y: contain !important;
+            scroll-behavior: smooth !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .thumb-list::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .thumb-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, .02);
+            border-radius: 4px
+        }
+
+        .thumb-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 23, 37, .45);
+            border-radius: 4px
+        }
+
+        .thumb-list::-webkit-scrollbar-thumb:hover {
+            background: var(--rm-red)
+        }
+
+        .thumb-item {
+            width: 72px;
+            height: 72px;
+            min-height: 72px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, .08);
+            background: rgba(255, 255, 255, .03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .2s ease;
+            overflow: hidden;
+            flex-shrink: 0
+        }
+
+        .thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .thumb-item:hover,
+        .thumb-item.active {
+            border-color: var(--rm-red);
+            box-shadow: 0 0 12px rgba(255, 23, 37, .35)
+        }
+
+        @media(max-width:768px) {
+            .thumb-list {
+                flex-direction: row;
+                justify-content: flex-start;
+                max-height: none;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                padding-right: 0
+            }
+
+            .phone-img-hero {
+                max-height: 340px
+            }
+        }
+
+        /* COMPONENT / PERSPECTIVE CARD AFTER PHONE IMAGE */
+        .horizontal-action-card {
+            background: linear-gradient(135deg, rgba(19, 24, 36, .95) 0%, rgba(11, 15, 23, .95) 100%);
+            border: 1px solid rgba(255, 23, 37, .25);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 20px rgba(255, 23, 37, .1);
+            transition: all .3s ease;
+            position: relative
+        }
+
+        .horizontal-action-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rm-red), transparent)
+        }
+
+        .horizontal-action-card:hover {
+            border-color: rgba(255, 23, 37, .5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .6), 0 0 30px rgba(255, 23, 37, .2)
+        }
+
+        .horizontal-card-inner {
+            border-radius: 14px;
+            background: #06080d;
+            border: 1px solid rgba(255, 255, 255, .06);
+            cursor: pointer;
+            position: relative;
+            transition: all .3s ease;
+            overflow: hidden
+        }
+
+        .horizontal-card-inner:hover {
+            border-color: var(--rm-red)
+        }
+
+        .horizontal-img-container {
+            position: relative;
+            
+            height: 180px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(255, 23, 37, .12) 0%, rgba(6, 8, 13, .95) 75%);
+            padding: 14px 20px;
+            box-sizing: border-box
+        }
+
+        .horizontal-img-container img {
+            max-height: 100%;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: all .3s ease;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, .85))
+        }
+
+        .horizontal-card-inner:hover .horizontal-img-container img {
+            filter: drop-shadow(0 12px 30px rgba(255, 23, 37, .4)) drop-shadow(0 6px 16px rgba(0, 0, 0, .9))
+        }
+
+        .horizontal-overlay-tag {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 10, 15, .82);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            pointer-events: none;
+            z-index: 3
+        }
+
+        .btn-horizontal-click {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: #94a3b8;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: .82rem;
+            padding: 6px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all .2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .btn-horizontal-click:hover {
+            background: rgba(255, 23, 37, .12);
+            border-color: var(--rm-red);
+            color: #fff
+        }
+
+        .btn-horizontal-click.active {
+            background: linear-gradient(135deg, rgba(255, 23, 37, .3) 0%, rgba(184, 13, 23, .3) 100%);
+            border-color: var(--rm-red);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(255, 23, 37, .4)
+        }
+
+        .btn-horizontal-cart {
+            background: linear-gradient(135deg, var(--rm-red) 0%, var(--rm-red-dark) 100%);
+            border: none;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: .88rem;
+            letter-spacing: 1px;
+            padding: 7px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all .25s ease;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 23, 37, .35)
+        }
+
+        .btn-horizontal-cart:hover {
+            background: linear-gradient(135deg, #ff3340 0%, #d80e1a 100%);
+            box-shadow: 0 6px 20px rgba(255, 23, 37, .55);
+            transform: translateY(-1px);
+            color: #fff
+        }
+
+        /* =========================================================
+           FLAGSHIP SHOWCASE SECTION ("PUSH BEYOND EVERY LIMIT")
+           ========================================================= */
+        .flagship-showcase-section {
+            background: #020408;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            color: #ffffff;
+            padding: 90px 0 70px 0;
+        }
+
+        /* Ambient Cosmic Top Glow */
+        .showcase-ambient-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1400px;
+            max-width: 100vw;
+            height: 650px;
+            background: radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56, 120, 246, 0.45) 0%, rgba(30, 64, 175, 0.22) 45%, rgba(15, 23, 42, 0) 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .showcase-content-wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 1. HERO TITLE & FLOATING CHIP PAIR */
+        .showcase-hero-title {
+            font-family: 'Space Grotesk', 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #dbeafe;
+            text-align: center;
+            margin-bottom: 35px;
+            text-shadow: 0 0 45px rgba(59, 130, 246, 0.7), 0 0 20px rgba(147, 197, 253, 0.4);
+        }
+
+        .showcase-chips-display {
+            position: relative;
+            text-align: center;
+            padding: 20px 15px 70px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .showcase-chips-img {
+            max-width: 680px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(37, 99, 235, 0.35));
+            animation: chipLevitate 6s ease-in-out infinite;
+            transition: transform 0.4s ease;
+        }
+
+        .showcase-chips-img:hover {
+            transform: scale(1.02);
+        }
+
+        @keyframes chipLevitate {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-14px) rotate(-0.5deg);
+            }
+        }
+
+        /* 2. SUB-SECTION TYPOGRAPHY */
+        .showcase-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .showcase-lead {
+            color: #94a3b8;
+            font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+            line-height: 1.65;
+            max-width: 680px;
+            margin-bottom: 32px;
+        }
+
+        /* 3. BUILT TO OUTRUN GRID */
+        .outrun-section {
+            padding: 50px 0 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chip-glow-card {
+            background: radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.28) 0%, rgba(8, 12, 22, 0.95) 75%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(59, 130, 246, 0.2);
+            transition: all 0.35s ease;
+        }
+
+        .chip-glow-card:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 70px rgba(59, 130, 246, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .chip-glow-card img {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+        }
+
+        .chip-badge-label {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 16px;
+            background: rgba(30, 58, 138, 0.4);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-radius: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #93c5fd;
+            letter-spacing: 1px;
+        }
+
+        .outrun-badge-tag {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #38bdf8;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .outrun-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 30px;
+            margin-top: 15px;
+        }
+
+        .outrun-kpi-item {
+            border-left: 2px solid rgba(59, 130, 246, 0.3);
+            padding-left: 14px;
+            transition: all 0.25s ease;
+        }
+
+        .outrun-kpi-item:hover {
+            border-left-color: #38bdf8;
+            transform: translateX(3px);
+        }
+
+        .outrun-kpi-val {
+            font-family: 'Space Grotesk', 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+            font-weight: 700;
+            color: #60a5fa;
+            line-height: 1.1;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .outrun-kpi-val .bi-arrow-up-short {
+            color: #38bdf8;
+            font-size: 1.3em;
+        }
+
+        .outrun-kpi-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .outrun-footnote {
+            font-size: 0.74rem;
+            color: #64748b;
+            margin-top: 24px;
+            font-style: italic;
+        }
+
+        /* 4. SLOW? NOT IN OUR VOCABULARY SECTION */
+        .slow-section {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .speed-stage-container {
+            position: relative;
+            max-width: 1050px;
+            margin: 40px auto 0 auto;
+            padding: 40px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Streaking Blue Speed Particle Beams */
+        .speed-light-beam {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.8));
+        }
+
+        .speed-beam-left-1 {
+            left: 0;
+            top: 28%;
+            width: 48%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #0284c7 40%, #38bdf8 85%, #e0f2fe 100%);
+            animation: beamPulse 3s infinite ease-in-out;
+        }
+
+        .speed-beam-left-2 {
+            left: 5%;
+            top: 42%;
+            width: 40%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #2563eb 50%, #38bdf8 100%);
+            animation: beamPulse 2.4s infinite ease-in-out 0.5s;
+        }
+
+        .speed-beam-left-3 {
+            left: 10%;
+            top: 60%;
+            width: 36%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent 0%, #38bdf8 70%, #fff 100%);
+            animation: beamPulse 3.5s infinite ease-in-out 1s;
+        }
+
+        .speed-beam-right-1 {
+            right: 0;
+            top: 32%;
+            width: 46%;
+            height: 2px;
+            background: linear-gradient(270deg, transparent 0%, #0284c7 40%, #38bdf8 85%, #e0f2fe 100%);
+            animation: beamPulse 3s infinite ease-in-out 0.3s;
+        }
+
+        .speed-beam-right-2 {
+            right: 4%;
+            top: 48%;
+            width: 38%;
+            height: 3px;
+            background: linear-gradient(270deg, transparent 0%, #2563eb 50%, #38bdf8 100%);
+            animation: beamPulse 2.8s infinite ease-in-out 0.8s;
+        }
+
+        .speed-beam-right-3 {
+            right: 8%;
+            top: 65%;
+            width: 35%;
+            height: 1.5px;
+            background: linear-gradient(270deg, transparent 0%, #38bdf8 70%, #fff 100%);
+            animation: beamPulse 3.2s infinite ease-in-out 1.2s;
+        }
+
+        @keyframes beamPulse {
+            0%, 100% { opacity: 0.65; transform: scaleX(0.98); }
+            50% { opacity: 1; transform: scaleX(1.02); }
+        }
+
+        .speed-phone-chassis {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            width: 100%;
+            border-radius: 18px;
+            background: #000;
+            padding: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(56, 189, 248, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.1);
+            transform: perspective(1200px) rotateX(10deg) rotateY(-8deg) rotateZ(3deg) !important;
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+            overflow: hidden;
+        }
+
+        .speed-phone-chassis:hover {
+            transform: perspective(1200px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.02) !important;
+        }
+
+        .speed-phone-chassis img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* 5. PUT YOUR GAMEPLAY ON A NEW LEVEL */
+        .gameplay-level-section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-showcase-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .feature-showcase-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-showcase-text {
+            flex: 1;
+        }
+
+        .feature-showcase-text h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .feature-showcase-text p {
+            color: #94a3b8;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+            max-width: 580px;
+        }
+
+        .feature-cyber-tile {
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.25) 0%, rgba(10, 15, 26, 0.9) 80%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(59, 130, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .feature-cyber-tile:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 45px rgba(59, 130, 246, 0.4);
+            transform: scale(1.04);
+        }
+
+        /* 6. CONTROL YOUR VICTORY */
+        .victory-section {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .victory-phone-wrapper {
+            position: relative;
+            max-width: 860px;
+            margin: 40px auto 0 auto;
+            padding: 20px 10px;
+        }
+
+        .victory-phone-chassis {
+            position: relative;
+            z-index: 2;
+            border-radius: 16px;
+            background: #000;
+            padding: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(59, 130, 246, 0.25);
+            overflow: hidden;
+        }
+
+        .victory-phone-chassis img {
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .victory-horizon-line {
+            position: absolute;
+            bottom: 6px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #0ea5e9 20%, #38bdf8 50%, #0ea5e9 80%, transparent 100%);
+            box-shadow: 0 0 25px #38bdf8, 0 0 50px #2563eb;
+            z-index: 1;
+        }
+
+        /* 7. SET THE STANDARD (TELEMETRY BENCHMARK) */
+        .standard-section {
+            padding: 80px 0 60px 0;
+            position: relative;
+        }
+
+        .benchmark-game-tabs {
+            display: inline-flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px;
+            border-radius: 30px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .benchmark-tab-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 7px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .benchmark-tab-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .benchmark-tab-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.6);
+        }
+
+        .benchmark-stat-card {
+            margin-bottom: 22px;
+        }
+
+        .benchmark-stat-num {
+            font-family: 'Space Grotesk', 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            color: #38bdf8;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .benchmark-stat-compare {
+            font-size: 0.88rem;
+            color: #64748b;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .benchmark-stat-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .benchmark-chart-box {
+            background: linear-gradient(180deg, #0a1120 0%, #060a12 100%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(59, 130, 246, 0.15);
+            position: relative;
+        }
+
+        .benchmark-chart-svg {
+            width: 100%;
+            height: 250px;
+        }
+
+        /* 8. CATEGORIES QUICK-JUMP ARSENAL BAR */
+        .categories-quick-bar {
+            margin-top: 60px;
+            padding: 24px 30px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.25) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .cat-jump-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #cbd5e1;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cat-jump-btn:hover {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .feature-showcase-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .feature-showcase-row.reverse-mob {
+                flex-direction: column-reverse;
+            }
+            .outrun-kpi-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .speed-phone-chassis {
+                transform: none !important;
+            }
+            .categories-quick-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* PHONE ITEMS VISUAL ARSENAL & MULTI-VIEW GALLERY */
+        .phone-items-gallery-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #080a0f 0%, #0b0e17 50%, #080a0f 100%);
+            border-top: 1px solid rgba(255, 255, 255, .05);
+            position: relative
+        }
+
+        .item-gallery-card {
+            background: linear-gradient(145deg, rgba(19, 24, 36, .9) 0%, rgba(11, 15, 23, .95) 100%);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all .35s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+            position: relative
+        }
+
+        .item-gallery-card:hover {
+            border-color: rgba(255, 23, 37, .5);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, .7), 0 0 25px rgba(255, 23, 37, .2)
+        }
+
+        .item-gallery-thumb-wrap {
+            position: relative;
+            height: 210px;
+            background: #05070c;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .item-gallery-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease
+        }
+
+        .item-gallery-card:hover .item-gallery-thumb-wrap img {
+            transform: scale(1.08)
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            font-size: .7rem;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            background: rgba(8, 10, 15, .85);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #fff
+        }
+
+        .item-gallery-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between
+        }
+
+        .item-gallery-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #fff;
+            margin-bottom: 6px
+        }
+
+        .item-gallery-desc {
+            font-size: .82rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 14px
+        }
+
+        .item-gallery-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .btn-gallery-stage {
+            flex: 1;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: .82rem;
+            padding: 7px 12px;
+            border-radius: 10px;
+            transition: all .2s ease;
+            text-align: center;
+            cursor: pointer
+        }
+
+        .btn-gallery-stage:hover {
+            background: var(--rm-red);
+            border-color: var(--rm-red);
+            box-shadow: 0 0 15px rgba(255, 23, 37, .4);
+            color: #fff
+        }
+
+        .btn-gallery-zoom {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #cbd5e1;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .2s ease
+        }
+
+        .btn-gallery-zoom:hover {
+            background: rgba(255, 23, 37, .2);
+            border-color: var(--rm-red);
+            color: #fff
+        }
+
+        .gallery-filter-btn {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: #94a3b8;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all .2s ease
+        }
+
+        .gallery-filter-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, .08)
+        }
+
+        .gallery-filter-btn.active {
+            background: var(--rm-red);
+            color: #fff;
+            border-color: var(--rm-red);
+            box-shadow: 0 0 12px rgba(255, 23, 37, .4)
+        }
+
+        /* LIGHTBOX MODAL */
+        .cyber-lightbox-modal .modal-content {
+            background: #080a0f;
+            border: 1px solid var(--rm-red);
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(255, 23, 37, .4);
+            overflow: hidden
+        }
+
+        .cyber-lightbox-modal .modal-body {
+            padding: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #030508
+        }
+
+        .cyber-lightbox-modal img {
+            width: 100%;
+            height: auto;
+            max-height: 85vh;
+            object-fit: contain
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         FIXED TOP UNIFIED NAVBAR (ALL PAGES)
+         ========================================================= -->
+    <header class="rm-header-sticky fixed-top" id="mainHeader">
+        <div class="container-xl px-4">
+            <nav class="navbar navbar-expand-lg rm-navbar p-0">
+                <div class="d-flex align-items-center justify-content-between w-100">
+
+                    <!-- Brand Logo -->
+                    <a class="rm-brand" href="index.html">
+                        <svg class="rm-brand-logo-svg" viewBox="0 0 36 36" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="18,3 33,10 33,26 18,33 3,26 3,10" stroke="#ff1725" stroke-width="2.2"
+                                fill="rgba(255,23,37,0.12)" />
+                            <path d="M18 9L27 14V22L18 27L9 22V14L18 9Z" fill="#ff1725" />
+                        </svg>
+                        <span class="rm-brand-text"><span class="rm-red-accent">RED</span>MAGIC</span>
+                    </a>
+
+                    <!-- Clean & Spacious Navigation Links with Hover Options -->
+                    <ul class="rm-nav-list d-none d-lg-flex">
+
+                        <!-- Phones Hover Item -->
+                        <li class="rm-nav-item">
+                            <a class="rm-nav-link" href="index.html#phone-variations">
+                                Phones <i class="bi bi-chevron-down ms-1" style="font-size:0.68rem;opacity:0.6;"></i>
+                            </a>
+                            <!-- Hover Dropdown Panel -->
+                            <div class="rm-dropdown-panel rm-panel-wide">
+                                <div class="row g-3">
+                                    <div class="col-3">
+                                        <a href="phone-detail.html?id=hero" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="2/617usrBXWwL._AC_UF894,1000_QL80_.jpg" alt="REDMAGIC 9S Pro">
+                                            </div>
+                                            <div class="rm-panel-card-title">9S Pro Leading</div>
+                                            <div class="rm-panel-card-sub">ICE 13.5 • 80W Quick</div>
+                                            <div class="rm-panel-card-price">From ₹69,999</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-3">
+                                        <a href="phone-detail.html?id=1" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="2/67e527afa833c37117221c0c-gaming-phone-nubia-red-magic-9-pro-5g.jpg"
+                                                    alt="REDMAGIC 9 Pro">
+                                            </div>
+                                            <div class="rm-panel-card-title">9 Pro Snowfall</div>
+                                            <div class="rm-panel-card-sub">Transparent Silver</div>
+                                            <div class="rm-panel-card-price">From ₹59,999</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-3">
+                                        <a href="phone-detail.html?id=5" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="2/rm8_01-600x600.webp" alt="REDMAGIC 8 Pro">
+                                            </div>
+                                            <div class="rm-panel-card-title">8 Pro Classic</div>
+                                            <div class="rm-panel-card-sub">Matte Cyber Armour</div>
+                                            <div class="rm-panel-card-price">From ₹54,999</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-3">
+                                        <a href="phone-detail.html?id=hero" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="hero/PHONE.png" alt="REDMAGIC 11S Pro">
+                                            </div>
+                                            <div class="rm-panel-card-title">11S Pro Preview</div>
+                                            <div class="rm-panel-card-sub">Dual Turbofans</div>
+                                            <div class="rm-panel-card-price">From ₹64,999</div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <a href="index.html#phone-variations" class="rm-panel-footer-link">
+                                        View All 8+ Handsets & Specifications <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Tablets Hover Item -->
+                        <li class="rm-nav-item">
+                            <a class="rm-nav-link" href="tab-details.html">
+                                Tablets <i class="bi bi-chevron-down ms-1" style="font-size:0.68rem;opacity:0.6;"></i>
+                            </a>
+                            <!-- Hover Dropdown Panel -->
+                            <div class="rm-dropdown-panel rm-panel-medium">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <a href="tab-details.html" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="hero/tabb.png" alt="REDMAGIC Astra 2 Gaming Tablet">
+                                            </div>
+                                            <div class="rm-panel-card-title">Astra 2 Tablet</div>
+                                            <div class="rm-panel-card-sub">Visible Liquid Cooling • 144Hz</div>
+                                            <div class="rm-panel-card-price">₹64,999</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="tab-details.html#buy" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="hero/Astra2-_-_-_-01_a5ccea9e-2f80-4911-9aa2-d4333da637d9_480x.webp"
+                                                    alt="Astra 2 Folio Armor">
+                                            </div>
+                                            <div class="rm-panel-card-title">Astra Armor Case</div>
+                                            <div class="rm-panel-card-sub">Magnetic Stand & Protection</div>
+                                            <div class="rm-panel-card-price">₹3,999</div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <a href="tab-details.html" class="rm-panel-footer-link">
+                                        Explore Tablet Gaming Architecture <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Cooling Hover Item -->
+                        <li class="rm-nav-item">
+                            <a class="rm-nav-link" href="index.html#cooling">
+                                Cooling <i class="bi bi-chevron-down ms-1" style="font-size:0.68rem;opacity:0.6;"></i>
+                            </a>
+                            <!-- Hover Dropdown Panel -->
+                            <div class="rm-dropdown-panel rm-panel-medium">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <a href="index.html#cooling" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="hero/col.webp" alt="Visible Liquid Cooling">
+                                            </div>
+                                            <div class="rm-panel-card-title">Visible Liquid Cooler</div>
+                                            <div class="rm-panel-card-sub">Sub-Zero -20°C Active Chill</div>
+                                            <div class="rm-panel-card-price">₹4,999</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="index.html#cooling" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="hero/Cooler8Air-_02_480x.webp" alt="Cooler 8 Air Turbine">
+                                            </div>
+                                            <div class="rm-panel-card-title">Cooler 8 Air Magnetic</div>
+                                            <div class="rm-panel-card-sub">22,000 RPM RGB Turbofan</div>
+                                            <div class="rm-panel-card-price">₹3,999</div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <a href="index.html#cooling" class="rm-panel-footer-link">
+                                        Learn About ICE Thermal Engineering <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Accessories Hover Item -->
+                        <li class="rm-nav-item">
+                            <a class="rm-nav-link" href="charger-detail.html">
+                                Accessories <i class="bi bi-chevron-down ms-1"
+                                    style="font-size:0.68rem;opacity:0.6;"></i>
+                            </a>
+                            <!-- Hover Dropdown Panel -->
+                            <div class="rm-dropdown-panel rm-panel-wide">
+                                <div class="row g-3">
+                                    <div class="col-4">
+                                        <a href="charger-detail.html" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="Accessories/CHARGER/REDMAGIC DAO 100W 3-Port GaN6 Pro Power Charger (EU Standard)_files/100w_-_01_600x600.png"
+                                                    alt="100W GaN Fast Charger">
+                                            </div>
+                                            <div class="rm-panel-card-title">DAO 100W Charger</div>
+                                            <div class="rm-panel-card-sub">Triple-Port Fast Power</div>
+                                            <div class="rm-panel-card-price">€54.90</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-4">
+                                        <a href="case-detail.html" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="Accessories/phone case/1_804a3361-2835-46ae-a48d-0f130132db88_1440x.webp"
+                                                    alt="Cyber Armor Case">
+                                            </div>
+                                            <div class="rm-panel-card-title">Cyber Armor Case</div>
+                                            <div class="rm-panel-card-sub">Glacier Texture & Cooler Lock</div>
+                                            <div class="rm-panel-card-price">€19.90</div>
+                                        </a>
+                                    </div>
+                                    <div class="col-4">
+                                        <a href="tempered-glass-detail.html" class="rm-panel-card">
+                                            <div class="rm-panel-card-img">
+                                                <img src="Accessories/REDMAGIC Astra 2 Screen Protector_files/Astra2-_-_-01_600x600.png"
+                                                    alt="Astra 2 Glass Guard">
+                                            </div>
+                                            <div class="rm-panel-card-title">Astra 2 Glass Guard</div>
+                                            <div class="rm-panel-card-sub">9H Diamond Hardness HD</div>
+                                            <div class="rm-panel-card-price">€24.90</div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <a href="charger-detail.html" class="rm-panel-footer-link">
+                                        Shop All Official REDMAGIC Accessories <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                    <!-- Right Utilities -->
+                    <div class="rm-actions-group">
+                        <!-- Search Button -->
+                        <button class="rm-icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal"
+                            title="Search (Ctrl + K)">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                        <!-- Wishlist Button -->
+                        <button class="rm-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas"
+                            title="Wishlist">
+                            <i class="bi bi-heart"></i>
+                            <span class="rm-badge" id="navWishlistBadge">0</span>
+                        </button>
+
+                        <!-- Shopping Cart Button -->
+                        <button class="rm-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                            id="cartNavBtn" title="Shopping Cart">
+                            <i class="bi bi-bag"></i>
+                            <span class="rm-badge" id="navCartBadge">0</span>
+                        </button>
+
+                        <!-- Store CTA Button -->
+                        <a href="index.html#phone-variations" class="rm-nav-cta d-none d-sm-inline-flex">
+                            STORE
+                        </a>
+
+                        <!-- Mobile Hamburger Button -->
+                        <button class="rm-hamburger-btn d-lg-none" data-bs-toggle="offcanvas"
+                            data-bs-target="#rmMobileNav" aria-label="Toggle navigation">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- FLOATING FIXED BACK TO STORE BUTTON (TOP RIGHT, JUST BELOW FIXED NAVBAR) -->
+    <a href="index.html" class="floating-fixed-back-btn" title="Back to REDMAGIC Store">
+        <i class="bi bi-arrow-left"></i>
+        <span>BACK TO STORE</span>
+    </a>
+
+    <!-- HERO -->
+    <section class="phone-hero">
+        <div class="container-xl py-0 pb-4">
+            <div class="row g-5 align-items-center" style="min-height:80vh;">
+                <!-- Image column: Full Space Stage + Horizontal Click / Cart Strip -->
+                <div class="col-12 col-lg-6 order-2 order-lg-1">
+                    <div class="phone-stage-wrapper">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="thumb-list" id="thumbList" style="padding-right: 20px;"></div>
+                            <div class="phone-img-hero-wrap flex-grow-1" id="heroPhoneWrap">
+                                <img src="" alt="Phone" class="phone-img-hero" id="heroPhoneImg">
+                            </div>
+                        </div>
+
+                        <!-- COMPONENT / PERSPECTIVE CARD AFTER PHONE IMAGE (CHIP & SENSORS IN UNIFORM PROPORTION) -->
+                        <div class="horizontal-action-card mt-4">
+                            <div class="horizontal-card-inner" id="actionCardInner"
+                                onclick="equipCurrentPerspectiveToStage()">
+                                <div class="horizontal-img-container" id="actionImgContainer">
+                                    <div class="horizontal-overlay-tag">
+                                        <span class="badge bg-danger" id="previewTagBadge"><i
+                                                class="bi bi-cpu-fill me-1"></i> ICE CHIP CORE</span>
+                                        <span class="text-white small fw-bold font-rajdhani ms-2"><i
+                                                class="bi bi-hand-index-thumb me-1"></i> CLICK TO EQUIP ON STAGE</span>
+                                    </div>
+                                    <img src="2/PHONE ITEMS/procresor.webp" alt="REDMAGIC Hardware Component"
+                                        id="horizontalTabPreviewImg">
+                                </div>
+                            </div>
+
+                            <!-- Perspective Switches & Cart Action in Uniform Proportions -->
+                            <div
+                                class="horizontal-controls-bar mt-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="horizontal-pill-group d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn-horizontal-click" id="btnViewVertical"
+                                        onclick="switchPhonePerspective(phone.img, 'vertical', this, 'VERTICAL HANDSET', 'bi-phone')"
+                                        title="Vertical Handset">
+                                        <i class="bi bi-phone"></i> <span>Vertical</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click active" id="btnViewChip"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/procresor.webp', 'chip', this, 'ICE CHIP CORE', 'bi-cpu-fill')"
+                                        title="ICE Processor Silicon">
+                                        <i class="bi bi-cpu"></i> <span>ICE Chip</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewHorizontal"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/horizontal tab.webp', 'horizontal', this, 'HORIZONTAL STANCE', 'bi-phone-landscape')"
+                                        title="Horizontal Stance">
+                                        <i class="bi bi-phone-landscape"></i> <span>Horizontal</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewCpu"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/World_s_Fastest_Mobile_CPU_e5983fd3-2e1a-4431-a150-5ea4f92cbfcc.webp', 'cpu', this, 'FASTEST MOBILE CPU', 'bi-speedometer2')"
+                                        title="Fastest CPU">
+                                        <i class="bi bi-speedometer2"></i> <span>World CPU</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewArena"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/Arena_Breakout_b6ad423b-746a-41a5-b990-465716cd2f44_1780x.webp', 'arena', this, 'ARENA BREAKOUT 165Hz', 'bi-crosshair')"
+                                        title="Arena Breakout">
+                                        <i class="bi bi-crosshair"></i> <span>Arena</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewWaves"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/PC-Wuthering_Waves_1780x.webp', 'waves', this, 'WUTHERING WAVES', 'bi-lightning-charge')"
+                                        title="Wuthering Waves">
+                                        <i class="bi bi-lightning-charge"></i> <span>Waves</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewFrame"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/Frame_2117131520_1780x.webp', 'frame', this, 'CHASSIS FRAME', 'bi-layers')"
+                                        title="Dual Chassis Frame">
+                                        <i class="bi bi-layers"></i> <span>Chassis</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewDesk"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/desktop-experience-cover-1_2x_880e4b98-45d5-4729-84ab-59a2c4b79383_x1070.webp', 'desk', this, 'PC STUDIO MODE', 'bi-pc-display')"
+                                        title="Desktop PC Mode">
+                                        <i class="bi bi-pc-display"></i> <span>PC Mode</span>
+                                    </button>
+                                    <button type="button" class="btn-horizontal-click" id="btnViewGame"
+                                        onclick="switchPhonePerspective('2/PHONE ITEMS/gamea.webp', 'game', this, 'GAME SPACE ARENA', 'bi-joystick')"
+                                        title="Gaming Arena">
+                                        <i class="bi bi-joystick"></i> <span>Esports</span>
+                                    </button>
+                                </div>
+                                <button type="button" class="btn-horizontal-cart" onclick="addToCart()">
+                                    <i class="bi bi-cart-plus-fill me-1"></i> <span>ADD TO CART</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Info column -->
+                <div class="col-12 col-lg-6 order-1 order-lg-2">
+                    <div class="hero-badge-row">
+                        <span class="hero-series-badge" id="heroSeries">REDMAGIC 9 SERIES</span>
+                        <span class="hero-edition-badge" id="heroEdition">FLAGSHIP</span>
+                    </div>
+                    <h1 class="hero-title" id="heroTitle">REDMAGIC 9 Pro</h1>
+                    <p class="hero-variant" id="heroVariant">Snowfall &bull; Transparent Silver</p>
+                    <p class="hero-tagline" id="heroTagline">The pinnacle of mobile gaming performance.</p>
+                    <div class="price-display">
+                        <span class="price-label">Starting at</span>
+                        <span class="price-old" id="heroPriceOld">₹64,999</span>
+                        <span class="price-current" id="heroPrice">₹59,999</span>
+                    </div>
+                    <div class="cta-group">
+                        <button class="btn-buy-now" onclick="addToCart()"><i class="bi bi-bag-plus"></i> BUY
+                            NOW</button>
+                        <button class="btn-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"
+                                id="wishIcon"></i> WISHLIST</button>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat-chip"><i class="bi bi-cpu"></i><span><strong id="chipCpu">Snapdragon 8 Gen
+                                    3</strong></span></div>
+                        <div class="stat-chip"><i class="bi bi-display"></i><span id="chipDisplay">6.8&Prime;
+                                120Hz</span></div>
+                        <div class="stat-chip"><i class="bi bi-battery-charging"></i><span id="chipBattery">6500mAh |
+                                80W</span></div>
+                        <div class="stat-chip"><i class="bi bi-fan"></i><span id="chipCooling">ICE 13.0 Fan</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+     FLAGSHIP SHOWCASE SECTION ("PUSH BEYOND EVERY LIMIT")
+     ========================================================= -->
+    <section class="flagship-showcase-section" id="flagshipShowcase">
+        <!-- Ambient Deep Space Top Glow -->
+        <div class="showcase-ambient-glow"></div>
+
+        <div class="container-xl showcase-content-wrap">
+
+            <!-- 1. HERO TITLE & FLOATING DUAL CHIPSET -->
+            <div class="text-center mb-5 reveal">
+                <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill font-rajdhani fw-bold mb-3">
+                    <i class="bi bi-cpu-fill me-1"></i> NEXT-GEN DUAL SILICON ARCHITECTURE
+                </span>
+                <h2 class="showcase-hero-title">Push Beyond Every Limit</h2>
+                <div class="showcase-chips-display">
+                    <img src="2/PHONE ITEMS/World_s_Fastest_Mobile_CPU_e5983fd3-2e1a-4431-a150-5ea4f92cbfcc.webp"
+                        alt="Snapdragon 8 Elite Leading Version & REDMAGIC R4 Gaming Chip"
+                        class="showcase-chips-img">
+                </div>
+            </div>
+
+            <!-- 2. BUILT TO OUTRUN SECTION -->
+            <div class="outrun-section reveal">
+                <div class="row g-5 align-items-center">
+                    <!-- Left: Glowing Snapdragon 8 Elite Chip Visual -->
+                    <div class="col-12 col-lg-5 text-center">
+                        <div class="chip-glow-card">
+                            <img src="2/PHONE ITEMS/snapdragon_chip_hero.jpg" alt="Snapdragon 8 Elite Leading Version" class="img-fluid">
+                            <div>
+                                <span class="chip-badge-label">
+                                    <i class="bi bi-shield-shaded me-1 text-primary"></i> Snapdragon 8 Elite LEADING VERSION
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Performance Description & Stats KPI Grid -->
+                    <div class="col-12 col-lg-7">
+                        <div class="ps-lg-3">
+                            <span class="outrun-badge-tag"><i class="bi bi-lightning-charge-fill me-1"></i> Not Just Fast — Hyper Fast!</span>
+                            <h2 class="showcase-heading">Built to Outrun</h2>
+                            <p class="showcase-lead">
+                                Feel the speed with the Snapdragon 8 Elite Gen 3 Leading Version, where insane power meets architecture and architecture meets the speed of 4.74GHz.
+                            </p>
+
+                            <div class="outrun-kpi-grid">
+                                <div class="outrun-kpi-item">
+                                    <div class="outrun-kpi-val">4.74GHz</div>
+                                    <div class="outrun-kpi-label">Peak CPU Clock</div>
+                                </div>
+                                <div class="outrun-kpi-item">
+                                    <div class="outrun-kpi-val">1,300MHz</div>
+                                    <div class="outrun-kpi-label">Peak GPU Clock</div>
+                                </div>
+                                <div class="outrun-kpi-item">
+                                    <div class="outrun-kpi-val">
+                                        +44% <i class="bi bi-arrow-up-short"></i>
+                                    </div>
+                                    <div class="outrun-kpi-label">Upgraded CPU Performance</div>
+                                </div>
+                                <div class="outrun-kpi-item">
+                                    <div class="outrun-kpi-val">
+                                        +24% <i class="bi bi-arrow-up-short"></i>
+                                    </div>
+                                    <div class="outrun-kpi-label">Boosted GPU Performance</div>
+                                </div>
+                                <div class="outrun-kpi-item">
+                                    <div class="outrun-kpi-val">99%</div>
+                                    <div class="outrun-kpi-label">Improved NPU Performance</div>
+                                </div>
+                                <div class="outrun-kpi-item">
+                                    <div class="outrun-kpi-val">30%</div>
+                                    <div class="outrun-kpi-label">Power Saving</div>
+                                </div>
+                            </div>
+
+                            <p class="outrun-footnote">*Compared to Snapdragon 8 Gen 3 standard version under heavy continuous load.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SLOW? NOT IN OUR VOCABULARY SECTION -->
+            <div class="slow-section reveal">
+                <h2 class="showcase-heading">Slow?<br>Not in Our Vocabulary.</h2>
+                <p class="showcase-lead mx-auto">
+                    Built for speed, the system delivers quick app launches, responsive multitasking, and smooth performance even during intense gaming and processing.
+                </p>
+
+                <div class="speed-stage-container">
+                    <!-- Blue Particle Speed Trails -->
+                    <div class="speed-light-beam speed-beam-left-1"></div>
+                    <div class="speed-light-beam speed-beam-left-2"></div>
+                    <div class="speed-light-beam speed-beam-left-3"></div>
+                    <div class="speed-light-beam speed-beam-right-1"></div>
+                    <div class="speed-light-beam speed-beam-right-2"></div>
+                    <div class="speed-light-beam speed-beam-right-3"></div>
+
+                    <!-- Angled Handset Frame with Action Character -->
+                    <div class="speed-phone-chassis">
+                        <img src="2/PHONE ITEMS/horizontal tab.webp" alt="Speed Demonstrator Gaming Handset">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. PUT YOUR GAMEPLAY ON A NEW LEVEL SECTION -->
+            <div class="gameplay-level-section reveal">
+                <div class="text-center mb-5">
+                    <h2 class="showcase-heading">Put Your Gameplay on a New Level</h2>
+                    <p class="showcase-lead mx-auto">Elevate your speed, immersion, and gameplay repetitions.</p>
+                </div>
+
+                <div class="mx-auto" style="max-width: 900px;">
+                    <!-- Feature Row 1: REDMAGIC RedCore R4 -->
+                    <div class="feature-showcase-row">
+                        <div class="feature-cyber-tile">
+                            <!-- RedCore R4 Shield Icon -->
+                            <svg width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="15" y="15" width="70" height="70" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(37,99,235,0.15)"/>
+                                <path d="M50 25 L75 38 V62 L50 75 L25 62 V38 Z" stroke="#60a5fa" stroke-width="2.5" fill="rgba(59,130,246,0.2)"/>
+                                <path d="M50 34 L65 43 V57 L50 66 L35 57 V43 Z" fill="#ef4444"/>
+                                <text x="50" y="54" font-family="'Orbitron', sans-serif" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">R4</text>
+                            </svg>
+                        </div>
+                        <div class="feature-showcase-text">
+                            <h3>REDMAGIC RedCore R4</h3>
+                            <p>The dedicated gaming co-processor handles audio, haptics, and display lighting to take load off the main processor, delivering lag-free visuals and ultra-responsive controls.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature Row 2: Energy Cube 3.0 & Snapdragon Elite Gaming -->
+                    <div class="feature-showcase-row reverse-mob mt-5">
+                        <div class="feature-showcase-text text-start text-md-end">
+                            <h3>Energy Cube 3.0 and Snapdragon Elite Gaming</h3>
+                            <p class="ms-md-auto">Intelligent resource allocation dynamically tunes CPU, GPU, and memory performance during the most demanding gaming moments for seamless gameplay.</p>
+                        </div>
+                        <div class="feature-cyber-tile">
+                            <!-- 4-Point Metallic Crystal / Star Icon -->
+                            <svg width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="38" stroke="rgba(56,189,248,0.3)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <path d="M50 15 Q50 50 85 50 Q50 50 50 85 Q50 50 15 50 Q50 50 50 15 Z" fill="url(#starGrad)" filter="drop-shadow(0 0 12px rgba(56,189,248,0.8))"/>
+                                <circle cx="50" cy="50" r="6" fill="#ffffff"/>
+                                <defs>
+                                    <linearGradient id="starGrad" x1="15" y1="15" x2="85" y2="85">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="50%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#1d4ed8"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. CONTROL YOUR VICTORY SECTION -->
+            <div class="victory-section reveal">
+                <h2 class="showcase-heading">Control Your Victory</h2>
+                <p class="showcase-lead mx-auto">Dominate every round with supreme speed and battlefield-tested screen precision.</p>
+
+                <div class="victory-phone-wrapper">
+                    <div class="victory-phone-chassis">
+                        <img src="2/PHONE ITEMS/Arena_Breakout_b6ad423b-746a-41a5-b990-465716cd2f44_1780x.webp" alt="Battlefield Tactical Shooter Arena Breakout">
+                    </div>
+                    <div class="victory-horizon-line"></div>
+                </div>
+            </div>
+
+            <!-- 6. SET THE STANDARD (TELEMETRY BENCHMARK) -->
+            <div class="standard-section reveal">
+                <div class="text-center mb-5">
+                    <h2 class="showcase-heading">Set the Standard</h2>
+                    <p class="showcase-lead mx-auto" id="standardDesc">
+                        Providing unmatched performance with 61.01 FPS sustained performance during the most demanding matches for a completely seamless gaming experience.
+                    </p>
+
+                    <!-- Game Switcher Tabs -->
+                    <div class="benchmark-game-tabs">
+                        <button type="button" class="benchmark-tab-btn active" onclick="switchGameBenchmark('honkai', this)">
+                            <i class="bi bi-stars me-1"></i> Honkai: Star Rail
+                        </button>
+                        <button type="button" class="benchmark-tab-btn" onclick="switchGameBenchmark('arena', this)">
+                            <i class="bi bi-crosshair me-1"></i> Arena Breakout
+                        </button>
+                        <button type="button" class="benchmark-tab-btn" onclick="switchGameBenchmark('wuthering', this)">
+                            <i class="bi bi-lightning-charge me-1"></i> Wuthering Waves
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-4 align-items-center">
+                    <!-- Left: 3 Telemetry Metrics -->
+                    <div class="col-12 col-lg-5">
+                        <div class="ps-lg-4">
+                            <div class="benchmark-stat-card">
+                                <div class="benchmark-stat-num">
+                                    <span id="bmAvgFps">61.01</span> <span class="benchmark-stat-compare" id="bmAvgComp">(vs 59.3)</span>
+                                </div>
+                                <div class="benchmark-stat-label">Average FPS</div>
+                            </div>
+
+                            <div class="benchmark-stat-card">
+                                <div class="benchmark-stat-num">
+                                    <span id="bmLowFps">59.8</span> <span class="benchmark-stat-compare" id="bmLowComp">(vs 39.2)</span>
+                                </div>
+                                <div class="benchmark-stat-label">1% Low FPS</div>
+                            </div>
+
+                            <div class="benchmark-stat-card">
+                                <div class="benchmark-stat-num">
+                                    <span id="bmDropFps">0.12</span> <span class="benchmark-stat-compare" id="bmDropComp">(vs 4.01)</span>
+                                </div>
+                                <div class="benchmark-stat-label">Frame Drop Rate / Stutter</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: SVG Cyber Telemetry Graph -->
+                    <div class="col-12 col-lg-7">
+                        <div class="benchmark-chart-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3 text-secondary small font-rajdhani">
+                                <span class="text-white fw-bold"><i class="bi bi-graph-up text-primary me-1"></i> 60-MIN SUSTAINED STRESS TEST</span>
+                                <div class="d-flex gap-3">
+                                    <span class="text-info fw-bold"><span style="display:inline-block;width:12px;height:3px;background:#38bdf8;margin-right:4px;"></span>REDMAGIC</span>
+                                    <span class="text-secondary"><span style="display:inline-block;width:12px;height:2px;border-top:2px dashed #64748b;margin-right:4px;"></span>Standard Flagship</span>
+                                </div>
+                            </div>
+
+                            <div class="benchmark-chart-svg">
+                                <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width:100%;height:100%;">
+                                    <defs>
+                                        <linearGradient id="bmGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                                            <stop offset="100%" stop-color="#1e40af" stop-opacity="0.0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Grid Lines -->
+                                    <line x1="30" y1="30" x2="580" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+                                    <line x1="30" y1="80" x2="580" y2="80" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+                                    <line x1="30" y1="130" x2="580" y2="130" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+                                    <line x1="30" y1="170" x2="580" y2="170" stroke="rgba(255,255,255,0.1)"/>
+
+                                    <!-- Competitor Line (dropping) -->
+                                    <path id="bmCompPath" d="M 30 35 Q 180 40 320 85 T 480 120 T 580 135" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+
+                                    <!-- REDMAGIC Area & Line (flat rock-solid line) -->
+                                    <path id="bmRmArea" d="M 30 32 L 180 32 L 320 33 L 460 32 L 580 32 L 580 170 L 30 170 Z" fill="url(#bmGrad)"/>
+                                    <path id="bmRmPath" d="M 30 32 L 180 32 L 320 33 L 460 32 L 580 32" fill="none" stroke="#38bdf8" stroke-width="3.5" filter="drop-shadow(0 0 8px rgba(56,189,248,0.8))"/>
+
+                                    <!-- Time labels -->
+                                    <text x="30" y="190" fill="#94a3b8" font-size="11" font-family="'Rajdhani',sans-serif">0 Min</text>
+                                    <text x="170" y="190" fill="#94a3b8" font-size="11" font-family="'Rajdhani',sans-serif">15 Min</text>
+                                    <text x="310" y="190" fill="#94a3b8" font-size="11" font-family="'Rajdhani',sans-serif">30 Min</text>
+                                    <text x="450" y="190" fill="#94a3b8" font-size="11" font-family="'Rajdhani',sans-serif">45 Min</text>
+                                    <text x="545" y="190" fill="#38bdf8" font-size="11" font-weight="bold" font-family="'Rajdhani',sans-serif">60 Min</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. CATEGORIES QUICK-JUMP ARSENAL BAR -->
+                <div class="categories-quick-bar">
+                    <div>
+                        <h4 class="font-orbitron fs-6 text-white fw-bold mb-1">
+                            <i class="bi bi-grid-3x3-gap-fill text-danger me-2"></i>FULL SPACE HARDWARE ARSENAL
+                        </h4>
+                        <p class="text-secondary small mb-0">Browse all 15 hardware items, cooling systems, processors, and battle rigs below.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="cat-jump-btn" onclick="jumpToCategory('ALL')"><i class="bi bi-collection"></i> All Categories (15)</button>
+                        <button type="button" class="cat-jump-btn" onclick="jumpToCategory('HARDWARE')"><i class="bi bi-cpu"></i> Hardware</button>
+                        <button type="button" class="cat-jump-btn" onclick="jumpToCategory('GAMING')"><i class="bi bi-joystick"></i> Gaming</button>
+                        <button type="button" class="cat-jump-btn" onclick="jumpToCategory('COOLING')"><i class="bi bi-snow"></i> Cooling</button>
+                        <button type="button" class="cat-jump-btn" onclick="jumpToCategory('RIG')"><i class="bi bi-pc-display"></i> Battlestation</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+     PHONE ITEMS VISUAL ARSENAL & MULTI-VIEW GALLERY
+     ========================================================= -->
+    <section class="phone-items-gallery-section" id="phoneItemsGallery">
+        <div class="container-xl">
+            <div class="text-center mb-5 reveal">
+                <span class="section-tag"><i class="bi bi-grid-3x3-gap-fill me-1"></i> HARDWARE ARSENAL</span>
+                <h2 class="section-heading mt-2">PHONE ITEMS &amp; PERSPECTIVES GALLERY</h2>
+                <p class="text-secondary mt-2">All high-resolution perspectives, cooling chambers, chips, and gameplay
+                    captures from 2/PHONE ITEMS.</p>
+
+                <!-- Category Filter Buttons -->
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                    <button class="gallery-filter-btn active" onclick="filterGallery('ALL', this)"><i
+                            class="bi bi-collection me-1"></i> All Items (<span id="countAll">15</span>)</button>
+                    <button class="gallery-filter-btn" onclick="filterGallery('HARDWARE', this)"><i
+                            class="bi bi-cpu me-1"></i> Hardware &amp; Silicon</button>
+                    <button class="gallery-filter-btn" onclick="filterGallery('GAMING', this)"><i
+                            class="bi bi-joystick me-1"></i> Gaming &amp; Displays</button>
+                    <button class="gallery-filter-btn" onclick="filterGallery('COOLING', this)"><i
+                            class="bi bi-snow me-1"></i> Thermal &amp; Cooling</button>
+                    <button class="gallery-filter-btn" onclick="filterGallery('RIG', this)"><i
+                            class="bi bi-pc-display me-1"></i> Battlestation &amp; Studio</button>
+                </div>
+            </div>
+
+            <!-- Phone Items Grid -->
+            <div class="row g-4" id="phoneItemsGrid">
+                <!-- Dynamically populated from PHONE_ITEMS_CATALOG -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL SPECS -->
+    <section class="specs-section">
+        <div class="container-xl">
+            <div class="text-center mb-5 reveal">
+                <span class="section-tag"><i class="bi bi-cpu-fill me-1"></i> FULL SPECIFICATION</span>
+                <h2 class="section-heading mt-2">HARDWARE BREAKDOWN</h2>
+                <p class="text-secondary mt-2">Every component engineered for esports supremacy.</p>
+            </div>
+            <div class="row g-4" id="specsGrid"></div>
+        </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section class="benchmark-section">
+        <div class="container-xl">
+            <div class="row g-5 align-items-center">
+                <div class="col-12 col-lg-5 reveal">
+                    <span class="section-tag"><i class="bi bi-bar-chart-fill me-1"></i> PERFORMANCE</span>
+                    <h2 class="section-heading mt-2">BENCHMARK SCORES</h2>
+                    <p class="text-secondary mt-2 mb-0">Dominate every test. These numbers define what "gaming phone"
+                        truly means.</p>
+
+                    <!-- Esports Performance Index Box -->
+                    <div class="esports-index-card">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="badge bg-danger font-rajdhani"><i class="bi bi-award-fill me-1"></i> ESPORTS
+                                CERTIFIED</span>
+                            <span class="text-white-50 small font-rajdhani">GLOBAL RANK #1</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-3">
+                            <div class="index-rating-badge">99.4</div>
+                            <div>
+                                <div class="text-white fw-bold font-rajdhani">PERFORMANCE INDEX</div>
+                                <div class="text-success small"><i class="bi bi-arrow-up-circle-fill me-1"></i>+38.4%
+                                    Ahead of Industry Avg</div>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-top border-secondary border-opacity-25 row g-2 text-center">
+                            <div class="col-3">
+                                <span class="d-block text-secondary small" style="font-size:.7rem">GPU SCORE</span>
+                                <span class="d-block fw-bold text-danger font-orbitron small">99.8%</span>
+                            </div>
+                            <div class="col-3">
+                                <span class="d-block text-secondary small" style="font-size:.7rem">CPU MULTI</span>
+                                <span class="d-block fw-bold text-info font-orbitron small">98.5%</span>
+                            </div>
+                            <div class="col-3">
+                                <span class="d-block text-secondary small" style="font-size:.7rem">THERMAL</span>
+                                <span class="d-block fw-bold text-warning font-orbitron small">99.2%</span>
+                            </div>
+                            <div class="col-3">
+                                <span class="d-block text-secondary small" style="font-size:.7rem">BATTERY</span>
+                                <span class="d-block fw-bold text-success font-orbitron small">96.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-7 reveal">
+                    <div class="benchmark-item">
+                        <div class="benchmark-header">
+                            <span class="benchmark-name"><i
+                                    class="bi bi-lightning-charge-fill text-danger me-2"></i>AnTuTu Score</span>
+                            <span class="benchmark-score" id="bAntutu">2,185,000</span>
+                        </div>
+                        <div class="bench-bar">
+                            <div class="bench-fill" id="bAntutuBar" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="benchmark-item">
+                        <div class="benchmark-header">
+                            <span class="benchmark-name"><i class="bi bi-cpu text-info me-2"></i>GeekBench
+                                Multi-Core</span>
+                            <span class="benchmark-score" style="color:var(--rm-cyan)">7,200</span>
+                        </div>
+                        <div class="bench-bar">
+                            <div class="bench-fill cyan" style="width:0%" id="bGeekBar"></div>
+                        </div>
+                    </div>
+                    <div class="benchmark-item">
+                        <div class="benchmark-header">
+                            <span class="benchmark-name"><i class="bi bi-joystick text-warning me-2"></i>3DMark Wild
+                                Life</span>
+                            <span class="benchmark-score" style="color:#ffd700">16,800</span>
+                        </div>
+                        <div class="bench-bar">
+                            <div class="bench-fill gold" style="width:0%" id="b3DBar"></div>
+                        </div>
+                    </div>
+                    <div class="benchmark-item">
+                        <div class="benchmark-header">
+                            <span class="benchmark-name"><i class="bi bi-display text-success me-2"></i>Touch
+                                Response</span>
+                            <span class="benchmark-score" style="color:#22c55e">520 Hz</span>
+                        </div>
+                        <div class="bench-bar">
+                            <div class="bench-fill" style="width:0%;background:linear-gradient(90deg,#22c55e,#16a34a)"
+                                id="bTouchBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+        <div class="container-xl">
+            <div class="text-center mb-5 reveal">
+                <span class="section-tag"><i class="bi bi-stars me-1"></i> KEY FEATURES</span>
+                <h2 class="section-heading mt-2">BUILT FOR DOMINANCE</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="feature-block">
+                        <div class="feature-icon"><i class="bi bi-fan"></i></div>
+                        <div>
+                            <div class="feature-title">ICE Turbo Cooling</div>
+                            <p class="feature-desc">Active turbo fan keeps the CPU cool under sustained full-load gaming
+                                for hours without thermal throttling.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="feature-block">
+                        <div class="feature-icon"><i class="bi bi-display"></i></div>
+                        <div>
+                            <div class="feature-title">True Full-Screen Display</div>
+                            <p class="feature-desc">Under-Display Camera eliminates notches. Pure, uninterrupted screen
+                                real estate for immersive gameplay.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="feature-block">
+                        <div class="feature-icon"><i class="bi bi-joystick"></i></div>
+                        <div>
+                            <div class="feature-title">520Hz Shoulder Triggers</div>
+                            <p class="feature-desc">Ultra-responsive capacitive shoulder triggers give you the reaction
+                                speed advantage in every competitive title.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="feature-block">
+                        <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                        <div>
+                            <div class="feature-title">HyperFast Charging</div>
+                            <p class="feature-desc">Charge from 0–100% in under 45 minutes. Never be caught off-guard
+                                mid-session with our advanced charging.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="feature-block">
+                        <div class="feature-icon"><i class="bi bi-wifi"></i></div>
+                        <div>
+                            <div class="feature-title">Wi-Fi 7 + 5G Ultra</div>
+                            <p class="feature-desc">Dual-band connectivity with Wi-Fi 7 and sub-6GHz + mmWave 5G ensures
+                                zero-lag online gaming anywhere.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 reveal">
+                    <div class="feature-block">
+                        <div class="feature-icon"><i class="bi bi-soundwave"></i></div>
+                        <div>
+                            <div class="feature-title">DTS:X Ultra Audio</div>
+                            <p class="feature-desc">Spatial surround sound through dual front-facing speakers tuned for
+                                gaming. Hear every footstep.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUY -->
+    <section class="buy-section">
+        <div class="container-xl">
+            <div class="buy-card reveal">
+                <div class="row g-4 align-items-center">
+                    <div class="col-12 col-md-7">
+                        <span class="section-tag"><i class="bi bi-cart-check me-1"></i> GET YOURS</span>
+                        <h2 class="section-heading mt-2" id="buyTitle">REDMAGIC 9 Pro</h2>
+                        <p class="text-secondary mt-2 mb-0" id="buySubtitle">Snowfall Edition &bull; Ready to ship in
+                            2-3 business days</p>
+                    </div>
+                    <div
+                        class="col-12 col-md-5 d-flex flex-column flex-sm-row align-items-center justify-content-md-end gap-3">
+                        <div class="text-center text-md-end">
+                            <div class="text-secondary mb-1"
+                                style="font-size:.8rem;text-transform:uppercase;letter-spacing:1px">Price</div>
+                            <div class="price-current" id="buyPrice">₹59,999</div>
+                        </div>
+                        <button class="btn-buy-now" onclick="addToCart()"><i class="bi bi-cart-plus"></i> ORDER
+                            NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- LIGHTBOX FULL RES MODAL -->
+    <div class="modal fade cyber-lightbox-modal" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-secondary border-opacity-25 py-2 px-3">
+                    <span class="text-white fw-bold font-orbitron small"><i
+                            class="bi bi-fullscreen me-2 text-danger"></i>FULL SPACE HIGH-RES VIEWER</span>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-2">
+                    <img src="" alt="Full Space High-Res" id="lightboxImage" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         OFFCANVAS SHOPPING CART DRAWER
+         ========================================================= -->
+    <div class="offcanvas offcanvas-end rm-offcanvas" tabindex="-1" id="cartOffcanvas"
+        aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-bag-check-fill text-danger fs-4"></i>
+                <h5 class="offcanvas-title rm-offcanvas-title text-white mb-0" id="cartOffcanvasLabel">GAMING CART</h5>
+                <span class="badge bg-danger rounded-pill font-rajdhani ms-2" id="cartCountHeader">1 ITEM</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-4">
+            <!-- Free Shipping Progress Tracker -->
+            <div class="p-3 mb-3 rounded-3"
+                style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+                <div class="d-flex justify-content-between align-items-center mb-1 small">
+                    <span class="text-white fw-bold"><i class="bi bi-lightning-charge-fill text-warning me-1"></i> FREE
+                        EXPRESS SHIPPING</span>
+                    <span class="text-danger fw-bold">QUALIFIED!</span>
+                </div>
+                <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                    <div class="progress-bar bg-danger" role="progressbar" style="width: 100%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cartItemsList" class="flex-grow-1 overflow-y-auto pe-1">
+                <div class="rm-cart-item">
+                    <img src="2/67e527afa833c37117221c0c-gaming-phone-nubia-red-magic-9-pro-5g.jpg" id="cartItemThumb" alt="Product" class="rm-cart-thumb rounded-3" style="width:55px;height:55px;object-fit:contain;background:rgba(255,255,255,0.04);padding:4px;">
+                    <div class="flex-grow-1">
+                        <h6 class="text-white mb-1 font-orbitron" id="cartItemTitle" style="font-size:0.9rem;">REDMAGIC 9 Pro</h6>
+                        <span class="text-danger fw-bold font-rajdhani" id="cartItemPrice">₹59,999</span>
+                    </div>
+                    <span class="badge bg-dark border border-secondary">Qty: 1</span>
+                </div>
+            </div>
+
+            <!-- Offcanvas Footer / Order Summary -->
+            <div class="rm-offcanvas-footer mt-auto rounded-3 p-3">
+                <div class="d-flex justify-content-between text-secondary mb-1 small">
+                    <span>Subtotal</span>
+                    <span class="text-white fw-bold" id="cartSubtotalDetail">₹59,999</span>
+                </div>
+                <div class="d-flex justify-content-between text-secondary mb-1 small">
+                    <span>Express Global Shipping</span>
+                    <span class="text-success fw-bold">FREE</span>
+                </div>
+                <hr class="border-secondary border-opacity-25 my-2">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold font-orbitron text-white">ESTIMATED TOTAL</span>
+                    <span class="fs-4 fw-bold font-orbitron text-danger" id="cartTotalDetail">₹59,999</span>
+                </div>
+
+                <!-- Checkout CTA -->
+                <button class="btn btn-danger w-100 py-3 fw-bold font-rajdhani text-uppercase tracking-wider"
+                    onclick="proceedCheckout()"
+                    style="font-size: 1.05rem; letter-spacing: 1.5px; box-shadow: 0 4px 20px rgba(255,23,37,0.4);">
+                    <i class="bi bi-shield-lock-fill me-2"></i> PROCEED TO SECURE CHECKOUT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         OFFCANVAS WISHLIST DRAWER
+         ========================================================= -->
+    <div class="offcanvas offcanvas-end rm-offcanvas" tabindex="-1" id="wishlistOffcanvas"
+        aria-labelledby="wishlistOffcanvasLabel">
+        <div class="offcanvas-header">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-heart-fill text-danger fs-4"></i>
+                <h5 class="offcanvas-title rm-offcanvas-title text-white mb-0" id="wishlistOffcanvasLabel">FAVORITES ARSENAL</h5>
+                <span class="badge bg-secondary rounded-pill font-rajdhani ms-2" id="wishlistCountHeader">1</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-4">
+            <div id="wishlistItemsList" class="flex-grow-1 overflow-y-auto pe-1">
+                <div class="rm-cart-item">
+                    <img src="2/67e527afa833c37117221c0c-gaming-phone-nubia-red-magic-9-pro-5g.jpg" id="wishItemThumb" alt="Wishlist Item" class="rm-cart-thumb rounded-3" style="width:55px;height:55px;object-fit:contain;background:rgba(255,255,255,0.04);padding:4px;">
+                    <div class="flex-grow-1">
+                        <h6 class="text-white mb-1 font-orbitron" id="wishItemTitle" style="font-size:0.9rem;">REDMAGIC Handset</h6>
+                        <span class="text-danger fw-bold font-rajdhani" id="wishItemPrice">₹59,999</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger" onclick="addToCart();">
+                        <i class="bi bi-bag-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mt-auto pt-3 border-top border-secondary border-opacity-25">
+                <a href="index.html#phone-variations" class="btn btn-outline-danger w-100 py-2 font-rajdhani fw-bold">
+                    <i class="bi bi-fire me-1"></i> BROWSE FULL ARSENAL
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         RESPONSIVE MOBILE NAVIGATION OFFCANVAS
+         ========================================================= -->
+    <div class="offcanvas offcanvas-start rm-offcanvas" tabindex="-1" id="rmMobileNav"
+        aria-labelledby="rmMobileNavLabel">
+        <div class="offcanvas-header">
+            <a class="rm-brand" href="index.html">
+                <svg class="rm-brand-logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="width: 28px; height: 28px;">
+                    <polygon points="18,3 33,10 33,26 18,33 3,26 3,10" stroke="#ff1725" stroke-width="2.2"
+                        fill="rgba(255,23,37,0.12)" />
+                    <path d="M18 9L27 14V22L18 27L9 22V14L18 9Z" fill="#ff1725" />
+                </svg>
+                <div class="rm-brand-text" style="font-size: 1.25rem;"><span class="rm-red-accent">RED</span>MAGIC</div>
+            </a>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-4">
+            <ul class="list-unstyled mb-4">
+                <li class="mb-3">
+                    <a href="index.html" class="text-white text-decoration-none font-rajdhani fw-bold fs-5 d-flex align-items-center">
+                        <i class="bi bi-arrow-left text-danger me-2"></i> BACK TO STORE
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="index.html#phone-variations" class="text-white text-decoration-none font-rajdhani fw-bold fs-5 d-flex align-items-center">
+                        <i class="bi bi-phone text-danger me-2"></i> GAMING PHONES
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="tab-details.html" class="text-white text-decoration-none font-rajdhani fw-bold fs-5 d-flex align-items-center">
+                        <i class="bi bi-tablet text-danger me-2"></i> GAMING TABLETS
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="index.html#cooling" class="text-white text-decoration-none font-rajdhani fw-bold fs-5 d-flex align-items-center">
+                        <i class="bi bi-snow text-danger me-2"></i> ACTIVE COOLING
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="index.html#accessories" class="text-white text-decoration-none font-rajdhani fw-bold fs-5 d-flex align-items-center">
+                        <i class="bi bi-controller text-danger me-2"></i> ACCESSORIES
+                    </a>
+                </li>
+            </ul>
+            <div class="mt-auto">
+                <a href="index.html#phone-variations" class="btn btn-danger w-100 py-3 fw-bold font-rajdhani">
+                    <i class="bi bi-shop me-2"></i> EXPLORE ALL HARDWARE
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE CYBER SEARCH MODAL
+         ========================================================= -->
+    <div class="modal fade modal-cyber modal-search" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="background:#0a0d14;border:1px solid rgba(255,23,37,0.3);box-shadow:0 0 40px rgba(0,0,0,0.9);border-radius:18px;">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <div class="w-100 me-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-danger"><i class="bi bi-search"></i></span>
+                            <input type="text" id="rmGlobalSearchInput" class="form-control bg-dark text-white border-secondary"
+                                placeholder="Search phones, tablets, cooling, Snapdragon..."
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <small class="text-secondary d-block mb-2 font-rajdhani fw-bold text-uppercase"
+                            style="letter-spacing: 1px;">Quick Jump to Arsenal</small>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="phone-detail.html?id=hero" class="btn btn-sm btn-outline-secondary text-light"><i class="bi bi-fire text-danger"></i> 9S Pro Leading</a>
+                            <a href="phone-detail.html?id=1" class="btn btn-sm btn-outline-secondary text-light"><i class="bi bi-snow text-info"></i> 9 Pro Snowfall</a>
+                            <a href="phone-detail.html?id=5" class="btn btn-sm btn-outline-secondary text-light"><i class="bi bi-shield text-warning"></i> 8 Pro Classic</a>
+                            <a href="tab-details.html" class="btn btn-sm btn-outline-secondary text-light"><i class="bi bi-tablet text-warning"></i> Astra 2 Tablet</a>
+                            <a href="index.html#cooling" class="btn btn-sm btn-outline-secondary text-light"><i class="bi bi-droplet text-info"></i> Liquid Cooling</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+        <div id="cartToast" class="toast toast-custom align-items-center border-danger" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-danger fs-5"></i>
+                    <div><strong id="toastTitle">Added to Cart!</strong>
+                        <div class="small text-secondary" id="toastDesc">Device added to your gaming cart.</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script>
+        const PHONE_PERSPECTIVE_IMGS = [
+            '2/PHONE ITEMS/horizontal tab.webp',
+            '2/PHONE ITEMS/Arena_Breakout_b6ad423b-746a-41a5-b990-465716cd2f44_1780x.webp',
+            '2/PHONE ITEMS/PC-Wuthering_Waves_1780x.webp',
+            '2/PHONE ITEMS/procresor.webp',
+            '2/PHONE ITEMS/World_s_Fastest_Mobile_CPU_e5983fd3-2e1a-4431-a150-5ea4f92cbfcc.webp',
+            '2/PHONE ITEMS/Frame_2117131520_1780x.webp',
+            '2/PHONE ITEMS/desktop-experience-cover-1_2x_880e4b98-45d5-4729-84ab-59a2c4b79383_x1070.webp',
+            '2/PHONE ITEMS/EN-04_e86bbd1c-835e-4d00-a0d5-c70b8b5e6111_1440x.webp',
+            '2/PHONE ITEMS/image_20d45ce9-2be2-4f47-9fcc-e32d815c932f_1780x.webp',
+            '2/PHONE ITEMS/gamea.webp'
+        ];
+
+        const PHONES = {
+            '1': { series: 'REDMAGIC 9 SERIES', edition: 'FLAGSHIP', title: 'REDMAGIC 9 Pro', variant: 'Snowfall \u00b7 Transparent Silver', tagline: 'The pinnacle of mobile gaming performance. Ultra-fast Snapdragon 8 Gen 3, legendary ICE 13.0 active cooling with 22,000 RPM RGB fan, and a True Full-Screen AMOLED display with under-display camera technology.', img: '2/67e527afa833c37117221c0c-gaming-phone-nubia-red-magic-9-pro-5g.jpg', priceOld: '₹64,999', price: '₹59,999', cpu: 'Snapdragon 8 Gen 3', display: '6.8\u2033 120Hz UDC AMOLED', battery: '6500mAh | 80W', cooling: 'ICE 13.0 22K Fan', antutu: '2,185,000', antutuPct: 92, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Gen 3', sub: '3.3GHz Prime Core \u00b7 4nm TSMC' }, { icon: 'bi-display', label: 'Display', value: '6.8\u2033 AMOLED 120Hz', sub: 'UDC \u00b7 1116\u00d72480 \u00b7 1600nits' }, { icon: 'bi-fan', label: 'Cooling', value: 'ICE 13.0 System', sub: '22,000 RPM RGB Active Fan' }, { icon: 'bi-battery-charging', label: 'Battery', value: '6500mAh Dual-Cell', sub: '80W Fast Charge \u00b7 Full in ~45min' }, { icon: 'bi-memory', label: 'Memory', value: '16GB LPDDR5X', sub: '512GB UFS 4.0 Internal Storage' }, { icon: 'bi-joystick', label: 'Gaming Controls', value: '520Hz Triggers', sub: 'Dual Capacitive Shoulder Buttons' }, { icon: 'bi-camera', label: 'Camera', value: '50MP Sony IMX890', sub: 'Triple-Lens \u00b7 OIS \u00b7 8K Video' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G', sub: 'Bluetooth 5.4 \u00b7 USB 3.2 Type-C' }] },
+            '2': { series: 'REDMAGIC 9 SERIES', edition: 'STEALTH', title: 'REDMAGIC 9 Pro', variant: 'Sleet \u00b7 Matte Obsidian Black', tagline: 'Stealth meets performance. The Obsidian Matte finish hides a beast within \u2014 Snapdragon 8 Gen 3, 10-layer ICE thermal system, and a bezel-less full-screen display.', img: '2/s-l1600-2023-12-09t115225-959-500x500.webp', priceOld: '₹64,999', price: '₹59,999', cpu: 'Snapdragon 8 Gen 3', display: '6.8\u2033 120Hz AMOLED', battery: '6500mAh | 80W', cooling: '10-Layer ICE Thermal', antutu: '2,170,000', antutuPct: 91, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Gen 3', sub: 'Octa-Core \u00b7 4nm Node' }, { icon: 'bi-display', label: 'Display', value: '6.8\u2033 AMOLED 120Hz', sub: '1116\u00d72480 \u00b7 1600nits Peak' }, { icon: 'bi-fan', label: 'Cooling', value: '10-Layer ICE 13.0', sub: 'Multi-Dimensional Thermal' }, { icon: 'bi-battery-charging', label: 'Battery', value: '6500mAh Dual-Cell', sub: '80W Charger Included' }, { icon: 'bi-memory', label: 'Memory', value: '12GB LPDDR5X', sub: '256GB UFS 4.0 Storage' }, { icon: 'bi-phone', label: 'Design', value: 'Flat Rear Glass', sub: 'Zero Camera Bump Profile' }, { icon: 'bi-camera', label: 'Camera', value: '50MP Triple System', sub: 'Sony IMX890 OIS Main' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G', sub: 'NFC \u00b7 Bluetooth 5.4' }] },
+            '3': { series: 'REDMAGIC 10 ULTRA', edition: 'NEW RELEASE', title: 'REDMAGIC 10 Pro', variant: 'Moonlight \u00b7 Ice Titanium Edition', tagline: 'The next generation is here. Snapdragon 8 Elite pushes boundaries with liquid metal composite cooling, 7050mAh ultra-battery, and a 1.5K 144Hz true bezel-less masterpiece.', img: '2/redmagic-gaming-mobile-phone-500x500.webp', priceOld: '₹79,999', price: '₹74,999', cpu: 'Snapdragon 8 Elite R4', display: '1.5K 144Hz BOE True Screen', battery: '7050mAh | 100W Hyper', cooling: 'Liquid Metal + 23K Fan', antutu: '3,110,000', antutuPct: 100, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Elite', sub: '4.32GHz Extreme Core \u00b7 3nm' }, { icon: 'bi-display', label: 'Display', value: '6.85\u2033 1.5K 144Hz', sub: '2000nits \u00b7 True Full Screen BOE' }, { icon: 'bi-fan', label: 'Cooling', value: 'Liquid Metal Composite', sub: '23,000 RPM RGB Active Fan' }, { icon: 'bi-battery-charging', label: 'Battery', value: '7050mAh Bull-Battery', sub: '100W HyperCharge \u00b7 0\u21920~35min' }, { icon: 'bi-memory', label: 'Memory', value: '24GB LPDDR5X', sub: '1TB UFS 4.1 High-Speed' }, { icon: 'bi-joystick', label: 'Gaming Chip', value: 'Red Core R3', sub: 'Dedicated AI Gaming Processor' }, { icon: 'bi-camera', label: 'Camera', value: '50MP + 50MP Dual OIS', sub: '8K \u00b7 Sony LYT-900 Sensor' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G mmWave', sub: 'BT 5.4 \u00b7 USB 3.2 Gen 2' }] },
+            '4': { series: 'REDMAGIC 9S LEADING', edition: 'RGB TURBO', title: 'REDMAGIC 9S Pro', variant: 'Cyclone \u00b7 RGB Transparent Dark', tagline: 'Transparent engineering meets RGB brilliance. The Cyclone edition puts the internals on display with 520Hz shoulder triggers, ICE 13.5 vapor chamber, and Snapdragon 8 Gen 3 Leading.', img: '2/617usrBXWwL._AC_UF894,1000_QL80_.jpg', priceOld: '₹74,999', price: '₹69,999', cpu: 'Snapdragon 8 Gen 3 Leading', display: '6.8\u2033 120Hz 1600nits UDC', battery: '6500mAh | 80W', cooling: 'ICE 13.5 Vapor Chamber', antutu: '2,275,000', antutuPct: 94, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'SD 8 Gen 3 Leading', sub: '3.4GHz Boosted Core' }, { icon: 'bi-display', label: 'Display', value: '6.8\u2033 AMOLED 120Hz', sub: 'UDC \u00b7 1600nits \u00b7 93.7% S2B' }, { icon: 'bi-fan', label: 'Cooling', value: 'ICE 13.5 Magic', sub: 'Custom RGB Fan + Vapor Chamber' }, { icon: 'bi-battery-charging', label: 'Battery', value: '6500mAh Dual-Cell', sub: '80W Quick Charge' }, { icon: 'bi-memory', label: 'Memory', value: '16GB LPDDR5X', sub: '512GB UFS 4.0' }, { icon: 'bi-joystick', label: 'Gaming Controls', value: '520Hz Triggers', sub: 'DTS:X Ultra Spatial Audio' }, { icon: 'bi-eye', label: 'Design', value: 'RGB Transparent', sub: 'Exposed internals + RGB backlight' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G', sub: 'Bluetooth 5.4 \u00b7 NFC' }] },
+            '5': { series: 'REDMAGIC 8 SERIES', edition: 'CLASSIC', title: 'REDMAGIC 8 Pro', variant: 'Matte Iron \u00b7 Cyber Armour Edition', tagline: 'The legend that started it all. Snapdragon 8 Gen 2 with ICE 11.0 active cooling, 6000mAh capacity, and a 6.8" AMOLED under-display camera screen.', img: '2/rm8_01-600x600.webp', priceOld: '₹59,999', price: '₹54,999', cpu: 'Snapdragon 8 Gen 2', display: '6.8\u2033 120Hz UDC AMOLED', battery: '6000mAh | 65W GaN', cooling: 'ICE 11.0 Magic Cooling', antutu: '1,620,000', antutuPct: 70, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Gen 2', sub: '4nm TSMC \u00b7 3.19GHz Prime' }, { icon: 'bi-display', label: 'Display', value: '6.8\u2033 AMOLED 120Hz', sub: 'UDC \u00b7 93.7% Screen-to-Body' }, { icon: 'bi-fan', label: 'Cooling', value: 'ICE 11.0', sub: '20,000 RPM Turbofan' }, { icon: 'bi-battery-charging', label: 'Battery', value: '6000mAh High Capacity', sub: '65W GaN Quick Charge' }, { icon: 'bi-memory', label: 'Memory', value: '12GB LPDDR5X', sub: '256GB UFS 4.0' }, { icon: 'bi-joystick', label: 'Gaming Controls', value: 'Dual X-Axis Motors', sub: 'Linear Haptic Feedback' }, { icon: 'bi-camera', label: 'Camera', value: '50MP Sony IMX766', sub: 'OIS \u00b7 4K60 Video' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 6E + 5G', sub: 'Bluetooth 5.3 \u00b7 NFC' }] },
+            '6': { series: 'ASTRA SPECIAL', edition: 'DUAL PACK', title: 'REDMAGIC Astra Duo', variant: 'Twin Flagship \u00b7 Cyber Chassis Bundle', tagline: 'Two flagships. One unstoppable bundle. Dual Snapdragon 8 Elite devices with 144Hz displays, twin turbo cascade cooling systems, and 7000mAh power each.', img: '1/Frame_2117131527_ca09770c-fed4-4a4c-8c3f-d936b58e94d5.webp', priceOld: '₹94,999', price: '₹84,999', cpu: 'Dual Snapdragon 8 Elite', display: 'Dual 144Hz Ultra AMOLED', battery: '7000mAh Dual Power', cooling: 'Twin Turbo Cascade ICE', antutu: '3,050,000', antutuPct: 98, specCards: [{ icon: 'bi-cpu', label: 'Processor (\u00d72)', value: 'Snapdragon 8 Elite R4', sub: 'Dual flagship silicon units' }, { icon: 'bi-display', label: 'Display (\u00d72)', value: '6.85\u2033 144Hz AMOLED', sub: 'Zero Bezel \u00b7 2000nits each' }, { icon: 'bi-fan', label: 'Cooling (\u00d72)', value: 'Twin Turbo Cascade', sub: 'ICE Thermal in both units' }, { icon: 'bi-battery-charging', label: 'Battery (\u00d72)', value: '7000mAh Each', sub: 'Extreme Dual Battery System' }, { icon: 'bi-memory', label: 'Memory (\u00d72)', value: '24GB LPDDR5X Each', sub: '1TB Per Device Storage Duo' }, { icon: 'bi-box-seam', label: 'Bundle Extras', value: 'Mecha Dock Included', sub: 'Custom Case for Both Phones' }, { icon: 'bi-camera', label: 'Camera System', value: '50MP OIS \u00d7 2 Devices', sub: '8K Video Capable' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G \u00d7 2', sub: 'Synchronized Network Modes' }] },
+            '7': { series: 'ROG ALLIANCE', edition: 'ESPORTS', title: 'ROG Phone 8 Pro', variant: 'AniMe Vision Edition \u00b7 Matrix Black', tagline: 'ASUS ROG Phone 8 Pro \u2014 the AniMe Vision matrix display on the back redefines gaming aesthetics. Snapdragon 8 Gen 3, GameCool 8 vapor chamber, monster battery.', img: '2/images.jpg', priceOld: '₹1,04,999', price: '₹94,999', cpu: 'Snapdragon 8 Gen 3', display: '6.78\u2033 165Hz 1ms AMOLED', battery: '5800mAh | 65W HyperCharge', cooling: 'GameCool 8 Vapor Chamber', antutu: '2,100,000', antutuPct: 88, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Gen 3', sub: '3.3GHz \u00b7 4nm TSMC Node' }, { icon: 'bi-display', label: 'Display', value: '6.78\u2033 AMOLED 165Hz', sub: '1ms Response \u00b7 720Hz Touch' }, { icon: 'bi-fan', label: 'Cooling', value: 'GameCool 8 System', sub: 'Stacked Vapor Chamber + Fan' }, { icon: 'bi-battery-charging', label: 'Battery', value: '5800mAh', sub: '65W HyperCharge + 15W Wireless' }, { icon: 'bi-memory', label: 'Memory', value: '16GB LPDDR5X', sub: '512GB UFS 4.0 \u00b7 VirtualRAM 16GB' }, { icon: 'bi-joystick', label: 'Gaming Controls', value: 'AirTrigger 6', sub: 'Ultrasonic Pressure Triggers' }, { icon: 'bi-eye', label: 'Design', value: 'AniMe Matrix Back', sub: 'Customizable LED Matrix Display' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G', sub: 'BT 5.4 \u00b7 USB 3.2 Side Port' }] },
+            '8': { series: 'ROG ALLIANCE', edition: 'ULTIMATE', title: 'ROG Phone 7 Ultimate', variant: 'Storm White \u00b7 AeroActive Portal', tagline: 'The ROG Phone 7 Ultimate packs a motorized AeroActive Portal that opens to reveal airflow channels, paired with Snapdragon 8 Gen 2 and a ROG Vision secondary display.', img: '2/images (1).jpg', priceOld: '₹84,999', price: '₹79,999', cpu: 'Snapdragon 8 Gen 2', display: '6.78\u2033 165Hz 1ms OLED', battery: '6000mAh | 65W Hyper', cooling: 'AeroActive Portal Flow', antutu: '1,680,000', antutuPct: 72, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Gen 2', sub: 'Overclocked 3.2GHz \u00b7 4nm' }, { icon: 'bi-display', label: 'Display', value: '6.78\u2033 Samsung AMOLED', sub: '165Hz \u00b7 720Hz Touch Sampling' }, { icon: 'bi-fan', label: 'Cooling', value: 'Motorized AeroActive Portal', sub: 'Airflow Channel + ROG Fan Case' }, { icon: 'bi-battery-charging', label: 'Battery', value: '6000mAh Dual Battery', sub: '65W Charger in Box' }, { icon: 'bi-memory', label: 'Memory', value: '16GB LPDDR5X', sub: '512GB UFS 4.0' }, { icon: 'bi-eye', label: 'Design', value: 'ROG Vision Back Display', sub: 'Color Matrix Secondary Screen' }, { icon: 'bi-camera', label: 'Camera', value: '50MP IMX766 OIS', sub: '4K60fps \u00b7 Super Night Mode' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 6E + 5G', sub: 'BT 5.3 \u00b7 Side USB-C Port' }] },
+            'hero': { series: 'REDMAGIC 11S PRO', edition: 'GAMING PHONE', title: 'REDMAGIC 11S Pro', variant: 'The Coolest Way to Dominate', tagline: 'The next generation of REDMAGIC gaming phones. Engineered for supreme esports performance with industry-leading ICE 14.0 cooling, Snapdragon 8 Elite silicon, and next-gen 165Hz display.', img: 'hero/PHONE.png', priceOld: '₹74,999', price: '₹64,999', cpu: 'Snapdragon 8 Elite', display: '6.85\u2033 165Hz AMOLED', battery: '6500mAh | 100W', cooling: 'ICE 14.0 Active Fan', antutu: '3,200,000', antutuPct: 100, specCards: [{ icon: 'bi-cpu', label: 'Processor', value: 'Snapdragon 8 Elite', sub: '4.32GHz Prime \u00b7 3nm TSMC' }, { icon: 'bi-display', label: 'Display', value: '6.85\u2033 AMOLED 165Hz', sub: '2000nits \u00b7 True Full Screen' }, { icon: 'bi-fan', label: 'Cooling', value: 'ICE 14.0 Active Fan', sub: '25,000 RPM RGB Turbofan' }, { icon: 'bi-battery-charging', label: 'Battery', value: '6500mAh', sub: '100W HyperCharge \u00b7 0\u219135min' }, { icon: 'bi-memory', label: 'Memory', value: '24GB LPDDR5X', sub: '512GB UFS 4.1 High-Speed' }, { icon: 'bi-joystick', label: 'Gaming Controls', value: '520Hz Triggers', sub: 'Ultra-Precise Capacitive Buttons' }, { icon: 'bi-camera', label: 'Camera', value: '50MP Sony LYT-900', sub: 'Dual OIS \u00b7 8K Video \u00b7 RAW' }, { icon: 'bi-wifi', label: 'Connectivity', value: 'Wi-Fi 7 + 5G mmWave', sub: 'BT 5.4 \u00b7 USB 3.2 Gen 2' }] }
+        };
+
+        // Inject multi-perspective images
+        Object.keys(PHONES).forEach(k => {
+            PHONES[k].imgs = [PHONES[k].img, ...PHONE_PERSPECTIVE_IMGS];
+        });
+
+        // ALL 15 ASSETS FROM 2/PHONE ITEMS
+        const PHONE_ITEMS_CATALOG = [
+            {
+                title: 'Ultra Widescreen Esports Rig (2560px)',
+                cat: 'RIG',
+                badge: 'BATTLESTATION',
+                img: '2/PHONE ITEMS/2560__2x_3a0e6c70-f226-4bd4-adc0-27b0f294653e_x1338.webp',
+                desc: 'Ultra widescreen 2560px multi-monitor esports command center integration.'
+            },
+            {
+                title: 'Cinema Panoramic Battlestation (2560px)',
+                cat: 'GAMING',
+                badge: 'CINEMA DISPLAY',
+                img: '2/PHONE ITEMS/2560__2x_c70f72fe-3d77-4d89-b462-479892c71cbb_x993.webp',
+                desc: 'Wide-angle panoramic field of view with customized esports color profile.'
+            },
+            {
+                title: 'Desktop Battlestation Gaming Hub',
+                cat: 'RIG',
+                badge: 'STUDIO DESK',
+                img: '2/PHONE ITEMS/PC_4a9dfd9b-1f08-4d75-b972-46fa5c585583.webp',
+                desc: 'Seamless zero-latency REDMAGIC wireless PC casting setup with keyboard and mouse.'
+            },
+            {
+                title: 'REDMAGIC Studio PC Desktop Experience',
+                cat: 'RIG',
+                badge: 'PC DESKTOP',
+                img: '2/PHONE ITEMS/desktop-experience-cover-1_2x_880e4b98-45d5-4729-84ab-59a2c4b79383_x1070.webp',
+                desc: 'Direct desktop workstation mode offering PC gaming control and multi-window productivity.'
+            },
+            {
+                title: 'Horizontal Gaming Stance View',
+                cat: 'GAMING',
+                badge: 'HORIZONTAL',
+                img: '2/PHONE ITEMS/horizontal tab.webp',
+                desc: 'Dual ergonomic grip view designed for instant 520Hz capacitive shoulder triggers reach.'
+            },
+            {
+                title: 'Arena Breakout 165Hz Ray-Tracing',
+                cat: 'GAMING',
+                badge: 'ESPORTS 165Hz',
+                img: '2/PHONE ITEMS/Arena_Breakout_b6ad423b-746a-41a5-b990-465716cd2f44_1780x.webp',
+                desc: 'Tactical mobile extraction shooter running at stable 165 FPS with hardware ray tracing.'
+            },
+            {
+                title: 'Wuthering Waves Ultra Ray-Tracing',
+                cat: 'GAMING',
+                badge: 'OPEN WORLD',
+                img: '2/PHONE ITEMS/PC-Wuthering_Waves_1780x.webp',
+                desc: 'Intense graphical combat fidelity with high-frame stabilization and zero frame stutter.'
+            },
+            {
+                title: 'Game Space Esports Telemetry HUD',
+                cat: 'GAMING',
+                badge: 'GAME SPACE',
+                img: '2/PHONE ITEMS/gamea.webp',
+                desc: 'Real-time CPU/GPU clock monitors, customizable aim assistance crosshairs, and fan speed dials.'
+            },
+            {
+                title: 'Snapdragon ICE Processor Silicon Die',
+                cat: 'HARDWARE',
+                badge: 'SILICON CORE',
+                img: '2/PHONE ITEMS/procresor.webp',
+                desc: 'Extreme 3nm/4nm gaming processor paired with proprietary Red Core gaming co-processor.'
+            },
+            {
+                title: "World's Fastest Mobile CPU Record",
+                cat: 'HARDWARE',
+                badge: 'FLAGSHIP CPU',
+                img: '2/PHONE ITEMS/World_s_Fastest_Mobile_CPU_e5983fd3-2e1a-4431-a150-5ea4f92cbfcc.webp',
+                desc: 'Blistering CPU clock speed exceeding 4.32GHz delivering industry benchmark victory.'
+            },
+            {
+                title: 'Dual Turbo Aerospace Chassis Frame',
+                cat: 'HARDWARE',
+                badge: '1780px FRAME',
+                img: '2/PHONE ITEMS/Frame_2117131520_1780x.webp',
+                desc: 'Aviation-grade metal unibody skeleton with integrated thermal transfer conduits.'
+            },
+            {
+                title: 'Powerhouse Performance Matrix',
+                cat: 'HARDWARE',
+                badge: 'POWERHOUSE',
+                img: '2/PHONE ITEMS/A_Powerhouse_Performance_c60f2c11-4124-4684-81cb-a06c4e7f6922.avif',
+                desc: 'Uncompromising sustained power delivery under heavy continuous competitive tournament play.'
+            },
+            {
+                title: 'ICE 10-Layer Cooling Chamber',
+                cat: 'COOLING',
+                badge: '1440px CHAMBER',
+                img: '2/PHONE ITEMS/EN-04_e86bbd1c-835e-4d00-a0d5-c70b8b5e6111_1440x.webp',
+                desc: '10,182mm² 3D ICE Vapor Chamber combined with superconducting copper foil.'
+            },
+            {
+                title: 'ICE Multi-Layer Thermal Dispersion',
+                cat: 'COOLING',
+                badge: '1780px LIQUID',
+                img: '2/PHONE ITEMS/image_20d45ce9-2be2-4f47-9fcc-e32d815c932f_1780x.webp',
+                desc: 'High-speed active liquid dissipation layer keeping hand-grip temperatures ice cool.'
+            },
+            {
+                title: 'Esports Expansion & Tactical Module',
+                cat: 'HARDWARE',
+                badge: 'EXPANSION',
+                img: '2/PHONE ITEMS/+.webp',
+                desc: 'Modular tactical upgrades, tournament attachments, and magnetic cooling accessories.'
+            }
+        ];
+
+        const params = new URLSearchParams(window.location.search);
+        const phoneId = params.get('id') || '1';
+        const phone = PHONES[phoneId] || PHONES['1'];
+
+        document.title = 'REDMAGIC | ' + phone.title + ' - ' + phone.variant;
+        document.getElementById('heroSeries').textContent = phone.series;
+        document.getElementById('heroEdition').textContent = phone.edition;
+        document.getElementById('heroTitle').textContent = phone.title;
+        document.getElementById('heroVariant').textContent = phone.variant;
+        document.getElementById('heroTagline').textContent = phone.tagline;
+        document.getElementById('heroPriceOld').textContent = phone.priceOld;
+        document.getElementById('heroPrice').textContent = phone.price;
+        document.getElementById('chipCpu').textContent = phone.cpu;
+        document.getElementById('chipDisplay').textContent = phone.display;
+        document.getElementById('chipBattery').textContent = phone.battery;
+        document.getElementById('chipCooling').textContent = phone.cooling;
+        document.getElementById('heroPhoneImg').src = phone.img;
+        document.getElementById('heroPhoneImg').alt = phone.title;
+        document.getElementById('buyTitle').textContent = phone.title;
+        document.getElementById('buySubtitle').textContent = phone.variant + ' \u2022 Ready to ship in 2-3 business days';
+        document.getElementById('buyPrice').textContent = phone.price;
+        document.getElementById('bAntutu').textContent = phone.antutu;
+        if (document.getElementById('kpiAntutu')) document.getElementById('kpiAntutu').textContent = phone.antutu;
+        if (document.getElementById('sideCpuVal')) document.getElementById('sideCpuVal').textContent = phone.cpu;
+        if (document.getElementById('sideBatteryVal')) document.getElementById('sideBatteryVal').textContent = phone.battery;
+        if (document.getElementById('cartItemThumb')) document.getElementById('cartItemThumb').src = phone.img;
+        if (document.getElementById('cartItemTitle')) document.getElementById('cartItemTitle').textContent = phone.title;
+        if (document.getElementById('cartItemPrice')) document.getElementById('cartItemPrice').textContent = phone.price;
+        if (document.getElementById('cartSubtotalDetail')) document.getElementById('cartSubtotalDetail').textContent = phone.price;
+        if (document.getElementById('cartTotalDetail')) document.getElementById('cartTotalDetail').textContent = phone.price;
+        if (document.getElementById('wishItemThumb')) document.getElementById('wishItemThumb').src = phone.img;
+        if (document.getElementById('wishItemTitle')) document.getElementById('wishItemTitle').textContent = phone.title;
+        if (document.getElementById('wishItemPrice')) document.getElementById('wishItemPrice').textContent = phone.price;
+
+        // Thumbs
+        const thumbList = document.getElementById('thumbList');
+        phone.imgs.forEach((src, i) => {
+            const div = document.createElement('div');
+            div.className = 'thumb-item' + (i === 0 ? ' active' : '');
+            div.innerHTML = '<img src="' + src + '" alt="thumb">';
+            div.title = 'View Perspective #' + (i + 1);
+            div.onclick = () => {
+                switchPhonePerspective(src, null, null);
+            };
+            thumbList.appendChild(div);
+        });
+
+        // Prevent full page scrolling and provide smooth scrolling inside thumbList
+        if (thumbList) {
+            thumbList.addEventListener('wheel', function (e) {
+                const delta = e.deltaY || e.detail;
+                if (window.innerWidth <= 768) {
+                    thumbList.scrollBy({
+                        left: delta,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    thumbList.scrollBy({
+                        top: delta,
+                        behavior: 'smooth'
+                    });
+                }
+                e.preventDefault();
+            }, { passive: false });
+        }
+
+        let currentPerspectiveSrc = '2/PHONE ITEMS/procresor.webp';
+        let currentPerspectiveLabel = 'ICE CHIP CORE';
+
+        function equipCurrentPerspectiveToStage() {
+            switchPhonePerspective(currentPerspectiveSrc, null, null, currentPerspectiveLabel);
+            const heroWrap = document.getElementById('heroPhoneWrap');
+            if (heroWrap) heroWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('toastTitle').textContent = 'Equipped to Stage!';
+            document.getElementById('toastDesc').textContent = currentPerspectiveLabel + ' loaded on hero stage.';
+            new bootstrap.Toast(document.getElementById('cartToast')).show();
+        }
+
+        // Switch phone stance / perspective
+        function switchPhonePerspective(src, type, btn, label, iconClass) {
+            currentPerspectiveSrc = src;
+            if (label) currentPerspectiveLabel = label;
+
+            const heroImg = document.getElementById('heroPhoneImg');
+            if (heroImg) {
+                heroImg.style.opacity = '1';
+                heroImg.style.transform = 'none';
+                heroImg.src = src;
+            }
+
+            // Also synchronize component preview window in the card below the phone
+            const previewImg = document.getElementById('horizontalTabPreviewImg');
+            if (previewImg) {
+                previewImg.style.opacity = '1';
+                previewImg.src = src;
+            }
+
+            const badgeEl = document.getElementById('previewTagBadge');
+            if (badgeEl && label) {
+                badgeEl.innerHTML = `<i class="bi ${iconClass || 'bi-cpu-fill'} me-1"></i> ${label}`;
+            }
+
+            document.querySelectorAll('.btn-horizontal-click').forEach(b => b.classList.remove('active'));
+            if (btn) {
+                btn.classList.add('active');
+            } else {
+                document.querySelectorAll('.btn-horizontal-click').forEach(b => {
+                    const oc = b.getAttribute('onclick') || '';
+                    if (oc.includes(src)) b.classList.add('active');
+                });
+            }
+
+            // Sync thumbnail active state
+            document.querySelectorAll('.thumb-item').forEach(t => {
+                const img = t.querySelector('img');
+                if (img && img.getAttribute('src') === src) {
+                    t.classList.add('active');
+                    t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                } else {
+                    t.classList.remove('active');
+                }
+            });
+        }
+
+
+
+        // Benchmark telemetry data per game
+        const BENCHMARK_GAMES = {
+            honkai: {
+                desc: 'Providing unmatched performance with 61.01 FPS sustained performance during the most demanding matches for a completely seamless gaming experience.',
+                avg: '61.01',
+                avgComp: '(vs 59.3)',
+                low: '59.8',
+                lowComp: '(vs 39.2)',
+                drop: '0.12',
+                dropComp: '(vs 4.01)',
+                rmPath: 'M 30 32 L 180 32 L 320 33 L 460 32 L 580 32',
+                rmArea: 'M 30 32 L 180 32 L 320 33 L 460 32 L 580 32 L 580 170 L 30 170 Z',
+                compPath: 'M 30 35 Q 180 40 320 85 T 480 120 T 580 135'
+            },
+            arena: {
+                desc: 'Battlefield-grade 165Hz Ray-Tracing stability with 165.0 FPS average and zero thermal throttling over continuous tactical sessions.',
+                avg: '165.0',
+                avgComp: '(vs 138.5)',
+                low: '161.4',
+                lowComp: '(vs 84.6)',
+                drop: '0.08',
+                dropComp: '(vs 5.12)',
+                rmPath: 'M 30 25 L 180 25 L 320 26 L 460 25 L 580 25',
+                rmArea: 'M 30 25 L 180 25 L 320 26 L 460 25 L 580 25 L 580 170 L 30 170 Z',
+                compPath: 'M 30 30 Q 180 45 320 95 T 480 140 T 580 155'
+            },
+            wuthering: {
+                desc: 'Max graphic open-world combat at locked 120 FPS with Adreno Next-Gen hardware acceleration and zero frame drops.',
+                avg: '120.0',
+                avgComp: '(vs 101.2)',
+                low: '117.8',
+                lowComp: '(vs 62.4)',
+                drop: '0.15',
+                dropComp: '(vs 4.88)',
+                rmPath: 'M 30 28 L 180 28 L 320 29 L 460 28 L 580 28',
+                rmArea: 'M 30 28 L 180 28 L 320 29 L 460 28 L 580 28 L 580 170 L 30 170 Z',
+                compPath: 'M 30 32 Q 180 42 320 90 T 480 130 T 580 145'
+            }
+        };
+
+        function switchGameBenchmark(gameKey, btn) {
+            document.querySelectorAll('.benchmark-tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const data = BENCHMARK_GAMES[gameKey] || BENCHMARK_GAMES.honkai;
+            const descEl = document.getElementById('standardDesc');
+            const avgEl = document.getElementById('bmAvgFps');
+            const avgCompEl = document.getElementById('bmAvgComp');
+            const lowEl = document.getElementById('bmLowFps');
+            const lowCompEl = document.getElementById('bmLowComp');
+            const dropEl = document.getElementById('bmDropFps');
+            const dropCompEl = document.getElementById('bmDropComp');
+            const rmPath = document.getElementById('bmRmPath');
+            const rmArea = document.getElementById('bmRmArea');
+            const compPath = document.getElementById('bmCompPath');
+
+            if (descEl) descEl.textContent = data.desc;
+            if (avgEl) avgEl.textContent = data.avg;
+            if (avgCompEl) avgCompEl.textContent = data.avgComp;
+            if (lowEl) lowEl.textContent = data.low;
+            if (lowCompEl) lowCompEl.textContent = data.lowComp;
+            if (dropEl) dropEl.textContent = data.drop;
+            if (dropCompEl) dropCompEl.textContent = data.dropComp;
+
+            if (rmPath) rmPath.setAttribute('d', data.rmPath);
+            if (rmArea) rmArea.setAttribute('d', data.rmArea);
+            if (compPath) compPath.setAttribute('d', data.compPath);
+        }
+
+        // Jump smoothly to a category in the Arsenal gallery
+        function jumpToCategory(cat) {
+            const gallerySec = document.getElementById('phoneItemsGallery');
+            if (gallerySec) {
+                gallerySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // Find and activate corresponding filter button
+            document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                const onclickAttr = b.getAttribute('onclick') || '';
+                if (onclickAttr.includes(`'${cat}'`)) {
+                    b.click();
+                }
+            });
+        }
+
+        function simulateTelemetryPing() {
+            const btn = event ? event.currentTarget : null;
+            if (btn) btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> PINGING...';
+            setTimeout(() => {
+                if (btn) btn.innerHTML = '<i class="bi bi-check-circle-fill me-1 text-success"></i> TELEMETRY SYNCED';
+                document.getElementById('toastTitle').textContent = 'Live Telemetry Synced';
+                document.getElementById('toastDesc').textContent = 'Phone sensor diagnostics and thermal graph updated in real-time.';
+                new bootstrap.Toast(document.getElementById('cartToast')).show();
+                setTimeout(() => {
+                    if (btn) btn.innerHTML = '<i class="bi bi-arrow-repeat me-1"></i> REFRESH TELEMETRY';
+                }, 2500);
+            }, 600);
+        }
+
+        // Fullscreen Lightbox
+        function openLightbox(src) {
+            const lbImg = document.getElementById('lightboxImage');
+            if (lbImg) lbImg.src = src;
+            const modal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+            modal.show();
+        }
+
+        // Equip item from gallery to Hero stage
+        function equipItemToStage(src, title) {
+            switchPhonePerspective(src, null, null, title);
+            const heroWrap = document.getElementById('heroPhoneWrap');
+            if (heroWrap) {
+                heroWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            document.getElementById('toastTitle').textContent = 'Equipped to Stage!';
+            document.getElementById('toastDesc').textContent = title + ' is now displayed on the hero stage.';
+            new bootstrap.Toast(document.getElementById('cartToast')).show();
+        }
+
+        // Scroll reveal observer declared before any usage
+        const obs = new IntersectionObserver((entries, observer) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        // Render Phone Items Arsenal Gallery Grid
+        function renderPhoneItemsGallery(filter = 'ALL') {
+            const grid = document.getElementById('phoneItemsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const items = filter === 'ALL'
+                ? PHONE_ITEMS_CATALOG
+                : PHONE_ITEMS_CATALOG.filter(it => it.cat === filter);
+
+            items.forEach(it => {
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-6 col-lg-4 reveal';
+                col.innerHTML = `
+      <div class="item-gallery-card">
+        <div class="item-gallery-thumb-wrap" onclick="openLightbox('${it.img}')" style="cursor:pointer" title="Click to view full resolution">
+          <img src="${it.img}" alt="${it.title}" loading="lazy">
+          <span class="item-badge"><i class="bi bi-tag-fill me-1 text-danger"></i>${it.badge}</span>
+        </div>
+        <div class="item-gallery-content">
+          <div>
+            <h3 class="item-gallery-title">${it.title}</h3>
+            <p class="item-gallery-desc">${it.desc}</p>
+          </div>
+          <div class="item-gallery-actions">
+            <button type="button" class="btn-gallery-stage" onclick="equipItemToStage('${it.img}', '${it.title}')">
+              <i class="bi bi-display me-1"></i> EQUIP VIEW
+            </button>
+            <button type="button" class="btn-gallery-zoom" onclick="openLightbox('${it.img}')" title="Fullscreen Zoom">
+              <i class="bi bi-arrows-fullscreen"></i>
+            </button>
+            <button type="button" class="btn-gallery-zoom text-danger" onclick="addToCart()" title="Add to Cart">
+              <i class="bi bi-cart-plus-fill"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+                grid.appendChild(col);
+            });
+
+            // Re-observe reveals
+            document.querySelectorAll('#phoneItemsGrid .reveal').forEach(el => obs.observe(el));
+            if (window.reobserveScrollReveals) window.reobserveScrollReveals();
+        }
+
+        // Filter Phone Items Gallery
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderPhoneItemsGallery(category);
+        }
+
+        // Initialize Gallery
+        renderPhoneItemsGallery('ALL');
+
+        // Spec cards
+        const specsGrid = document.getElementById('specsGrid');
+        if (specsGrid && phone.specCards) {
+            phone.specCards.forEach(spec => {
+                const col = document.createElement('div');
+                col.className = 'col-12 col-sm-6 col-lg-3 reveal';
+                col.innerHTML = '<div class="spec-card"><div class="spec-card-icon"><i class="bi ' + spec.icon + '"></i></div><div class="spec-card-label">' + spec.label + '</div><div class="spec-card-value">' + spec.value + '</div><div class="spec-card-sub">' + spec.sub + '</div></div>';
+                specsGrid.appendChild(col);
+            });
+            if (window.reobserveScrollReveals) window.reobserveScrollReveals();
+        }
+
+        // Attach observer to all page reveal elements
+        document.querySelectorAll('.reveal').forEach(el => {
+            obs.observe(el);
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 150) {
+                el.classList.add('visible');
+            }
+        });
+
+        // Benchmark bars
+        let barsAnimated = false;
+        const benchSec = document.querySelector('.benchmark-section');
+        const benchObs = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting && !barsAnimated) {
+                barsAnimated = true;
+                const pct = phone.antutuPct;
+                setTimeout(() => {
+                    document.getElementById('bAntutuBar').style.width = pct + '%';
+                    document.getElementById('bGeekBar').style.width = (pct * .88) + '%';
+                    document.getElementById('b3DBar').style.width = (pct * .82) + '%';
+                    document.getElementById('bTouchBar').style.width = (pct * .95) + '%';
+                }, 300);
+            }
+        }, { threshold: .3 });
+        benchObs.observe(benchSec);
+
+        // Header scroll state handler
+        const mainHeader = document.getElementById('mainHeader');
+        if (mainHeader) {
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 30) {
+                    mainHeader.classList.add('scrolled');
+                } else {
+                    mainHeader.classList.remove('scrolled');
+                }
+            });
+        }
+
+        function addToCart() {
+            document.getElementById('toastTitle').textContent = 'Added to Cart!';
+            document.getElementById('toastDesc').textContent = phone.title + ' (' + phone.price + ') added to your gaming cart.';
+            new bootstrap.Toast(document.getElementById('cartToast')).show();
+            const badge = document.getElementById('navCartBadge');
+            if (badge) {
+                let cnt = parseInt(badge.textContent) || 0;
+                badge.textContent = cnt + 1;
+            }
+            const thumb = document.getElementById('cartItemThumb');
+            const title = document.getElementById('cartItemTitle');
+            const price = document.getElementById('cartItemPrice');
+            const subtotal = document.getElementById('cartSubtotalDetail');
+            const total = document.getElementById('cartTotalDetail');
+            if (thumb && phone) thumb.src = phone.img;
+            if (title && phone) title.textContent = phone.title;
+            if (price && phone) price.textContent = phone.price;
+            if (subtotal && phone) subtotal.textContent = phone.price;
+            if (total && phone) total.textContent = phone.price;
+        }
+
+        function toggleWishlist(btn) {
+            const icon = document.getElementById('wishIcon');
+            const badge = document.getElementById('navWishlistBadge');
+            let cnt = parseInt(badge ? badge.textContent : 0) || 0;
+            if (icon && icon.classList.contains('bi-heart')) {
+                icon.classList.replace('bi-heart', 'bi-heart-fill');
+                if (btn) btn.style.color = '#ff1725';
+                if (badge) badge.textContent = cnt + 1;
+                document.getElementById('toastTitle').textContent = 'Saved to Wishlist!';
+                document.getElementById('toastDesc').textContent = phone.title + ' saved to your favorite loadout.';
+                new bootstrap.Toast(document.getElementById('cartToast')).show();
+            } else if (icon) {
+                icon.classList.replace('bi-heart-fill', 'bi-heart');
+                if (btn) btn.style.color = '';
+                if (badge) badge.textContent = Math.max(0, cnt - 1);
+            }
+        }
+
+        function proceedCheckout() {
+            const offcanvasEl = document.getElementById('cartOffcanvas');
+            if (offcanvasEl) {
+                const offInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                if (offInstance) offInstance.hide();
+            }
+            document.getElementById('toastTitle').textContent = 'Initiating Checkout';
+            document.getElementById('toastDesc').textContent = 'Connecting with 256-Bit SSL payment gateway...';
+            new bootstrap.Toast(document.getElementById('cartToast')).show();
+        }
+    </script>
+    <!-- Universal Scroll Animation Engine -->
+    <script src="scroll-animations.js"></script>
+</body>
+
+</html>
+

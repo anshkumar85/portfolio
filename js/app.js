@@ -1,0 +1,1270 @@
+/* ==========================================================================
+   ANSH KUMAR PORTFOLIO — CORE APPLICATION SCRIPT
+   Handles:
+   - Auto-generated sticky navbar & mobile drawer from window.CATEGORIES
+   - Active page highlighting & smooth page transitions
+   - Subtle custom cursor & magnetic button hover (respects reduced motion)
+   - Scroll-triggered reveal animations & subtle parallax
+   - Interactive category masonry filtering & Project Detail Lightbox
+   - Home, Category, About, and Contact page hydration
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ------------------------------------------------------------------------
+     UTILITIES
+     ------------------------------------------------------------------------ */
+  function encodeAssetPath(path) {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    // Encode local URI segments safely while preserving slashes
+    return path
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getCurrentPageKey() {
+    const file = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    if (file === "category.html" && params.get("cat")) {
+      return "cat:" + params.get("cat").toLowerCase();
+    }
+    return file || "index.html";
+  }
+
+  function getCategoryHref(cat) {
+    return cat.pageUrl || `category.html?cat=${encodeURIComponent(cat.slug)}`;
+  }
+
+  function findItemRef(categorySlug, itemId) {
+    const cat = (window.CATEGORIES || []).find((c) => c.slug === categorySlug);
+    if (!cat) return null;
+    const item = cat.items.find((it) => it.id === itemId);
+    if (!item) return null;
+    return { category: cat, item };
+  }
+
+  /* ------------------------------------------------------------------------
+     AUTO-GENERATED STICKY NAVBAR, MOBILE DRAWER & FOOTER
+     ------------------------------------------------------------------------ */
+  function buildNavigation() {
+    const header = document.getElementById("siteHeader");
+    const footer = document.getElementById("siteFooter");
+    const cfg = window.SITE_CONFIG || {};
+    const categories = window.CATEGORIES || [];
+    const currentKey = getCurrentPageKey();
+
+    const navItems = [
+      { label: "Home", href: "index.html", key: "index.html" },
+      ...categories.map((cat) => ({
+        label: cat.navLabel || cat.folder,
+        href: getCategoryHref(cat),
+        key: (cat.pageUrl || "").toLowerCase(),
+        altKey: "cat:" + cat.slug.toLowerCase(),
+        count: (cat.items || []).length
+      })),
+      { label: "About", href: "about.html", key: "about.html" },
+      { label: "Contact", href: "contact.html", key: "contact.html" }
+    ];
+
+    const isActive = (item) =>
+      currentKey === item.key || (item.altKey && currentKey === item.altKey);
+
+    if (header) {
+      header.innerHTML = `
+        <div class="container nav-inner">
+          <a href="index.html" class="brand-mark" data-nav-link aria-label="${escapeHtml(cfg.brandShort || "ANSH KUMAR")} Home">
+            <svg class="brand-ak-svg" viewBox="0 0 46 32" width="42" height="29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 29L13.5 3H20.5L16.2 13.5H23.2L20.8 19.2H13.8L9.6 29H2Z" fill="#ffffff"/>
+              <path d="M21 29L27.5 3H34L30.8 15.6L40.5 3H46L34.5 16.5L42 29H35.4L29.6 18.6L26.8 29H21Z" fill="#d4ff3f"/>
+            </svg>
+          </a>
+
+          <nav aria-label="Primary Navigation">
+            <ul class="nav-links">
+              ${navItems
+                .map(
+                  (item) => `
+                <li>
+                  <a href="${escapeHtml(item.href)}"
+                     class="nav-link ${isActive(item) ? "active" : ""}"
+                     ${isActive(item) ? 'aria-current="page"' : ""}
+                     data-nav-link>
+                    <span>${escapeHtml(item.label)}</span>
+                    ${
+                      typeof item.count === "number"
+                        ? `<span class="nav-count">${item.count}</span>`
+                        : ""
+                    }
+                  </a>
+                </li>`
+                )
+                .join("")}
+            </ul>
+          </nav>
+
+          <div class="nav-cta-wrap">
+            <a href="contact.html" class="btn btn-primary btn-sm nav-cta-desktop magnetic-btn" data-nav-link>
+              Hire Me ↗
+            </a>
+            <button
+              type="button"
+              class="nav-toggle"
+              id="navToggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileDrawer">
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Create Mobile Drawer
+      const drawer = document.createElement("div");
+      drawer.className = "mobile-drawer";
+      drawer.id = "mobileDrawer";
+      drawer.setAttribute("aria-hidden", "true");
+      drawer.innerHTML = `
+        <ul class="mobile-nav-list">
+          ${navItems
+            .map(
+              (item) => `
+            <li>
+              <a href="${escapeHtml(item.href)}"
+                 class="mobile-nav-link ${isActive(item) ? "active" : ""}"
+                 data-nav-link>
+                <span>${escapeHtml(item.label)}</span>
+                <span class="font-mono" style="font-size:0.85rem;color:var(--text-muted);">
+                  ${typeof item.count === "number" ? `${item.count} works` : "↗"}
+                </span>
+              </a>
+            </li>`
+            )
+            .join("")}
+        </ul>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="mailto:${escapeHtml(cfg.email || "")}" class="font-mono" style="color:var(--accent);font-size:0.9rem;">
+            ${escapeHtml(cfg.email || "")}
+          </a>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            ${(cfg.socials || [])
+              .map(
+                (s) =>
+                  `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(s.label)} ↗</a>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(drawer);
+
+      const toggleBtn = document.getElementById("navToggle");
+      toggleBtn.addEventListener("click", () => {
+        const open = drawer.classList.toggle("is-open");
+        toggleBtn.setAttribute("aria-expanded", String(open));
+        drawer.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+      });
+
+      drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          drawer.classList.remove("is-open");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          drawer.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        });
+      });
+
+      // Sticky shadow state on scroll
+      window.addEventListener(
+        "scroll",
+        () => {
+          header.classList.toggle("is-scrolled", window.scrollY > 24);
+        },
+        { passive: true }
+      );
+    }
+
+    if (footer) {
+      const year = new Date().getFullYear();
+      footer.innerHTML = `
+        <div class="container footer-inner">
+          <div>
+            <div class="font-display" style="font-weight:800;font-size:1.05rem;">
+              ${escapeHtml(cfg.name || "ANSH KUMAR")}
+            </div>
+            <div class="font-mono" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">
+              © ${year} • ${escapeHtml(cfg.role || "Graphic & UI/UX Designer")}
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <a href="index.html" data-nav-link>Home</a>
+            ${categories
+              .map(
+                (c) =>
+                  `<a href="${escapeHtml(getCategoryHref(c))}" data-nav-link>${escapeHtml(
+                    c.navLabel || c.folder
+                  )}</a>`
+              )
+              .join("")}
+            <a href="about.html" data-nav-link>About</a>
+            <a href="contact.html" data-nav-link>Contact</a>
+            ${(cfg.socials || [])
+              .map(
+                (s) =>
+                  `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                    s.label
+                  )} ↗</a>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     SMOOTH PAGE TRANSITIONS
+     ------------------------------------------------------------------------ */
+  function initPageTransitions() {
+    if (REDUCED_MOTION) return;
+
+    const curtain = document.createElement("div");
+    curtain.className = "page-transition";
+    document.body.appendChild(curtain);
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-nav-link]");
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || link.target === "_blank") {
+        return;
+      }
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      curtain.classList.add("is-entering");
+      window.setTimeout(() => {
+        window.location.href = href;
+      }, 220);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     CUSTOM CURSOR & MAGNETIC BUTTON HOVER
+     ------------------------------------------------------------------------ */
+  function initCursorAndMagnetics() {
+    if (REDUCED_MOTION || !FINE_POINTER) return;
+
+    const cursor = document.createElement("div");
+    cursor.className = "custom-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cursor);
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+
+    document.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      cursor.classList.add("is-visible");
+    });
+
+    document.addEventListener("mouseleave", () => {
+      cursor.classList.remove("is-visible");
+    });
+
+    document.addEventListener("mouseover", (e) => {
+      const interactive = e.target.closest("a, button, .project-card, .category-card, .filter-pill");
+      cursor.classList.toggle("is-hovering", Boolean(interactive));
+    });
+
+    function tickCursor() {
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      const offset = cursor.classList.contains("is-hovering") ? 26 : 14;
+      cursor.style.transform = `translate3d(${currentX - offset}px, ${currentY - offset}px, 0)`;
+      requestAnimationFrame(tickCursor);
+    }
+    requestAnimationFrame(tickCursor);
+
+    // Subtle magnetic pull on buttons
+    document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = (e.clientX - rect.left - rect.width / 2) * 0.18;
+        const relY = (e.clientY - rect.top - rect.height / 2) * 0.18;
+        btn.style.transform = `translate3d(${relX}px, ${relY}px, 0)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     SCROLL REVEAL, PARALLAX & SCROLLTIDE MOTION ENGINE
+     ------------------------------------------------------------------------ */
+  function initScrollEffects() {
+    const revealEls = document.querySelectorAll(".reveal-on-scroll");
+    if (REDUCED_MOTION || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    initScrolltideEngine();
+  }
+
+  function clamp01(val) {
+    return val < 0 ? 0 : val > 1 ? 1 : val;
+  }
+
+  function initScrolltideEngine() {
+    if (REDUCED_MOTION) return;
+    if (window.__tideInitialized) {
+      if (typeof window.__wakeTide === "function") window.__wakeTide();
+      return;
+    }
+    window.__tideInitialized = true;
+
+    // 1. Global Tide Scroll Progress Hairline
+    if (!document.getElementById("tideProgressBar")) {
+      const bar = document.createElement("div");
+      bar.id = "tideProgressBar";
+      bar.className = "tide-progress-bar";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
+    }
+
+    const root = document.documentElement;
+    const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+    const heroEl = document.querySelector(".hero, .category-hero");
+    const stageSection = document.getElementById("scrolltideSection");
+    const marqueeTrack = document.querySelector(".marquee-track");
+
+    let lastScrollY = window.scrollY;
+    let smoothScrollY = window.scrollY;
+    let velocity = 0;
+    let marqueeX = 0;
+    let rafActive = false;
+
+    function refreshTide() {
+      const winH = window.innerHeight || 800;
+      const docMax = Math.max(1, document.documentElement.scrollHeight - winH);
+      const rawY = window.scrollY;
+
+      // Smooth damped tide interpolation
+      smoothScrollY += (rawY - smoothScrollY) * 0.18;
+      const deltaY = rawY - lastScrollY;
+      lastScrollY = rawY;
+      velocity += (Math.max(-45, Math.min(45, deltaY)) - velocity) * 0.16;
+
+      // Global progress bar (0..1)
+      const globalProgress = clamp01(smoothScrollY / docMax);
+      root.style.setProperty("--tide-global", globalProgress.toFixed(4));
+      root.style.setProperty("--tide-vel", velocity.toFixed(2));
+
+      // Hero scrub (0..1 across hero height)
+      if (heroEl) {
+        const heroH = Math.max(320, heroEl.offsetHeight);
+        const heroP = clamp01(smoothScrollY / (heroH * 0.9));
+        root.style.setProperty("--tide-hero-p", heroP.toFixed(4));
+      }
+
+      // Subtle Parallax layers
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.getAttribute("data-parallax")) || 0.15;
+        el.style.transform = `translate3d(0, ${Math.round(smoothScrollY * speed)}px, 0)`;
+      });
+
+      // Scroll-scrubbed card entrance (--tide-enter: 0 -> 1 as card enters lower 88% of viewport)
+      const tideCards = document.querySelectorAll("[data-tide-card]");
+      tideCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const enter = clamp01((winH * 0.96 - rect.top) / (winH * 0.38));
+        card.style.setProperty("--tide-enter", enter.toFixed(3));
+      });
+
+      // Scrolltide Pinned Discipline Stage (index.html)
+      if (stageSection) {
+        const rect = stageSection.getBoundingClientRect();
+        const scrollableSpan = Math.max(1, stageSection.offsetHeight - winH);
+        const stageP = clamp01(-rect.top / scrollableSpan);
+        root.style.setProperty("--tide-stage-p", stageP.toFixed(4));
+
+        const chapters = stageSection.querySelectorAll(".tide-chapter-item");
+        const slides = stageSection.querySelectorAll(".tide-slide");
+        if (chapters.length && slides.length) {
+          const activeIdx = Math.min(
+            chapters.length - 1,
+            Math.floor(stageP * chapters.length * 0.999)
+          );
+          chapters.forEach((ch, idx) => ch.classList.toggle("is-active", idx === activeIdx));
+          slides.forEach((sl, idx) => sl.classList.toggle("is-active", idx === activeIdx));
+        }
+      }
+
+      // Velocity-boosted marquee tide current
+      if (marqueeTrack) {
+        const speedBoost = Math.abs(velocity) * 0.14;
+        marqueeX -= 0.7 + speedBoost;
+        const halfWidth = marqueeTrack.scrollWidth / 2 || 800;
+        if (Math.abs(marqueeX) >= halfWidth) marqueeX = 0;
+        marqueeTrack.style.animation = "none";
+        marqueeTrack.style.transform = `translate3d(${marqueeX.toFixed(1)}px, 0, 0)`;
+      }
+
+      if (
+        Math.abs(rawY - smoothScrollY) > 0.25 ||
+        Math.abs(velocity) > 0.15 ||
+        marqueeTrack
+      ) {
+        requestAnimationFrame(refreshTide);
+      } else {
+        rafActive = false;
+      }
+    }
+
+    function wakeTide() {
+      if (!rafActive) {
+        rafActive = true;
+        requestAnimationFrame(refreshTide);
+      }
+    }
+
+    window.__wakeTide = wakeTide;
+    window.addEventListener("scroll", wakeTide, { passive: true });
+    window.addEventListener("resize", wakeTide, { passive: true });
+    wakeTide();
+  }
+
+  /* ------------------------------------------------------------------------
+     LIGHTBOX PROJECT DETAIL MODAL (NEXT / PREVIOUS + KEYBOARD)
+     ------------------------------------------------------------------------ */
+  let lightboxState = {
+    items: [],
+    index: 0,
+    lastFocused: null
+  };
+
+  function ensureLightboxDom() {
+    let modal = document.getElementById("projectLightbox");
+    if (modal) return modal;
+
+    modal = document.createElement("div");
+    modal.id = "projectLightbox";
+    modal.className = "lightbox";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "lbTitle");
+    modal.innerHTML = `
+      <div class="lightbox-dialog">
+        <div class="lightbox-media" id="lbMedia"></div>
+        <div class="lightbox-sidebar">
+          <div>
+            <div class="lightbox-header">
+              <span class="lightbox-counter" id="lbCounter">01 / 01</span>
+              <button type="button" class="btn-icon" id="lbClose" aria-label="Close project view">✕</button>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="badge-chip badge-chip--accent" id="lbCategory">Category</span>
+            </div>
+            <h2 class="lightbox-title" id="lbTitle">Project Title</h2>
+            <p class="lightbox-desc" id="lbDesc"></p>
+
+            <div class="lightbox-meta-list">
+              <div class="lightbox-meta-row">
+                <span class="lightbox-meta-label">Tools & Stack</span>
+                <div class="lightbox-tools" id="lbTools"></div>
+              </div>
+              <div class="lightbox-meta-row">
+                <span class="lightbox-meta-label">Source File</span>
+                <span class="font-mono" id="lbFile" style="font-size:0.76rem;color:var(--text-secondary);word-break:break-all;"></span>
+              </div>
+            </div>
+
+            <div id="lbLiveWrap" style="margin-top:18px;display:none;">
+              <a href="#" id="lbLiveBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Launch Live Interactive Page ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="lightbox-nav">
+            <button type="button" class="btn btn-outline btn-sm" id="lbPrev">← Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="lbNext">Next →</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    return modal;
+  }
+
+  function renderLightboxItem() {
+    const entry = lightboxState.items[lightboxState.index];
+    if (!entry) return;
+
+    const mediaEl = document.getElementById("lbMedia");
+    const counterEl = document.getElementById("lbCounter");
+    const catEl = document.getElementById("lbCategory");
+    const titleEl = document.getElementById("lbTitle");
+    const descEl = document.getElementById("lbDesc");
+    const toolsEl = document.getElementById("lbTools");
+    const fileEl = document.getElementById("lbFile");
+    const liveWrap = document.getElementById("lbLiveWrap");
+    const liveBtn = document.getElementById("lbLiveBtn");
+
+    const src = encodeAssetPath(entry.file);
+    if (entry.mediaType === "video") {
+      mediaEl.innerHTML = `<video src="${escapeHtml(src)}" controls playsinline ${
+        entry.poster ? `poster="${escapeHtml(encodeAssetPath(entry.poster))}"` : ""
+      }></video>`;
+    } else {
+      mediaEl.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}" />`;
+    }
+
+    const total = lightboxState.items.length;
+    counterEl.textContent = `${String(lightboxState.index + 1).padStart(2, "0")} / ${String(
+      total
+    ).padStart(2, "0")}`;
+    catEl.textContent = entry.categoryLabel || entry.tag || "Project";
+    titleEl.textContent = entry.title;
+    descEl.textContent = entry.description || "";
+    fileEl.textContent = entry.file;
+
+    toolsEl.innerHTML = (entry.tools || ["Adobe Creative Cloud"])
+      .map((t) => `<span class="tool-tag">${escapeHtml(t)}</span>`)
+      .join("");
+
+    if (entry.liveUrl) {
+      liveWrap.style.display = "block";
+      liveBtn.href = encodeAssetPath(entry.liveUrl);
+      liveBtn.textContent = /figma\.com/i.test(entry.liveUrl)
+        ? "Open Live Figma Prototype ↗"
+        : "Launch Live Interactive Page ↗";
+    } else {
+      liveWrap.style.display = "none";
+    }
+  }
+
+  function openLightbox(items, startIndex) {
+    ensureLightboxDom();
+    lightboxState.items = items;
+    lightboxState.index = Math.max(0, Math.min(startIndex, items.length - 1));
+    lightboxState.lastFocused = document.activeElement;
+
+    renderLightboxItem();
+    const modal = document.getElementById("projectLightbox");
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById("projectLightbox");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    document.getElementById("lbMedia").innerHTML = "";
+    document.body.style.overflow = "";
+    if (lightboxState.lastFocused && typeof lightboxState.lastFocused.focus === "function") {
+      lightboxState.lastFocused.focus();
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (!lightboxState.items.length) return;
+    lightboxState.index =
+      (lightboxState.index + delta + lightboxState.items.length) % lightboxState.items.length;
+    renderLightboxItem();
+  }
+
+  /* ------------------------------------------------------------------------
+     PROJECT CARD TEMPLATE
+     ------------------------------------------------------------------------ */
+  function createProjectCardHtml(item, idx, categoryLabel, masonryMode) {
+    const thumbSrc = encodeAssetPath(item.mediaType === "video" ? item.poster || "" : item.file);
+    return `
+      <article class="project-card ${masonryMode ? "project-card--masonry masonry-item" : ""} reveal-on-scroll"
+               data-tide-card
+               tabindex="0"
+               role="button"
+               data-project-index="${idx}"
+               aria-label="View project ${escapeHtml(item.title)}">
+        <div class="project-thumb">
+          <img src="${escapeHtml(thumbSrc)}"
+               alt="${escapeHtml(item.title)}"
+               loading="lazy"
+               decoding="async" />
+          <div class="project-overlay">
+            <div class="project-overlay-top">
+              <span class="badge-chip badge-chip--accent">${escapeHtml(item.tag || categoryLabel)}</span>
+              <span class="badge-chip">${item.liveUrl ? "Live UI ↗" : "Inspect ↗"}</span>
+            </div>
+            <div class="project-overlay-bottom">
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml((item.tools || []).join(" • "))}</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-meta-bar">
+          <span class="project-meta-title">${escapeHtml(item.title)}</span>
+          <span class="project-meta-cat">${escapeHtml(item.tag || categoryLabel)}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
+     PAGE RENDERERS
+     ------------------------------------------------------------------------ */
+  function renderHomePage() {
+    const cfg = window.SITE_CONFIG;
+    const categories = window.CATEGORIES || [];
+
+    const totalWorks = categories.reduce((acc, c) => acc + (c.items || []).length, 0);
+    const statCountEl = document.getElementById("statTotalWorks");
+    const statCatEl = document.getElementById("statCategories");
+    if (statCountEl) statCountEl.textContent = `${totalWorks}+`;
+    if (statCatEl) statCatEl.textContent = `0${categories.length}`;
+
+    // Hero Featured Spotlight Card
+    const heroSpot = findItemRef("photoshope", "ps-nexora-neon") || {
+      category: categories[0],
+      item: categories[0]?.items[0]
+    };
+    const heroFrame = document.getElementById("heroSpotlight");
+    if (heroFrame && heroSpot?.item) {
+      heroFrame.innerHTML = `
+        <img src="${escapeHtml(encodeAssetPath(heroSpot.item.file))}"
+             alt="${escapeHtml(heroSpot.item.title)}" />
+        <div class="hero-featured-caption">
+          <div>
+            <div class="hero-caption-label">Featured Visual • ${escapeHtml(
+              heroSpot.category.navLabel
+            )}</div>
+            <div class="hero-caption-title">${escapeHtml(heroSpot.item.title)}</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="heroSpotlightOpen">View</button>
+        </div>
+      `;
+    }
+
+    // Featured Work Grid (3-6 best pieces)
+    const featuredGrid = document.getElementById("featuredGrid");
+    const featuredList = (cfg.featuredRefs || [])
+      .map((ref) => {
+        const found = findItemRef(ref.category, ref.id);
+        return found
+          ? {
+              ...found.item,
+              categoryLabel: found.category.navLabel
+            }
+          : null;
+      })
+      .filter(Boolean);
+
+    if (featuredGrid) {
+      featuredGrid.innerHTML = featuredList
+        .map((item, idx) => createProjectCardHtml(item, idx, item.categoryLabel, false))
+        .join("");
+
+      featuredGrid.querySelectorAll(".project-card").forEach((card) => {
+        const open = () => openLightbox(featuredList, Number(card.dataset.projectIndex));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+
+      const spotBtn = document.getElementById("heroSpotlightOpen");
+      if (spotBtn) {
+        spotBtn.addEventListener("click", () => openLightbox(featuredList, 0));
+      }
+    }
+
+    // Scrolltide Pinned Discipline Showcase (index.html)
+    const chaptersWrap = document.getElementById("scrolltideChapters");
+    const slidesWrap = document.getElementById("scrolltideSlides");
+    const stageSection = document.getElementById("scrolltideSection");
+    if (chaptersWrap && slidesWrap && categories.length) {
+      chaptersWrap.innerHTML = categories
+        .map(
+          (cat, i) => `
+          <div class="tide-chapter-item ${i === 0 ? "is-active" : ""}" data-tide-index="${i}">
+            <div class="tide-chapter-top">
+              <span class="tide-chapter-title">${escapeHtml(cat.title)}</span>
+              <span class="font-mono" style="font-size:0.74rem;color:var(--accent);">0${
+                i + 1
+              } • ${cat.items.length} WORKS</span>
+            </div>
+            <p class="tide-chapter-desc">${escapeHtml(cat.description)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      slidesWrap.innerHTML = categories
+        .map(
+          (cat, i) => `
+          <div class="tide-slide ${i === 0 ? "is-active" : ""}">
+            <img src="${escapeHtml(encodeAssetPath(cat.bannerImage || cat.items[0]?.file || ""))}"
+                 alt="${escapeHtml(cat.title)}"
+                 loading="lazy" />
+            <div class="tide-slide-caption">
+              <div>
+                <div class="hero-caption-label">0${i + 1} / ${escapeHtml(
+            cat.navLabel || cat.folder
+          )}</div>
+                <div class="hero-caption-title">${escapeHtml(cat.title)}</div>
+              </div>
+              <a href="${escapeHtml(getCategoryHref(cat))}" class="btn btn-primary btn-sm" data-nav-link>
+                Open Folder ↗
+              </a>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      // Allow clicking a discipline chapter to smoothly scroll to that scrolltide checkpoint
+      chaptersWrap.querySelectorAll(".tide-chapter-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          const idx = Number(item.dataset.tideIndex);
+          if (window.innerWidth <= 920 || REDUCED_MOTION || !stageSection) {
+            chaptersWrap.querySelectorAll(".tide-chapter-item").forEach((c, j) =>
+              c.classList.toggle("is-active", j === idx)
+            );
+            slidesWrap.querySelectorAll(".tide-slide").forEach((s, j) =>
+              s.classList.toggle("is-active", j === idx)
+            );
+            return;
+          }
+          const span = Math.max(1, stageSection.offsetHeight - window.innerHeight);
+          const stageTop = stageSection.getBoundingClientRect().top + window.scrollY;
+          const targetP = (idx + 0.35) / categories.length;
+          window.scrollTo({
+            top: stageTop + span * targetP,
+            behavior: "smooth"
+          });
+        });
+      });
+    }
+
+    // Home Figma UI/UX Prototypes Showcase
+    const figmaCat = categories.find((c) => c.slug === "figma");
+    const figmaGrid = document.getElementById("figmaShowcaseGrid");
+    if (figmaGrid && figmaCat && Array.isArray(figmaCat.livePrototypes)) {
+      figmaGrid.innerHTML = figmaCat.livePrototypes
+        .map(
+          (proto) => `
+          <article class="prototype-card reveal-on-scroll" style="padding:0;overflow:hidden;">
+            ${
+              proto.previewImage
+                ? `<div class="project-thumb" style="aspect-ratio:16/10;border-bottom:1px solid var(--border-subtle);">
+                    <img src="${escapeHtml(encodeAssetPath(proto.previewImage))}"
+                         alt="${escapeHtml(proto.title)}"
+                         loading="lazy" />
+                  </div>`
+                : ""
+            }
+            <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;flex:1;">
+              <div>
+                <span class="badge-chip badge-chip--accent" style="margin-bottom:12px;">${escapeHtml(
+                  proto.badge
+                )}</span>
+                <h3 style="font-size:1.35rem;">${escapeHtml(proto.title)}</h3>
+                <p style="margin-top:8px;">${escapeHtml(proto.description)}</p>
+              </div>
+              <div class="prototype-actions">
+                <a href="${escapeHtml(encodeAssetPath(proto.url))}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary btn-sm magnetic-btn">
+                  ${escapeHtml(proto.ctaLabel || "Open Prototype ↗")}
+                </a>
+                <a href="${escapeHtml(getCategoryHref(figmaCat))}"
+                   class="btn btn-outline btn-sm"
+                   data-nav-link>
+                  Explore UI Screens →
+                </a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Home InDesign & Editorial Print Showcase
+    const indesignCat = categories.find((c) => c.slug === "indesign");
+    const indesignGrid = document.getElementById("indesignShowcaseGrid");
+    if (indesignGrid && indesignCat && Array.isArray(indesignCat.items)) {
+      const previewItems = indesignCat.items.slice(0, 3).map((it) => ({
+        ...it,
+        categoryLabel: indesignCat.navLabel
+      }));
+      indesignGrid.innerHTML = previewItems
+        .map((item, idx) => createProjectCardHtml(item, idx, indesignCat.navLabel, false))
+        .join("");
+
+      indesignGrid.querySelectorAll(".project-card").forEach((card) => {
+        const open = () => openLightbox(previewItems, Number(card.dataset.projectIndex));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // Category Cards (Auto-generated from sub-folders)
+    const catGrid = document.getElementById("categoryCardsGrid");
+    if (catGrid) {
+      catGrid.innerHTML = categories
+        .map(
+          (cat, i) => `
+          <a href="${escapeHtml(getCategoryHref(cat))}" class="category-card reveal-on-scroll" data-tide-card data-nav-link>
+            <div class="category-card-bg">
+              <img src="${escapeHtml(encodeAssetPath(cat.bannerImage || cat.items[0]?.file || ""))}"
+                   alt="${escapeHtml(cat.title)}"
+                   loading="lazy" />
+            </div>
+            <div class="category-card-top">
+              <span class="category-index">0${i + 1} / FOLDER: ${escapeHtml(cat.folder.toUpperCase())}</span>
+              <span class="category-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3 class="category-card-title">${escapeHtml(cat.title)}</h3>
+              <p class="category-card-desc">${escapeHtml(cat.description)}</p>
+              <div class="category-card-meta">
+                ${cat.items.length} Projects ${
+            cat.livePrototypes ? `• ${cat.livePrototypes.length} Live HTML Pages` : ""
+          }
+              </div>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    // Home About Teaser + Email Copy
+    const homeBioEl = document.getElementById("homeAboutBio");
+    if (homeBioEl) homeBioEl.textContent = cfg.shortBio;
+
+    const homeEmailEl = document.getElementById("homeEmailText");
+    if (homeEmailEl) homeEmailEl.textContent = cfg.email;
+
+    bindEmailCopyButtons();
+  }
+
+  function renderCategoryPage(explicitSlug) {
+    const params = new URLSearchParams(window.location.search);
+    const slug = (explicitSlug || params.get("cat") || "").toLowerCase();
+    const categories = window.CATEGORIES || [];
+    const cat = categories.find((c) => c.slug.toLowerCase() === slug) || categories[0];
+    if (!cat) return;
+
+    document.title = `${cat.title} — ${window.SITE_CONFIG.name}`;
+
+    const bannerImg = document.getElementById("catBannerImg");
+    const eyebrow = document.getElementById("catEyebrow");
+    const title = document.getElementById("catTitle");
+    const desc = document.getElementById("catDesc");
+    const countLabel = document.getElementById("catCountLabel");
+
+    if (bannerImg) {
+      bannerImg.src = encodeAssetPath(cat.bannerImage || cat.items[0]?.file || "");
+      bannerImg.alt = cat.title;
+    }
+    if (eyebrow) eyebrow.textContent = `Folder / ${cat.folder}`;
+    if (title) title.textContent = cat.title;
+    if (desc) desc.textContent = cat.description;
+
+    // Live Prototypes section (for Red Magic UI/UX & Figma UI/UX folders)
+    const protoSection = document.getElementById("livePrototypesWrap");
+    if (protoSection && Array.isArray(cat.livePrototypes) && cat.livePrototypes.length) {
+      protoSection.style.display = "block";
+      protoSection.innerHTML = `
+        <div class="section-header" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">${escapeHtml(cat.prototypeEyebrow || "Interactive HTML Builds")}</span>
+            <h2 class="section-heading" style="font-size:clamp(1.5rem,2.6vw,2.2rem);margin-top:8px;">
+              ${escapeHtml(cat.prototypeHeading || "Live Coded UI/UX Prototypes")}
+            </h2>
+          </div>
+          <p class="section-sub" style="font-size:0.92rem;">
+            ${escapeHtml(
+              cat.prototypeSubtitle ||
+                "Launch the real multi-page REDMAGIC web experience directly in your browser."
+            )}
+          </p>
+        </div>
+        <div class="prototypes-grid">
+          ${cat.livePrototypes
+            .map(
+              (p) => `
+            <a href="${escapeHtml(encodeAssetPath(p.url))}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="prototype-card reveal-on-scroll"
+               aria-label="Open ${escapeHtml(p.title)}"
+               ${p.previewImage ? 'style="padding:0;overflow:hidden;"' : ""}>
+              ${
+                p.previewImage
+                  ? `<div class="project-thumb" style="aspect-ratio:16/10;border-bottom:1px solid var(--border-subtle);">
+                      <img src="${escapeHtml(encodeAssetPath(p.previewImage))}"
+                           alt="${escapeHtml(p.title)}"
+                           loading="lazy" />
+                    </div>`
+                  : ""
+              }
+              <div style="${
+                p.previewImage
+                  ? "padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;"
+                  : "display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;"
+              }">
+                <div>
+                  <span class="badge-chip badge-chip--accent" style="margin-bottom:12px;">${escapeHtml(
+                    p.badge
+                  )}</span>
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <p style="margin-top:8px;">${escapeHtml(p.description)}</p>
+                </div>
+                <div class="prototype-actions">
+                  <span class="btn btn-primary btn-sm">
+                    ${escapeHtml(p.ctaLabel || "Open Live Page ↗")}
+                  </span>
+                  ${
+                    /^https?:\/\//i.test(p.url)
+                      ? `<span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">Figma Interactive Flow</span>`
+                      : `<span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(
+                          p.url
+                        )}</span>`
+                  }
+                </div>
+              </div>
+            </a>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    // Build filter pills
+    const tags = ["All", ...Array.from(new Set(cat.items.map((it) => it.tag).filter(Boolean)))];
+    const filterContainer = document.getElementById("filterPills");
+    const galleryEl = document.getElementById("categoryGallery");
+
+    let activeTag = "All";
+
+    function renderGallery() {
+      const filtered =
+        activeTag === "All"
+          ? cat.items
+          : cat.items.filter((it) => (it.tag || "") === activeTag);
+
+      const enriched = filtered.map((it) => ({
+        ...it,
+        categoryLabel: cat.navLabel || cat.title
+      }));
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${enriched.length} of ${cat.items.length} real files in /${cat.folder}`;
+      }
+
+      galleryEl.innerHTML = enriched
+        .map((item, idx) => createProjectCardHtml(item, idx, cat.navLabel, true))
+        .join("");
+
+      galleryEl.querySelectorAll(".project-card").forEach((card) => {
+        const open = () => openLightbox(enriched, Number(card.dataset.projectIndex));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+
+      // Trigger reveal for newly filtered cards
+      initScrollEffects();
+    }
+
+    if (filterContainer) {
+      filterContainer.innerHTML = tags
+        .map(
+          (tag) => `
+          <button type="button"
+                  class="filter-pill ${tag === activeTag ? "is-active" : ""}"
+                  data-filter="${escapeHtml(tag)}">
+            ${escapeHtml(tag)}
+          </button>
+        `
+        )
+        .join("");
+
+      filterContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        activeTag = btn.dataset.filter;
+        filterContainer.querySelectorAll(".filter-pill").forEach((el) => {
+          el.classList.toggle("is-active", el === btn);
+        });
+        renderGallery();
+      });
+    }
+
+    renderGallery();
+  }
+
+  function renderAboutPage() {
+    const cfg = window.SITE_CONFIG;
+    const shortBio = document.getElementById("aboutShortBio");
+    const extBio = document.getElementById("aboutExtendedBio");
+    const skillsGrid = document.getElementById("aboutSkillsGrid");
+    const toolsWrap = document.getElementById("aboutToolsWrap");
+    const expList = document.getElementById("aboutExperienceList");
+
+    if (shortBio) shortBio.textContent = cfg.shortBio;
+    if (extBio) extBio.textContent = cfg.extendedBio;
+
+    if (skillsGrid) {
+      skillsGrid.innerHTML = (cfg.skills || [])
+        .map(
+          (s, i) => `
+          <div class="info-card reveal-on-scroll">
+            <div class="info-card-num">0${i + 1}</div>
+            <h3>${escapeHtml(s.title)}</h3>
+            <p>${escapeHtml(s.description)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if (toolsWrap) {
+      toolsWrap.innerHTML = (cfg.tools || [])
+        .map((t) => `<span class="badge-chip" style="padding:10px 16px;font-size:0.8rem;">${escapeHtml(t)}</span>`)
+        .join("");
+    }
+
+    if (expList) {
+      expList.innerHTML = (cfg.experience || [])
+        .map(
+          (ex) => `
+          <div class="timeline-item reveal-on-scroll">
+            <div class="timeline-period">${escapeHtml(ex.period)}</div>
+            <div>
+              <h3 class="font-display" style="font-size:1.25rem;font-weight:700;">${escapeHtml(
+                ex.role
+              )}</h3>
+              <div class="font-mono" style="font-size:0.8rem;color:var(--text-muted);margin:4px 0 10px;">
+                ${escapeHtml(ex.org)}
+              </div>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">${escapeHtml(ex.summary)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  function renderContactPage() {
+    const cfg = window.SITE_CONFIG;
+    const emailEl = document.getElementById("contactEmailValue");
+    const socialsWrap = document.getElementById("contactSocialsWrap");
+    const form = document.getElementById("contactForm");
+    const status = document.getElementById("formStatus");
+
+    if (emailEl) emailEl.textContent = cfg.email;
+
+    if (socialsWrap) {
+      socialsWrap.innerHTML = (cfg.socials || [])
+        .map(
+          (s) => `
+          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+            <div>
+              <div class="font-mono" style="font-size:0.72rem;color:var(--accent);text-transform:uppercase;">
+                ${escapeHtml(s.label)}
+              </div>
+              <div style="font-weight:600;margin-top:4px;">${escapeHtml(s.handle)}</div>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    bindEmailCopyButtons();
+
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = form.querySelector("#senderName").value.trim();
+        const email = form.querySelector("#senderEmail").value.trim();
+        const projectType = form.querySelector("#projectType").value;
+        const message = form.querySelector("#senderMessage").value.trim();
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        const subjectText = `[Portfolio Inquiry] ${projectType} — from ${name}`;
+        const bodyText = `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType}\n\nMessage:\n${message}`;
+        const mailtoHref = `mailto:${cfg.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+        const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(cfg.email)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+
+        const linksHtml = `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+          <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Send via Gmail ↗</a>
+          <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">Open Mail App ↗</a>
+        </div>`;
+
+        if (window.location.protocol === "file:") {
+          status.className = "form-status is-success";
+          status.innerHTML = `Your message for <strong>${escapeHtml(cfg.email)}</strong> is ready! Click below to send via Gmail or your mail app:${linksHtml}`;
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+        }
+
+        try {
+          const endpoint = cfg.formSubmitEndpoint || `https://formsubmit.co/ajax/${encodeURIComponent(cfg.email)}`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              _subject: subjectText,
+              _replyto: email,
+              _template: "table",
+              _captcha: "false",
+              name,
+              email,
+              projectType,
+              message
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          const ok = res.ok && (data.success === true || data.success === "true");
+          const msg = data.message || "";
+
+          if (ok) {
+            status.className = "form-status is-success";
+            status.innerHTML = `Thanks <strong>${escapeHtml(name)}</strong>! Your inquiry was sent to <strong>${escapeHtml(cfg.email)}</strong>.`;
+            form.reset();
+          } else if (/activat/i.test(msg)) {
+            status.className = "form-status is-success";
+            status.innerHTML = `One-time activation email sent to <strong>${escapeHtml(cfg.email)}</strong>. Click "Activate Form" once to receive all future messages automatically.${linksHtml}`;
+          } else {
+            throw new Error(msg || "Could not send automatically.");
+          }
+        } catch {
+          status.className = "form-status is-success";
+          status.innerHTML = `Ready to send to <strong>${escapeHtml(cfg.email)}</strong> — click below:${linksHtml}`;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Inquiry ↗";
+          }
+        }
+      });
+    }
+  }
+
+  function bindEmailCopyButtons() {
+    const cfg = window.SITE_CONFIG;
+    document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(cfg.email);
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1800);
+        } catch {
+          window.location.href = `mailto:${cfg.email}`;
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     BOOTSTRAP ON DOM READY
+     ------------------------------------------------------------------------ */
+  document.addEventListener("DOMContentLoaded", () => {
+    buildNavigation();
+    initPageTransitions();
+    initCursorAndMagnetics();
+
+    const pageType = document.body.dataset.page || "home";
+    if (pageType === "home") {
+      renderHomePage();
+    } else if (pageType === "category") {
+      renderCategoryPage(document.body.dataset.category || "");
+    } else if (pageType === "about") {
+      renderAboutPage();
+    } else if (pageType === "contact") {
+      renderContactPage();
+    }
+
+    initScrollEffects();
+  });
+})();

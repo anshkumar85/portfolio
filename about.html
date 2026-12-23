@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — ANSH KUMAR</title>
+  <meta name="description"
+    content="About Ansh Kumar — Graphic Designer, UI/UX Designer & Photoshop Artist. Skills, creative tools, and experience." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body data-page="about">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="mainContent">
+    <!-- Page Banner -->
+    <section class="category-hero">
+      <div class="hero-bg-layer" data-parallax="0.14" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <div class="hero-parallax-orb"></div>
+      </div>
+      <div class="container category-hero-content">
+        <span class="eyebrow hero-reveal">Profile &amp; Capabilities</span>
+        <h1 class="category-title-lg hero-reveal hero-reveal-delay-1">About Ansh Kumar</h1>
+        <p class="section-sub hero-reveal hero-reveal-delay-2">
+          Graphic Designer, UI/UX Designer &amp; Photoshop Artist crafting visual identities,
+          commercial advertising, and modern digital interfaces.
+        </p>
+      </div>
+    </section>
+
+    <!-- Portrait & Bio -->
+    <section class="section">
+      <div class="container about-split">
+        <div class="portrait-frame reveal-on-scroll">
+          <img
+            src="my image.jpeg"
+            alt="Ansh Kumar — Graphic Designer &amp; UI/UX Designer"
+            decoding="async"
+          />
+        </div>
+
+        <div class="reveal-on-scroll">
+          <span class="eyebrow">Creative Biography</span>
+          <h2 class="section-heading" style="margin: 12px 0 18px">
+            Turning Concepts Into High-Contrast Visual Stories.
+          </h2>
+          <p id="aboutShortBio" style="font-size: 1.08rem; color: var(--text-primary); margin-bottom: 18px"></p>
+          <p id="aboutExtendedBio" style="color: var(--text-secondary); margin-bottom: 28px"></p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a href="contact.html" class="btn btn-primary magnetic-btn" data-nav-link>
+              Get in Touch ↗
+            </a>
+            <a href="https://www.linkedin.com/in/ansh-singh-4123602ab/" target="_blank" rel="noopener noreferrer"
+              class="btn btn-outline magnetic-btn">
+              LinkedIn Profile ↗
+            </a>
+            <a href="https://www.behance.net/anshsingh150" target="_blank" rel="noopener noreferrer"
+              class="btn btn-outline magnetic-btn">
+              Behance ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Skills -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Disciplines</span>
+            <h2 class="section-heading" style="margin-top: 10px">Core Skills</h2>
+          </div>
+        </div>
+        <div class="skills-grid" id="aboutSkillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tools & Software -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Toolkit</span>
+            <h2 class="section-heading" style="margin-top: 10px">Tools &amp; Technologies</h2>
+          </div>
+        </div>
+        <div id="aboutToolsWrap" style="display: flex; flex-wrap: wrap; gap: 12px"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" style="border-bottom: none">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Background</span>
+            <h2 class="section-heading" style="margin-top: 10px">Design Experience</h2>
+          </div>
+        </div>
+        <div class="timeline" id="aboutExperienceList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/experience-addons.js"></script>
+  <script src="js/bot-widget.js"></script>
+</body>
+
+</html>
