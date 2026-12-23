@@ -413,6 +413,7 @@
     if (!AudioCtx) return;
 
     let ctx = null;
+    let puffBuffer = null;
     let enabled = safeGet(SFX_ON_KEY) !== "0"; // ON by default
     let lastHoverEl = null;
     let lastHoverAt = 0;
@@ -447,7 +448,23 @@
       return ctx;
     }
 
-    function playTone(freqStart, freqEnd, durationSec, peakGain, type) {
+    function getPuffBuffer(c) {
+      if (puffBuffer) return puffBuffer;
+      const len = Math.floor(c.sampleRate * 0.08);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      // Pre-smooth white noise slightly for a warmer, rounder organic air puff
+      let prev = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        prev = prev * 0.68 + white * 0.32;
+        data[i] = prev;
+      }
+      puffBuffer = buf;
+      return puffBuffer;
+    }
+
+    function playWarmBody(freqStart, freqEnd, durationSec, peakGain, cutoffHz, attackSec) {
       if (!enabled) return;
       const c = getCtx();
       if (!c || c.state !== "running") return;
@@ -457,17 +474,20 @@
       const gain = c.createGain();
       const filter = c.createBiquadFilter();
 
-      osc.type = type || "sine";
+      // Pure sine keeps harmonics soft and rounded with zero sharp edge
+      osc.type = "sine";
       osc.frequency.setValueAtTime(freqStart, now);
       if (freqEnd !== freqStart) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + durationSec);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(38, freqEnd), now + durationSec);
       }
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(2400, now);
+      filter.frequency.setValueAtTime(cutoffHz || 440, now);
+      filter.Q.setValueAtTime(0.65, now);
 
+      const atk = attackSec || 0.014;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + atk);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
 
       osc.connect(filter);
@@ -475,20 +495,53 @@
       gain.connect(c.destination);
 
       osc.start(now);
-      osc.stop(now + durationSec + 0.02);
+      osc.stop(now + durationSec + 0.025);
+    }
+
+    function playLowPuff(durationSec, peakGain, cutoffHz) {
+      if (!enabled) return;
+      const c = getCtx();
+      if (!c || c.state !== "running") return;
+
+      const now = c.currentTime;
+      const src = c.createBufferSource();
+      src.buffer = getPuffBuffer(c);
+
+      const filter = c.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoffHz || 300, now);
+      filter.Q.setValueAtTime(0.5, now);
+
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+
+      src.start(now);
+      src.stop(now + durationSec + 0.015);
     }
 
     function playHoverSound() {
-      playTone(880, 1180, 0.042, 0.03, "sine");
+      // Ultra-soft, muted low-mid touch (no high-frequency chirp)
+      const jitter = 0.97 + Math.random() * 0.06;
+      playWarmBody(235 * jitter, 285 * jitter, 0.056, 0.018, 420, 0.016);
     }
 
     function playClickSound(isSoft) {
+      // Subtle organic pitch drift so repeated clicks never sound mechanical
+      const jitter = 0.96 + Math.random() * 0.08;
       if (isSoft) {
-        playTone(680, 420, 0.055, 0.048, "triangle");
+        // Gentle muted tap for chips, tabs & pills
+        playWarmBody(250 * jitter, 118 * jitter, 0.072, 0.062, 420, 0.012);
+        playLowPuff(0.036, 0.013, 300);
       } else {
-        // Tactile crisp pop + subtle high click
-        playTone(540, 210, 0.068, 0.065, "triangle");
-        playTone(1320, 880, 0.028, 0.025, "sine");
+        // Warm, rounded organic thud + low-frequency puff for primary clicks
+        playWarmBody(195 * jitter, 76 * jitter, 0.095, 0.098, 360, 0.013);
+        playLowPuff(0.048, 0.024, 280);
       }
     }
 
