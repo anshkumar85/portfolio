@@ -68,23 +68,60 @@
     const categories = window.CATEGORIES || [];
     const currentKey = getCurrentPageKey();
 
+    const bySlug = (slug) => categories.find((c) => (c.slug || "").toLowerCase() === slug);
+    const makeCatChild = (cat, overrideLabel) =>
+      cat
+        ? {
+            label: overrideLabel || cat.navLabel || cat.folder,
+            href: getCategoryHref(cat),
+            key: (cat.pageUrl || "").toLowerCase(),
+            altKey: "cat:" + cat.slug.toLowerCase(),
+            count: (cat.items || []).length
+          }
+        : null;
+
+    const graphicChildren = [
+      makeCatChild(bySlug("photoshope"), "Photoshop"),
+      makeCatChild(bySlug("illustrator"), "Illustrator"),
+      makeCatChild(bySlug("indesign"), "InDesign")
+    ].filter(Boolean);
+
+    const webChildren = [
+      makeCatChild(bySlug("red-magic"), "UI / UX Design"),
+      makeCatChild(bySlug("figma"), "Figma")
+    ].filter(Boolean);
+
+    const groupedSlugs = new Set(["photoshope", "illustrator", "indesign", "red-magic", "figma"]);
+    const extraCategories = categories.filter(
+      (c) => !groupedSlugs.has((c.slug || "").toLowerCase())
+    );
+
     const navItems = [
       { label: "Home", href: "index.html", key: "index.html" },
-      ...categories.map((cat) => ({
-        label: cat.navLabel || cat.folder,
-        href: getCategoryHref(cat),
-        key: (cat.pageUrl || "").toLowerCase(),
-        altKey: "cat:" + cat.slug.toLowerCase(),
-        count: (cat.items || []).length
-      })),
+      ...(graphicChildren.length
+        ? [{ label: "Graphic Design", type: "dropdown", id: "graphic", children: graphicChildren }]
+        : []),
+      ...(webChildren.length
+        ? [{ label: "Web Design", type: "dropdown", id: "web", children: webChildren }]
+        : []),
+      ...extraCategories.map((cat) => makeCatChild(cat)),
       { label: "About", href: "about.html", key: "about.html" },
       { label: "Contact", href: "contact.html", key: "contact.html" }
     ];
 
     const isActive = (item) =>
-      currentKey === item.key || (item.altKey && currentKey === item.altKey);
+      Boolean(item.key && currentKey === item.key) ||
+      Boolean(item.altKey && currentKey === item.altKey);
+
+    const isGroupActive = (item) =>
+      item.type === "dropdown" && item.children.some((child) => isActive(child));
 
     if (header) {
+      const chevronSvg = `
+        <svg class="nav-chevron" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6l4 4 4-4"/>
+        </svg>`;
+
       header.innerHTML = `
         <div class="container nav-inner">
           <a href="index.html" class="brand-mark" data-nav-link aria-label="${escapeHtml(cfg.brandShort || "ANSH KUMAR")} Home">
@@ -97,22 +134,50 @@
           <nav aria-label="Primary Navigation">
             <ul class="nav-links">
               ${navItems
-          .map(
-            (item) => `
-                <li>
-                  <a href="${escapeHtml(item.href)}"
-                     class="nav-link ${isActive(item) ? "active" : ""}"
-                     ${isActive(item) ? 'aria-current="page"' : ""}
-                     data-nav-link>
-                    <span>${escapeHtml(item.label)}</span>
-                    ${typeof item.count === "number"
-                ? `<span class="nav-count">${item.count}</span>`
-                : ""
-              }
-                  </a>
-                </li>`
-          )
-          .join("")}
+                .map((item) => {
+                  if (item.type === "dropdown") {
+                    const groupActive = isGroupActive(item);
+                    const menuId = `navDropdown_${item.id}`;
+                    return `
+                    <li class="nav-dropdown ${groupActive ? "is-group-active" : ""}" data-nav-dropdown>
+                      <button
+                        type="button"
+                        class="nav-link nav-dropdown-trigger ${groupActive ? "is-group-active" : ""}"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-controls="${menuId}">
+                        <span>${escapeHtml(item.label)}</span>
+                        ${chevronSvg}
+                      </button>
+                      <div class="nav-dropdown-menu" id="${menuId}" role="menu">
+                        ${item.children
+                          .map(
+                            (child) => `
+                          <a href="${escapeHtml(child.href)}"
+                             role="menuitem"
+                             class="nav-dropdown-item ${isActive(child) ? "active" : ""}"
+                             ${isActive(child) ? 'aria-current="page"' : ""}
+                             data-nav-link>
+                            <span>${escapeHtml(child.label)}</span>
+                            <span class="nav-dropdown-count">${child.count}</span>
+                          </a>`
+                          )
+                          .join("")}
+                      </div>
+                    </li>`;
+                  }
+                  return `
+                  <li>
+                    <a href="${escapeHtml(item.href)}"
+                       class="nav-link ${isActive(item) ? "active" : ""}"
+                       ${isActive(item) ? 'aria-current="page"' : ""}
+                       data-nav-link>
+                      <span>${escapeHtml(item.label)}</span>
+                      ${typeof item.count === "number" ? `<span class="nav-count">${item.count}</span>` : ""}
+                    </a>
+                  </li>`;
+                })
+                .join("")}
             </ul>
           </nav>
 
@@ -134,7 +199,73 @@
         </div>
       `;
 
-      // Create Mobile Drawer
+      // Wire Desktop Dropdown hover + click + Esc accessibility
+      const dropdownEls = Array.from(header.querySelectorAll("[data-nav-dropdown]"));
+      const closeAllDropdowns = (exceptEl) => {
+        dropdownEls.forEach((dd) => {
+          if (dd === exceptEl) return;
+          dd.classList.remove("is-open");
+          const trig = dd.querySelector(".nav-dropdown-trigger");
+          if (trig) trig.setAttribute("aria-expanded", "false");
+        });
+      };
+
+      dropdownEls.forEach((dd) => {
+        const trigger = dd.querySelector(".nav-dropdown-trigger");
+        let closeTimer = null;
+
+        const open = () => {
+          clearTimeout(closeTimer);
+          closeAllDropdowns(dd);
+          dd.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+        };
+
+        const scheduleClose = () => {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(() => {
+            dd.classList.remove("is-open");
+            trigger.setAttribute("aria-expanded", "false");
+          }, 160);
+        };
+
+        dd.addEventListener("mouseenter", open);
+        dd.addEventListener("mouseleave", scheduleClose);
+        dd.addEventListener("focusin", open);
+        dd.addEventListener("focusout", (e) => {
+          if (!dd.contains(e.relatedTarget)) scheduleClose();
+        });
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !dd.classList.contains("is-open");
+          if (willOpen) {
+            open();
+          } else {
+            dd.classList.remove("is-open");
+            trigger.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("[data-nav-dropdown]")) {
+          closeAllDropdowns(null);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const openDd = header.querySelector("[data-nav-dropdown].is-open");
+          closeAllDropdowns(null);
+          if (openDd) {
+            const trig = openDd.querySelector(".nav-dropdown-trigger");
+            if (trig) trig.focus();
+          }
+        }
+      });
+
+      // Create Mobile Drawer with grouped sections
       const drawer = document.createElement("div");
       drawer.className = "mobile-drawer";
       drawer.id = "mobileDrawer";
@@ -142,20 +273,45 @@
       drawer.innerHTML = `
         <ul class="mobile-nav-list">
           ${navItems
-          .map(
-            (item) => `
-            <li>
-              <a href="${escapeHtml(item.href)}"
-                 class="mobile-nav-link ${isActive(item) ? "active" : ""}"
-                 data-nav-link>
-                <span>${escapeHtml(item.label)}</span>
-                <span class="font-mono" style="font-size:0.85rem;color:var(--text-muted);">
-                  ${typeof item.count === "number" ? `${item.count} works` : "↗"}
-                </span>
-              </a>
-            </li>`
-          )
-          .join("")}
+            .map((item) => {
+              if (item.type === "dropdown") {
+                return `
+                <li class="mobile-nav-group">
+                  <div class="mobile-nav-group-label ${isGroupActive(item) ? "is-active" : ""}">
+                    ${escapeHtml(item.label)}
+                  </div>
+                  <ul class="mobile-nav-sublist">
+                    ${item.children
+                      .map(
+                        (child) => `
+                      <li>
+                        <a href="${escapeHtml(child.href)}"
+                           class="mobile-nav-link mobile-nav-sublink ${isActive(child) ? "active" : ""}"
+                           data-nav-link>
+                          <span>${escapeHtml(child.label)}</span>
+                          <span class="font-mono" style="font-size:0.8rem;color:var(--text-muted);">
+                            ${child.count} works
+                          </span>
+                        </a>
+                      </li>`
+                      )
+                      .join("")}
+                  </ul>
+                </li>`;
+              }
+              return `
+              <li>
+                <a href="${escapeHtml(item.href)}"
+                   class="mobile-nav-link ${isActive(item) ? "active" : ""}"
+                   data-nav-link>
+                  <span>${escapeHtml(item.label)}</span>
+                  <span class="font-mono" style="font-size:0.85rem;color:var(--text-muted);">
+                    ${typeof item.count === "number" ? `${item.count} works` : "↗"}
+                  </span>
+                </a>
+              </li>`;
+            })
+            .join("")}
         </ul>
         <div style="display:flex;flex-direction:column;gap:12px;">
           <a href="mailto:${escapeHtml(cfg.email || "")}" class="font-mono" style="color:var(--accent);font-size:0.9rem;">
