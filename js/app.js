@@ -72,12 +72,12 @@
     const makeCatChild = (cat, overrideLabel) =>
       cat
         ? {
-            label: overrideLabel || cat.navLabel || cat.folder,
-            href: getCategoryHref(cat),
-            key: (cat.pageUrl || "").toLowerCase(),
-            altKey: "cat:" + cat.slug.toLowerCase(),
-            count: (cat.items || []).length
-          }
+          label: overrideLabel || cat.navLabel || cat.folder,
+          href: getCategoryHref(cat),
+          key: (cat.pageUrl || "").toLowerCase(),
+          altKey: "cat:" + cat.slug.toLowerCase(),
+          count: (cat.items || []).length
+        }
         : null;
 
     const graphicChildren = [
@@ -134,11 +134,11 @@
           <nav aria-label="Primary Navigation">
             <ul class="nav-links">
               ${navItems
-                .map((item) => {
-                  if (item.type === "dropdown") {
-                    const groupActive = isGroupActive(item);
-                    const menuId = `navDropdown_${item.id}`;
-                    return `
+          .map((item) => {
+            if (item.type === "dropdown") {
+              const groupActive = isGroupActive(item);
+              const menuId = `navDropdown_${item.id}`;
+              return `
                     <li class="nav-dropdown ${groupActive ? "is-group-active" : ""}" data-nav-dropdown>
                       <button
                         type="button"
@@ -151,8 +151,8 @@
                       </button>
                       <div class="nav-dropdown-menu" id="${menuId}" role="menu">
                         ${item.children
-                          .map(
-                            (child) => `
+                  .map(
+                    (child) => `
                           <a href="${escapeHtml(child.href)}"
                              role="menuitem"
                              class="nav-dropdown-item ${isActive(child) ? "active" : ""}"
@@ -161,12 +161,12 @@
                             <span>${escapeHtml(child.label)}</span>
                             <span class="nav-dropdown-count">${child.count}</span>
                           </a>`
-                          )
-                          .join("")}
+                  )
+                  .join("")}
                       </div>
                     </li>`;
-                  }
-                  return `
+            }
+            return `
                   <li>
                     <a href="${escapeHtml(item.href)}"
                        class="nav-link ${isActive(item) ? "active" : ""}"
@@ -176,8 +176,8 @@
                       ${typeof item.count === "number" ? `<span class="nav-count">${item.count}</span>` : ""}
                     </a>
                   </li>`;
-                })
-                .join("")}
+          })
+          .join("")}
             </ul>
           </nav>
 
@@ -273,17 +273,17 @@
       drawer.innerHTML = `
         <ul class="mobile-nav-list">
           ${navItems
-            .map((item) => {
-              if (item.type === "dropdown") {
-                return `
+          .map((item) => {
+            if (item.type === "dropdown") {
+              return `
                 <li class="mobile-nav-group">
                   <div class="mobile-nav-group-label ${isGroupActive(item) ? "is-active" : ""}">
                     ${escapeHtml(item.label)}
                   </div>
                   <ul class="mobile-nav-sublist">
                     ${item.children
-                      .map(
-                        (child) => `
+                  .map(
+                    (child) => `
                       <li>
                         <a href="${escapeHtml(child.href)}"
                            class="mobile-nav-link mobile-nav-sublink ${isActive(child) ? "active" : ""}"
@@ -294,12 +294,12 @@
                           </span>
                         </a>
                       </li>`
-                      )
-                      .join("")}
+                  )
+                  .join("")}
                   </ul>
                 </li>`;
-              }
-              return `
+            }
+            return `
               <li>
                 <a href="${escapeHtml(item.href)}"
                    class="mobile-nav-link ${isActive(item) ? "active" : ""}"
@@ -310,8 +310,8 @@
                   </span>
                 </a>
               </li>`;
-            })
-            .join("")}
+          })
+          .join("")}
         </ul>
         <div style="display:flex;flex-direction:column;gap:12px;">
           <a href="mailto:${escapeHtml(cfg.email || "")}" class="font-mono" style="color:var(--accent);font-size:0.9rem;">
@@ -570,25 +570,6 @@
         const enter = clamp01((winH * 0.96 - rect.top) / (winH * 0.38));
         card.style.setProperty("--tide-enter", enter.toFixed(3));
       });
-
-      // Scrolltide Pinned Discipline Stage (index.html)
-      if (stageSection) {
-        const rect = stageSection.getBoundingClientRect();
-        const scrollableSpan = Math.max(1, stageSection.offsetHeight - winH);
-        const stageP = clamp01(-rect.top / scrollableSpan);
-        root.style.setProperty("--tide-stage-p", stageP.toFixed(4));
-
-        const chapters = stageSection.querySelectorAll(".tide-chapter-item");
-        const slides = stageSection.querySelectorAll(".tide-slide");
-        if (chapters.length && slides.length) {
-          const activeIdx = Math.min(
-            chapters.length - 1,
-            Math.floor(stageP * chapters.length * 0.999)
-          );
-          chapters.forEach((ch, idx) => ch.classList.toggle("is-active", idx === activeIdx));
-          slides.forEach((sl, idx) => sl.classList.toggle("is-active", idx === activeIdx));
-        }
-      }
 
       // Velocity-boosted marquee tide current
       if (marqueeTrack) {
@@ -1186,11 +1167,22 @@
       }
     }
 
-    // Scrolltide Pinned Discipline Showcase (index.html)
+    // Scrolltide Circular Orbit Discipline Gallery (GSAP + ScrollTrigger)
     const chaptersWrap = document.getElementById("scrolltideChapters");
     const slidesWrap = document.getElementById("scrolltideSlides");
     const stageSection = document.getElementById("scrolltideSection");
+    const orbitDotsWrap = document.getElementById("tideOrbitDots");
+    const orbitPrevBtn = document.getElementById("tideOrbitPrev");
+    const orbitNextBtn = document.getElementById("tideOrbitNext");
+    const outerRing = document.querySelector(".tide-ring--outer");
+    const midRing = document.querySelector(".tide-ring--mid");
+    const innerRing = document.querySelector(".tide-ring--inner");
+    const scrubFill = document.getElementById("tideScrubFill");
+
     if (chaptersWrap && slidesWrap && categories.length) {
+      const total = categories.length;
+      const maxProgress = Math.max(1, total - 1);
+
       chaptersWrap.innerHTML = categories
         .map(
           (cat, i) => `
@@ -1209,7 +1201,7 @@
       slidesWrap.innerHTML = categories
         .map(
           (cat, i) => `
-          <div class="tide-slide ${i === 0 ? "is-active" : ""}">
+          <div class="tide-slide ${i === 0 ? "is-active" : ""}" data-orbit-index="${i}">
             <img src="${escapeHtml(encodeAssetPath(cat.bannerImage || cat.items[0]?.file || ""))}"
                  alt="${escapeHtml(cat.title)}"
                  loading="lazy" />
@@ -1229,28 +1221,194 @@
         )
         .join("");
 
-      // Allow clicking a discipline chapter to smoothly scroll to that scrolltide checkpoint
-      chaptersWrap.querySelectorAll(".tide-chapter-item").forEach((item) => {
-        item.addEventListener("click", () => {
-          const idx = Number(item.dataset.tideIndex);
-          if (window.innerWidth <= 920 || REDUCED_MOTION || !stageSection) {
-            chaptersWrap.querySelectorAll(".tide-chapter-item").forEach((c, j) =>
-              c.classList.toggle("is-active", j === idx)
-            );
-            slidesWrap.querySelectorAll(".tide-slide").forEach((s, j) =>
-              s.classList.toggle("is-active", j === idx)
-            );
-            return;
-          }
-          const span = Math.max(1, stageSection.offsetHeight - window.innerHeight);
-          const stageTop = stageSection.getBoundingClientRect().top + window.scrollY;
-          const targetP = (idx + 0.35) / categories.length;
-          window.scrollTo({
-            top: stageTop + span * targetP,
-            behavior: "smooth"
-          });
+      if (orbitDotsWrap) {
+        orbitDotsWrap.innerHTML = categories
+          .map(
+            (cat, i) =>
+              `<button type="button" class="tide-orbit-dot ${i === 0 ? "is-active" : ""
+              }" data-orbit-dot="${i}" role="tab" aria-selected="${i === 0 ? "true" : "false"
+              }" aria-label="View ${escapeHtml(cat.title)}"></button>`
+          )
+          .join("");
+      }
+
+      const chapterEls = Array.from(chaptersWrap.querySelectorAll(".tide-chapter-item"));
+      const slideEls = Array.from(slidesWrap.querySelectorAll(".tide-slide"));
+      const dotEls = orbitDotsWrap
+        ? Array.from(orbitDotsWrap.querySelectorAll(".tide-orbit-dot"))
+        : [];
+
+      let currentOrbitP = 0;
+      let manualIdx = 0;
+
+      // Places every slide along a continuous circular arc entering from the top-right
+      // and sweeping out toward the bottom-right as scroll progress moves 0 -> (total - 1).
+      function applyCircularOrbit(progressValue) {
+        const clamped = Math.max(0, Math.min(maxProgress, progressValue));
+        currentOrbitP = clamped;
+
+        const isMobile = window.innerWidth <= 960;
+        const radius = isMobile ? 250 : Math.min(470, Math.max(330, window.innerWidth * 0.31));
+        const stepDeg = isMobile ? 32 : 38;
+        const normP = maxProgress > 0 ? clamped / maxProgress : 0;
+
+        if (scrubFill) {
+          scrubFill.style.transform = `scaleX(${normP.toFixed(4)})`;
+        }
+        document.documentElement.style.setProperty("--tide-stage-p", normP.toFixed(4));
+
+        // Rotate orbital rings continuously with scroll
+        const rotOuter = normP * 165;
+        const rotMid = -normP * 240;
+        const rotInner = normP * 320;
+        if (window.gsap) {
+          if (outerRing) window.gsap.set(outerRing, { rotation: rotOuter });
+          if (midRing) window.gsap.set(midRing, { rotation: rotMid });
+          if (innerRing) window.gsap.set(innerRing, { rotation: rotInner });
+        } else {
+          if (outerRing) outerRing.style.transform = `rotate(${rotOuter.toFixed(1)}deg)`;
+          if (midRing) midRing.style.transform = `rotate(${rotMid.toFixed(1)}deg)`;
+          if (innerRing) innerRing.style.transform = `rotate(${rotInner.toFixed(1)}deg)`;
+        }
+
+        const activeIdx = Math.max(0, Math.min(total - 1, Math.round(clamped)));
+        chapterEls.forEach((c, idx) => c.classList.toggle("is-active", idx === activeIdx));
+        dotEls.forEach((d, idx) => {
+          d.classList.toggle("is-active", idx === activeIdx);
+          d.setAttribute("aria-selected", String(idx === activeIdx));
         });
+
+        slideEls.forEach((sl, idx) => {
+          const diff = idx - clamped; // +1 = incoming from top-right, 0 = active, -1 = exiting bottom-right
+          const absDiff = Math.abs(diff);
+          const thetaDeg = -diff * stepDeg;
+          const thetaRad = (thetaDeg * Math.PI) / 180;
+
+          // Circular path anchored off the top-right edge
+          const x = radius * (1 - Math.cos(thetaRad)) * (isMobile ? 1.15 : 1.38);
+          const y = radius * Math.sin(thetaRad) * (isMobile ? 0.85 : 1.05);
+          const rotate = thetaDeg * 0.36;
+          const rotateY = Math.max(-28, Math.min(28, -diff * 14));
+          const scale = Math.max(0.64, 1 - absDiff * 0.17);
+          const opacity = absDiff > 1.7 ? 0 : Math.max(0, 1 - absDiff * 0.52);
+          const zIndex = Math.round(30 - absDiff * 8);
+
+          sl.classList.toggle("is-active", idx === activeIdx);
+          sl.style.zIndex = String(zIndex);
+
+          if (window.gsap) {
+            window.gsap.set(sl, {
+              xPercent: -50,
+              yPercent: -50,
+              x,
+              y,
+              rotation: rotate,
+              rotationY: rotateY,
+              scale,
+              opacity,
+              transformPerspective: 1100
+            });
+          } else {
+            sl.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(
+              1
+            )}px)) perspective(1100px) rotate(${rotate.toFixed(1)}deg) rotateY(${rotateY.toFixed(
+              1
+            )}deg) scale(${scale.toFixed(3)})`;
+            sl.style.opacity = opacity.toFixed(3);
+          }
+        });
+      }
+
+      function animateOrbitTo(idx) {
+        const targetIdx = Math.max(0, Math.min(total - 1, idx));
+        manualIdx = targetIdx;
+
+        if (window.innerWidth > 960 && !REDUCED_MOTION && chapterEls[targetIdx]) {
+          chapterEls[targetIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        if (window.gsap && !REDUCED_MOTION) {
+          const proxy = { p: currentOrbitP };
+          window.gsap.to(proxy, {
+            p: targetIdx,
+            duration: 0.65,
+            ease: "power3.out",
+            onUpdate: () => applyCircularOrbit(proxy.p)
+          });
+        } else {
+          applyCircularOrbit(targetIdx);
+        }
+      }
+
+      chapterEls.forEach((item) => {
+        item.addEventListener("click", () => animateOrbitTo(Number(item.dataset.tideIndex)));
       });
+      dotEls.forEach((dot) => {
+        dot.addEventListener("click", () => animateOrbitTo(Number(dot.dataset.orbitDot)));
+      });
+      if (orbitPrevBtn) {
+        orbitPrevBtn.addEventListener("click", () => {
+          const base = window.innerWidth > 960 ? Math.round(currentOrbitP) : manualIdx;
+          animateOrbitTo((base - 1 + total) % total);
+        });
+      }
+      if (orbitNextBtn) {
+        orbitNextBtn.addEventListener("click", () => {
+          const base = window.innerWidth > 960 ? Math.round(currentOrbitP) : manualIdx;
+          animateOrbitTo((base + 1) % total);
+        });
+      }
+
+      applyCircularOrbit(0);
+
+      if (!REDUCED_MOTION) {
+        const setupScrollTrigger = () => {
+          if (window.gsap && window.ScrollTrigger) {
+            window.gsap.registerPlugin(window.ScrollTrigger);
+            const orbitProxy = { p: 0 };
+            window.gsap.matchMedia().add("(min-width: 961px)", () => {
+              const tween = window.gsap.to(orbitProxy, {
+                p: maxProgress,
+                ease: "none",
+                onUpdate: () => applyCircularOrbit(orbitProxy.p),
+                scrollTrigger: {
+                  trigger: chaptersWrap,
+                  start: "top 68%",
+                  end: "bottom 42%",
+                  scrub: 0.85,
+                  invalidateOnRefresh: true
+                }
+              });
+              return () => {
+                if (tween.scrollTrigger) tween.scrollTrigger.kill();
+                tween.kill();
+              };
+            });
+            window.addEventListener("resize", () => applyCircularOrbit(currentOrbitP), {
+              passive: true
+            });
+            return true;
+          }
+          return false;
+        };
+
+        if (!setupScrollTrigger()) {
+          const updateNative = () => {
+            if (window.innerWidth <= 960) return;
+            const rect = chaptersWrap.getBoundingClientRect();
+            const winH = window.innerHeight;
+            const start = winH * 0.68;
+            const end = winH * 0.42 - rect.height;
+            const denom = Math.min(-1, end - start);
+            const rawP = Math.max(0, Math.min(1, (rect.top - start) / denom));
+            applyCircularOrbit(rawP * maxProgress);
+          };
+          window.addEventListener("scroll", updateNative, { passive: true });
+          window.addEventListener("resize", updateNative, { passive: true });
+          updateNative();
+        }
+      }
     }
 
     // Home Figma UI/UX Prototypes Showcase
