@@ -113,7 +113,7 @@ window.SITE_CONFIG = {
   // Featured pieces shown on Home (referencing category slug + item id)
   featuredRefs: [
     { category: "figma", id: "fg-aura-pdp-top" },
-    { category: "photoshope", id: "ps-nexora-neon" },
+    { category: "photoshope", id: "ps-nexora-studio" },
     { category: "illustrator", id: "il-atriora-mockup" },
     { category: "indesign", id: "id-lunara-residences" },
     { category: "figma", id: "fg-nova-deals" },
@@ -147,15 +147,6 @@ window.CATEGORIES = [
         tools: ["Adobe Photoshop", "Adobe Illustrator", "Figma"],
         description:
           "Master portfolio overview board highlighting graphic design, UI/UX systems, web design, gaming posters, branding, and motion disciplines."
-      },
-      {
-        id: "ps-nexora-neon",
-        title: "NEXORA Neon Wireless Headphones Campaign",
-        file: "photoshope/NEXORA Neon Wireless Headphones Campaign.png",
-        tag: "Campaign",
-        tools: ["Adobe Photoshop", "3D Lighting", "Retouching"],
-        description:
-          "High-energy dark neon product campaign for NEXORA wireless headphones, combining key visual hero art with billboard, app, and lifestyle mockups."
       },
       {
         id: "ps-nexora-studio",
@@ -556,15 +547,6 @@ window.CATEGORIES = [
         tools: ["Adobe Illustrator", "Vector Shapes"],
         description:
           "Minimalist sage-and-amber organic wave editorial publication cover staged in a warm interior tabletop mockup."
-      },
-      {
-        id: "il-eco-sprout",
-        title: "Recycled Growth — Minimalist Concept Visual",
-        file: "illustrator/recycled-growth-concept.jpg",
-        tag: "Concept Art",
-        tools: ["Adobe Illustrator", "Adobe Photoshop"],
-        description:
-          "Clean sustainability concept graphic depicting fresh botanical leaves sprouting from crumpled kraft paper."
       },
       {
         id: "il-pine-ocean-drop",
@@ -1123,28 +1105,55 @@ window.CATEGORIES = [
         id: "id-elegant-cover",
         title: "ELEGANT Magazine — Fall/Winter Fashion Cover",
         file: "indesign/3/watermark-removed-44793c48-a5f1-4bbd-b776-ebc9dced7ad0.webp",
-        tag: "Magazine Cover",
+        tag: "Magazine Issue",
         tools: ["Adobe InDesign", "Adobe Illustrator", "Editorial Layout"],
         description:
-          "High-fashion tailoring cover design featuring serif masthead layering, issue metadata, and asymmetrical grid typography."
+          "High-fashion tailoring cover paired with the complete multi-spread issue blueprint inside — click the cover to browse every spread.",
+        spreads: [
+          {
+            label: "Full Inside Issue",
+            title: "ELEGANT Magazine — Complete Multi-Spread Issue",
+            subtitle:
+              "Editor's note, masthead, contents, interviews, movement studies, footwear & tailoring reports.",
+            file: "indesign/1/watermark-removed-Gemini_Generated_Image_c35cfdc46394f4f7.png"
+          }
+        ]
       },
       {
         id: "id-dazed-cover",
         title: "DAZED Issue 186 — The Rebel Luxury Cover",
         file: "indesign/3/watermark-removed-6a59359f-8567-416c-888f-aeff0ee56a2e.webp",
-        tag: "Magazine Cover",
+        tag: "Magazine Issue",
         tools: ["Adobe InDesign", "Adobe Photoshop", "Typography"],
         description:
-          "Chrome metallic masthead layered behind dynamic wide-angle editorial portraiture and crisp feature headlines."
+          "Chrome metallic masthead cover paired with the complete multi-spread editorial issue — click the cover to open and scroll through the inside pages.",
+        spreads: [
+          {
+            label: "Full Inside Issue",
+            title: "DAZED Issue 186 — Complete Multi-Spread Issue",
+            subtitle:
+              "Editor's letter, contents, Africa feature, fashion stories, winter forecast, accessories & credits.",
+            file: "indesign/1/watermark-removed-Gemini_Generated_Image_9d2c4bb0a83570e1.png"
+          }
+        ]
       },
       {
         id: "id-vogue-styles-cover",
         title: "VOGUE STYLES Winter 2026 — The Rebel Icon",
         file: "indesign/3/watermark-removed-Gemini_Generated_Image_2eb8d6b23dbdeacf.png",
-        tag: "Magazine Cover",
+        tag: "Magazine Issue",
         tools: ["Adobe InDesign", "Editorial Design"],
         description:
-          "Gold-foil & bold serif VOGUE STYLES cover layout balancing street-luxury photography with structured typographic hierarchy."
+          "Gold-foil VOGUE STYLES cover with the full 20-spread lookbook nested inside — click the cover to explore the entire editorial layout.",
+        spreads: [
+          {
+            label: "Full Inside Issue · 20 Spreads",
+            title: "VOGUE STYLES — Full 20-Spread Editorial Lookbook",
+            subtitle:
+              "Table of contents, editor's note, travel features, streetwear couture spreads, product details & credits.",
+            file: "indesign/1/watermark-removed-8650d311-de9e-48b7-8042-8c72b708d235.webp"
+          }
+        ]
       },
       {
         id: "id-another-man-cover",
@@ -1163,33 +1172,6 @@ window.CATEGORIES = [
         tools: ["Adobe InDesign", "Editorial Layout", "Streetwear"],
         description:
           "Luxury streetwear magazine cover built around low-angle footwear perspective and clean sans-serif column alignment."
-      },
-      {
-        id: "id-vogue-styles-spreads",
-        title: "VOGUE STYLES — Full 20-Spread Editorial Lookbook",
-        file: "indesign/1/watermark-removed-8650d311-de9e-48b7-8042-8c72b708d235.webp",
-        tag: "Multi-Spread Issue",
-        tools: ["Adobe InDesign", "Publication Grid"],
-        description:
-          "Complete magazine grid system from cover and table of contents to feature spreads, lookbook grids, and editorial credits."
-      },
-      {
-        id: "id-dazed-spreads",
-        title: "DAZED Issue 186 — Complete Multi-Spread Issue",
-        file: "indesign/1/watermark-removed-Gemini_Generated_Image_9d2c4bb0a83570e1.png",
-        tag: "Multi-Spread Issue",
-        tools: ["Adobe InDesign", "Publication Grid"],
-        description:
-          "End-to-end editorial publication blueprint showcasing editor's letter, contents, fashion features, accessories pages, and credits."
-      },
-      {
-        id: "id-elegant-spreads",
-        title: "ELEGANT Magazine — Complete Multi-Spread Issue",
-        file: "indesign/1/watermark-removed-Gemini_Generated_Image_c35cfdc46394f4f7.png",
-        tag: "Multi-Spread Issue",
-        tools: ["Adobe InDesign", "Publication Grid"],
-        description:
-          "Full-issue editorial architecture demonstrating cohesive grid rhythm across interviews, movement studies, and tailoring reports."
       },
       {
         id: "id-vogue-india-new",

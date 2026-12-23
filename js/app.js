@@ -97,23 +97,22 @@
           <nav aria-label="Primary Navigation">
             <ul class="nav-links">
               ${navItems
-                .map(
-                  (item) => `
+          .map(
+            (item) => `
                 <li>
                   <a href="${escapeHtml(item.href)}"
                      class="nav-link ${isActive(item) ? "active" : ""}"
                      ${isActive(item) ? 'aria-current="page"' : ""}
                      data-nav-link>
                     <span>${escapeHtml(item.label)}</span>
-                    ${
-                      typeof item.count === "number"
-                        ? `<span class="nav-count">${item.count}</span>`
-                        : ""
-                    }
+                    ${typeof item.count === "number"
+                ? `<span class="nav-count">${item.count}</span>`
+                : ""
+              }
                   </a>
                 </li>`
-                )
-                .join("")}
+          )
+          .join("")}
             </ul>
           </nav>
 
@@ -143,8 +142,8 @@
       drawer.innerHTML = `
         <ul class="mobile-nav-list">
           ${navItems
-            .map(
-              (item) => `
+          .map(
+            (item) => `
             <li>
               <a href="${escapeHtml(item.href)}"
                  class="mobile-nav-link ${isActive(item) ? "active" : ""}"
@@ -155,8 +154,8 @@
                 </span>
               </a>
             </li>`
-            )
-            .join("")}
+          )
+          .join("")}
         </ul>
         <div style="display:flex;flex-direction:column;gap:12px;">
           <a href="mailto:${escapeHtml(cfg.email || "")}" class="font-mono" style="color:var(--accent);font-size:0.9rem;">
@@ -164,11 +163,11 @@
           </a>
           <div style="display:flex;gap:16px;flex-wrap:wrap;">
             ${(cfg.socials || [])
-              .map(
-                (s) =>
-                  `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(s.label)} ↗</a>`
-              )
-              .join("")}
+          .map(
+            (s) =>
+              `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(s.label)} ↗</a>`
+          )
+          .join("")}
           </div>
         </div>
       `;
@@ -217,23 +216,23 @@
           <div class="footer-links">
             <a href="index.html" data-nav-link>Home</a>
             ${categories
-              .map(
-                (c) =>
-                  `<a href="${escapeHtml(getCategoryHref(c))}" data-nav-link>${escapeHtml(
-                    c.navLabel || c.folder
-                  )}</a>`
-              )
-              .join("")}
+          .map(
+            (c) =>
+              `<a href="${escapeHtml(getCategoryHref(c))}" data-nav-link>${escapeHtml(
+                c.navLabel || c.folder
+              )}</a>`
+          )
+          .join("")}
             <a href="about.html" data-nav-link>About</a>
             <a href="contact.html" data-nav-link>Contact</a>
             ${(cfg.socials || [])
-              .map(
-                (s) =>
-                  `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
-                    s.label
-                  )} ↗</a>`
-              )
-              .join("")}
+          .map(
+            (s) =>
+              `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                s.label
+              )} ↗</a>`
+          )
+          .join("")}
           </div>
         </div>
       `;
@@ -564,9 +563,8 @@
 
     const src = encodeAssetPath(entry.file);
     if (entry.mediaType === "video") {
-      mediaEl.innerHTML = `<video src="${escapeHtml(src)}" controls playsinline ${
-        entry.poster ? `poster="${escapeHtml(encodeAssetPath(entry.poster))}"` : ""
-      }></video>`;
+      mediaEl.innerHTML = `<video src="${escapeHtml(src)}" controls playsinline ${entry.poster ? `poster="${escapeHtml(encodeAssetPath(entry.poster))}"` : ""
+        }></video>`;
     } else {
       mediaEl.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}" />`;
     }
@@ -627,26 +625,324 @@
   }
 
   /* ------------------------------------------------------------------------
+     INTERACTIVE NESTED MAGAZINE ISSUE READER MODAL (INDESIGN ONLY)
+     ------------------------------------------------------------------------ */
+  const magazineState = {
+    issues: [],
+    index: 0,
+    zoom: "fit",
+    lastFocused: null
+  };
+
+  function ensureMagazineReaderDom() {
+    if (document.getElementById("magazineReaderModal")) {
+      return document.getElementById("magazineReaderModal");
+    }
+
+    const modal = document.createElement("div");
+    modal.id = "magazineReaderModal";
+    modal.className = "mag-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "magModalTitle");
+    modal.innerHTML = `
+      <div class="mag-dialog">
+        <header class="mag-header">
+          <div class="mag-header-info">
+            <div class="mag-eyebrow-row">
+              <span class="badge-chip badge-chip--accent" id="magBadge">Magazine Issue</span>
+              <span class="font-mono mag-count" id="magCount">Cover + Inside Spreads</span>
+            </div>
+            <h2 class="mag-title" id="magModalTitle">Issue Title</h2>
+          </div>
+
+          <div class="mag-header-controls">
+            <div class="mag-jump-tabs" role="tablist" aria-label="Jump to magazine section">
+              <button type="button" class="mag-pill is-active" id="magJumpCover" data-mag-jump="cover">
+                Cover
+              </button>
+              <button type="button" class="mag-pill" id="magJumpSpreads" data-mag-jump="spreads">
+                Inside Pages
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="mag-pill mag-zoom-btn"
+              id="magZoomBtn"
+              aria-label="Toggle spread zoom"
+              title="Toggle zoom to inspect typography"
+            >
+              Zoom: Fit
+            </button>
+
+            <button
+              type="button"
+              class="btn-icon"
+              id="magClose"
+              aria-label="Close magazine reader"
+            >✕</button>
+          </div>
+        </header>
+
+        <div class="mag-scroll-body" id="magScrollBody">
+          <div class="mag-pages-stack" id="magPagesStack"></div>
+        </div>
+
+        <footer class="mag-footer">
+          <div class="mag-tools" id="magTools"></div>
+          <div class="mag-nav" id="magIssueNav">
+            <button type="button" class="btn btn-outline btn-sm" id="magPrevIssue">← Prev Issue</button>
+            <button type="button" class="btn btn-outline btn-sm" id="magNextIssue">Next Issue →</button>
+          </div>
+        </footer>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const scrollBody = document.getElementById("magScrollBody");
+    const zoomBtn = document.getElementById("magZoomBtn");
+    const jumpCover = document.getElementById("magJumpCover");
+    const jumpSpreads = document.getElementById("magJumpSpreads");
+
+    document.getElementById("magClose").addEventListener("click", closeMagazineReader);
+    document.getElementById("magPrevIssue").addEventListener("click", () => stepMagazineIssue(-1));
+    document.getElementById("magNextIssue").addEventListener("click", () => stepMagazineIssue(1));
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeMagazineReader();
+    });
+
+    jumpCover.addEventListener("click", () => {
+      const target = document.getElementById("magSectionCover");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      jumpCover.classList.add("is-active");
+      jumpSpreads.classList.remove("is-active");
+    });
+
+    jumpSpreads.addEventListener("click", () => {
+      const target = document.getElementById("magSectionSpreads");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      jumpSpreads.classList.add("is-active");
+      jumpCover.classList.remove("is-active");
+    });
+
+    scrollBody.addEventListener(
+      "scroll",
+      () => {
+        const spreadsSec = document.getElementById("magSectionSpreads");
+        if (!spreadsSec) return;
+        const bodyTop = scrollBody.getBoundingClientRect().top;
+        const spreadTop = spreadsSec.getBoundingClientRect().top - bodyTop;
+        const inSpreads = spreadTop <= 140;
+        jumpCover.classList.toggle("is-active", !inSpreads);
+        jumpSpreads.classList.toggle("is-active", inSpreads);
+      },
+      { passive: true }
+    );
+
+    zoomBtn.addEventListener("click", () => {
+      const order = ["fit", "wide", "zoom"];
+      const labels = { fit: "Zoom: Fit", wide: "Zoom: Wide", zoom: "Zoom: 1.4×" };
+      const next = order[(order.indexOf(magazineState.zoom) + 1) % order.length];
+      magazineState.zoom = next;
+      zoomBtn.textContent = labels[next];
+      const stack = document.getElementById("magPagesStack");
+      if (stack) {
+        stack.classList.remove("is-wide", "is-zoom");
+        if (next === "wide") stack.classList.add("is-wide");
+        if (next === "zoom") stack.classList.add("is-zoom");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeMagazineReader();
+      if (e.key === "ArrowLeft") stepMagazineIssue(-1);
+      if (e.key === "ArrowRight") stepMagazineIssue(1);
+    });
+
+    return modal;
+  }
+
+  function renderMagazineIssue() {
+    const issue = magazineState.issues[magazineState.index];
+    if (!issue) return;
+
+    const spreads = Array.isArray(issue.spreads) ? issue.spreads : [];
+    const stack = document.getElementById("magPagesStack");
+    const scrollBody = document.getElementById("magScrollBody");
+    const zoomBtn = document.getElementById("magZoomBtn");
+
+    document.getElementById("magModalTitle").textContent = issue.title;
+    document.getElementById("magBadge").textContent = issue.tag || "Magazine Issue";
+    document.getElementById("magCount").textContent = `Cover + ${spreads.length} Inside Spread${spreads.length === 1 ? "" : "s"
+      } · Issue ${String(magazineState.index + 1).padStart(2, "0")} / ${String(
+        magazineState.issues.length
+      ).padStart(2, "0")}`;
+
+    document.getElementById("magTools").innerHTML = (issue.tools || [])
+      .map((t) => `<span class="badge-chip">${escapeHtml(t)}</span>`)
+      .join("");
+
+    const navWrap = document.getElementById("magIssueNav");
+    navWrap.style.display = magazineState.issues.length > 1 ? "flex" : "none";
+
+    // Reset zoom and jump tab state for each opened issue
+    magazineState.zoom = "fit";
+    zoomBtn.textContent = "Zoom: Fit";
+    stack.classList.remove("is-wide", "is-zoom");
+    document.getElementById("magJumpCover").classList.add("is-active");
+    document.getElementById("magJumpSpreads").classList.remove("is-active");
+
+    const coverSrc = encodeAssetPath(issue.file);
+    const spreadsHtml = spreads
+      .map(
+        (sp, i) => `
+        <figure class="mag-page mag-page--spread">
+          <div class="mag-page-meta">
+            <span class="badge-chip badge-chip--accent">${escapeHtml(
+          sp.label || `Spread ${i + 1}`
+        )}</span>
+            <div>
+              <h3>${escapeHtml(sp.title || `${issue.title} — Inside Spread ${i + 1}`)}</h3>
+              ${sp.subtitle ? `<p>${escapeHtml(sp.subtitle)}</p>` : ""}
+            </div>
+          </div>
+          <div class="mag-page-frame">
+            <img src="${escapeHtml(encodeAssetPath(sp.file))}"
+                 alt="${escapeHtml(sp.title || issue.title)}"
+                 loading="lazy"
+                 decoding="async" />
+          </div>
+        </figure>
+      `
+      )
+      .join("");
+
+    stack.innerHTML = `
+      <figure class="mag-page mag-page--cover" id="magSectionCover">
+        <div class="mag-page-meta">
+          <span class="badge-chip badge-chip--accent">01 / Cover</span>
+          <div>
+            <h3>${escapeHtml(issue.title)}</h3>
+            <p>${escapeHtml(issue.description || "")}</p>
+          </div>
+        </div>
+        <div class="mag-page-frame mag-page-frame--cover">
+          <img src="${escapeHtml(coverSrc)}"
+               alt="${escapeHtml(issue.title)} cover"
+               decoding="async" />
+        </div>
+        <div class="mag-scroll-cue">
+          <span>Scroll down to inspect all nested inside spreads</span>
+          <span aria-hidden="true">↓</span>
+        </div>
+      </figure>
+
+      <div class="mag-divider" id="magSectionSpreads">
+        <span class="mag-divider-line" aria-hidden="true"></span>
+        <span class="font-mono mag-divider-label">INSIDE PAGES · FULL EDITORIAL LAYOUT</span>
+        <span class="mag-divider-line" aria-hidden="true"></span>
+      </div>
+
+      ${spreadsHtml}
+    `;
+
+    scrollBody.scrollTop = 0;
+  }
+
+  function openMagazineReader(allItems, clickedItem) {
+    ensureMagazineReaderDom();
+    const issues = allItems.filter((it) => Array.isArray(it.spreads) && it.spreads.length > 0);
+    if (!issues.length) return;
+
+    magazineState.issues = issues;
+    const foundIdx = issues.findIndex((it) => it.id === clickedItem.id);
+    magazineState.index = foundIdx >= 0 ? foundIdx : 0;
+    magazineState.lastFocused = document.activeElement;
+
+    renderMagazineIssue();
+    const modal = document.getElementById("magazineReaderModal");
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("magClose").focus();
+  }
+
+  function closeMagazineReader() {
+    const modal = document.getElementById("magazineReaderModal");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    if (magazineState.lastFocused && typeof magazineState.lastFocused.focus === "function") {
+      magazineState.lastFocused.focus();
+    }
+  }
+
+  function stepMagazineIssue(delta) {
+    if (!magazineState.issues.length) return;
+    magazineState.index =
+      (magazineState.index + delta + magazineState.issues.length) % magazineState.issues.length;
+    renderMagazineIssue();
+  }
+
+  function openProjectItem(items, startIndex) {
+    const entry = items[startIndex];
+    if (entry && Array.isArray(entry.spreads) && entry.spreads.length > 0) {
+      openMagazineReader(items, entry);
+    } else {
+      openLightbox(items, startIndex);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      PROJECT CARD TEMPLATE
      ------------------------------------------------------------------------ */
   function createProjectCardHtml(item, idx, categoryLabel, masonryMode) {
     const thumbSrc = encodeAssetPath(item.mediaType === "video" ? item.poster || "" : item.file);
+    const hasSpreads = Array.isArray(item.spreads) && item.spreads.length > 0;
+    const spreadBadgeText = hasSpreads
+      ? `Open Issue · ${item.spreads.length} Inside Spread${item.spreads.length === 1 ? "" : "s"} ↗`
+      : item.liveUrl
+        ? "Live UI ↗"
+        : "Inspect ↗";
+
     return `
-      <article class="project-card ${masonryMode ? "project-card--masonry masonry-item" : ""} reveal-on-scroll"
+      <article class="project-card ${masonryMode ? "project-card--masonry masonry-item" : ""} ${hasSpreads ? "project-card--magazine" : ""
+      } reveal-on-scroll"
                data-tide-card
                tabindex="0"
                role="button"
                data-project-index="${idx}"
-               aria-label="View project ${escapeHtml(item.title)}">
+               aria-label="${hasSpreads
+        ? `Open magazine issue ${escapeHtml(item.title)} with nested inside spreads`
+        : `View project ${escapeHtml(item.title)}`
+      }">
+        ${hasSpreads
+        ? `<div class="mag-stack-layer mag-stack-layer--back" aria-hidden="true"></div>
+               <div class="mag-stack-layer mag-stack-layer--mid" aria-hidden="true"></div>`
+        : ""
+      }
         <div class="project-thumb">
           <img src="${escapeHtml(thumbSrc)}"
                alt="${escapeHtml(item.title)}"
                loading="lazy"
                decoding="async" />
+          ${hasSpreads
+        ? `<span class="mag-corner-pill" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                  Inside Spreads
+                </span>`
+        : ""
+      }
           <div class="project-overlay">
             <div class="project-overlay-top">
               <span class="badge-chip badge-chip--accent">${escapeHtml(item.tag || categoryLabel)}</span>
-              <span class="badge-chip">${item.liveUrl ? "Live UI ↗" : "Inspect ↗"}</span>
+              <span class="badge-chip">${escapeHtml(spreadBadgeText)}</span>
             </div>
             <div class="project-overlay-bottom">
               <h3>${escapeHtml(item.title)}</h3>
@@ -656,7 +952,8 @@
         </div>
         <div class="project-meta-bar">
           <span class="project-meta-title">${escapeHtml(item.title)}</span>
-          <span class="project-meta-cat">${escapeHtml(item.tag || categoryLabel)}</span>
+          <span class="project-meta-cat">${hasSpreads ? "COVER + SPREADS" : escapeHtml(item.tag || categoryLabel)
+      }</span>
         </div>
       </article>
     `;
@@ -676,7 +973,7 @@
     if (statCatEl) statCatEl.textContent = `0${categories.length}`;
 
     // Hero Featured Spotlight Card
-    const heroSpot = findItemRef("photoshope", "ps-nexora-neon") || {
+    const heroSpot = findItemRef("photoshope", "ps-nexora-studio") || {
       category: categories[0],
       item: categories[0]?.items[0]
     };
@@ -688,8 +985,8 @@
         <div class="hero-featured-caption">
           <div>
             <div class="hero-caption-label">Featured Visual • ${escapeHtml(
-              heroSpot.category.navLabel
-            )}</div>
+        heroSpot.category.navLabel
+      )}</div>
             <div class="hero-caption-title">${escapeHtml(heroSpot.item.title)}</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="heroSpotlightOpen">View</button>
@@ -704,9 +1001,9 @@
         const found = findItemRef(ref.category, ref.id);
         return found
           ? {
-              ...found.item,
-              categoryLabel: found.category.navLabel
-            }
+            ...found.item,
+            categoryLabel: found.category.navLabel
+          }
           : null;
       })
       .filter(Boolean);
@@ -744,9 +1041,8 @@
           <div class="tide-chapter-item ${i === 0 ? "is-active" : ""}" data-tide-index="${i}">
             <div class="tide-chapter-top">
               <span class="tide-chapter-title">${escapeHtml(cat.title)}</span>
-              <span class="font-mono" style="font-size:0.74rem;color:var(--accent);">0${
-                i + 1
-              } • ${cat.items.length} WORKS</span>
+              <span class="font-mono" style="font-size:0.74rem;color:var(--accent);">0${i + 1
+            } • ${cat.items.length} WORKS</span>
             </div>
             <p class="tide-chapter-desc">${escapeHtml(cat.description)}</p>
           </div>
@@ -809,20 +1105,19 @@
         .map(
           (proto) => `
           <article class="prototype-card reveal-on-scroll" style="padding:0;overflow:hidden;">
-            ${
-              proto.previewImage
-                ? `<div class="project-thumb" style="aspect-ratio:16/10;border-bottom:1px solid var(--border-subtle);">
+            ${proto.previewImage
+              ? `<div class="project-thumb" style="aspect-ratio:16/10;border-bottom:1px solid var(--border-subtle);">
                     <img src="${escapeHtml(encodeAssetPath(proto.previewImage))}"
                          alt="${escapeHtml(proto.title)}"
                          loading="lazy" />
                   </div>`
-                : ""
+              : ""
             }
             <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;flex:1;">
               <div>
                 <span class="badge-chip badge-chip--accent" style="margin-bottom:12px;">${escapeHtml(
-                  proto.badge
-                )}</span>
+              proto.badge
+            )}</span>
                 <h3 style="font-size:1.35rem;">${escapeHtml(proto.title)}</h3>
                 <p style="margin-top:8px;">${escapeHtml(proto.description)}</p>
               </div>
@@ -859,7 +1154,7 @@
         .join("");
 
       indesignGrid.querySelectorAll(".project-card").forEach((card) => {
-        const open = () => openLightbox(previewItems, Number(card.dataset.projectIndex));
+        const open = () => openProjectItem(previewItems, Number(card.dataset.projectIndex));
         card.addEventListener("click", open);
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -890,9 +1185,8 @@
               <h3 class="category-card-title">${escapeHtml(cat.title)}</h3>
               <p class="category-card-desc">${escapeHtml(cat.description)}</p>
               <div class="category-card-meta">
-                ${cat.items.length} Projects ${
-            cat.livePrototypes ? `• ${cat.livePrototypes.length} Live HTML Pages` : ""
-          }
+                ${cat.items.length} Projects ${cat.livePrototypes ? `• ${cat.livePrototypes.length} Live HTML Pages` : ""
+            }
               </div>
             </div>
           </a>
@@ -948,39 +1242,37 @@
           </div>
           <p class="section-sub" style="font-size:0.92rem;">
             ${escapeHtml(
-              cat.prototypeSubtitle ||
-                "Launch the real multi-page REDMAGIC web experience directly in your browser."
-            )}
+        cat.prototypeSubtitle ||
+        "Launch the real multi-page REDMAGIC web experience directly in your browser."
+      )}
           </p>
         </div>
         <div class="prototypes-grid">
           ${cat.livePrototypes
-            .map(
-              (p) => `
+          .map(
+            (p) => `
             <a href="${escapeHtml(encodeAssetPath(p.url))}"
                target="_blank"
                rel="noopener noreferrer"
                class="prototype-card reveal-on-scroll"
                aria-label="Open ${escapeHtml(p.title)}"
                ${p.previewImage ? 'style="padding:0;overflow:hidden;"' : ""}>
-              ${
-                p.previewImage
-                  ? `<div class="project-thumb" style="aspect-ratio:16/10;border-bottom:1px solid var(--border-subtle);">
+              ${p.previewImage
+                ? `<div class="project-thumb" style="aspect-ratio:16/10;border-bottom:1px solid var(--border-subtle);">
                       <img src="${escapeHtml(encodeAssetPath(p.previewImage))}"
                            alt="${escapeHtml(p.title)}"
                            loading="lazy" />
                     </div>`
-                  : ""
+                : ""
               }
-              <div style="${
-                p.previewImage
-                  ? "padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;"
-                  : "display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;"
+              <div style="${p.previewImage
+                ? "padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;"
+                : "display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1;"
               }">
                 <div>
                   <span class="badge-chip badge-chip--accent" style="margin-bottom:12px;">${escapeHtml(
-                    p.badge
-                  )}</span>
+                p.badge
+              )}</span>
                   <h3>${escapeHtml(p.title)}</h3>
                   <p style="margin-top:8px;">${escapeHtml(p.description)}</p>
                 </div>
@@ -988,19 +1280,18 @@
                   <span class="btn btn-primary btn-sm">
                     ${escapeHtml(p.ctaLabel || "Open Live Page ↗")}
                   </span>
-                  ${
-                    /^https?:\/\//i.test(p.url)
-                      ? `<span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">Figma Interactive Flow</span>`
-                      : `<span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(
-                          p.url
-                        )}</span>`
-                  }
+                  ${/^https?:\/\//i.test(p.url)
+                ? `<span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">Figma Interactive Flow</span>`
+                : `<span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(
+                  p.url
+                )}</span>`
+              }
                 </div>
               </div>
             </a>
           `
-            )
-            .join("")}
+          )
+          .join("")}
         </div>
       `;
     }
@@ -1032,7 +1323,7 @@
         .join("");
 
       galleryEl.querySelectorAll(".project-card").forEach((card) => {
-        const open = () => openLightbox(enriched, Number(card.dataset.projectIndex));
+        const open = () => openProjectItem(enriched, Number(card.dataset.projectIndex));
         card.addEventListener("click", open);
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -1112,8 +1403,8 @@
             <div class="timeline-period">${escapeHtml(ex.period)}</div>
             <div>
               <h3 class="font-display" style="font-size:1.25rem;font-weight:700;">${escapeHtml(
-                ex.role
-              )}</h3>
+            ex.role
+          )}</h3>
               <div class="font-mono" style="font-size:0.8rem;color:var(--text-muted);margin:4px 0 10px;">
                 ${escapeHtml(ex.org)}
               </div>
