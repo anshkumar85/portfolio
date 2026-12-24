@@ -2138,58 +2138,74 @@ button {
 }
 
 /* ==========================================================================
-   SCROLLTIDE CIRCULAR ORBIT DISCIPLINE GALLERY (GSAP + ScrollTrigger)
+   SCROLLTIDE 3D CYLINDER DISCIPLINE CAROUSEL (Scroll + Drag Momentum)
    ========================================================================== */
 .scrolltide-section {
   position: relative;
+  height: 400vh;
   border-bottom: 1px solid var(--border-subtle);
-  overflow-x: clip;
   background:
-    radial-gradient(circle at 92% 18%, rgba(212, 255, 63, 0.085), transparent 46%),
-    radial-gradient(circle at 72% 72%, rgba(212, 255, 63, 0.04), transparent 50%),
+    radial-gradient(circle at 74% 50%, rgba(212, 255, 63, 0.085), transparent 48%),
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.02), transparent 42%),
     var(--bg-primary);
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+}
+
+.scrolltide-sticky {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow-x: clip;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(24px, 4vw, 56px);
+}
+
+.scrolltide-sticky > .container {
+  width: min(var(--container-max), 100%);
+  max-width: var(--container-max);
+  margin-inline: auto;
 }
 
 .scrolltide-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+  width: 100%;
 }
 
-/* Left text column scrolls normally with generous editorial rhythm */
-.scrolltide-text-col {
+/* Left Sticky Text Column — generous safe margin & clearance above Lo-Fi pill */
+.scrolltide-left-col {
   position: relative;
-  z-index: 2;
-  padding: clamp(1rem, 4vh, 3rem) 0 clamp(2rem, 8vh, 6rem);
+  z-index: 5;
+  min-width: 0;
+  padding: 0 8px clamp(58px, 7vh, 78px) clamp(8px, 1.2vw, 20px);
 }
 
-.scrolltide-intro .section-heading {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
+.scrolltide-left-col .section-heading {
+  font-size: clamp(1.85rem, 3.2vw, 3rem);
 }
 
 .scrolltide-chapters {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: clamp(18px, 5.5vh, 52px);
-  margin: clamp(26px, 4.5vh, 44px) 0 clamp(28px, 5vh, 48px);
+  gap: 8px;
+  margin: 14px 0 18px;
 }
 
 .tide-chapter-item {
   position: relative;
-  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.4vw, 26px) clamp(18px, 2.4vw, 26px) 24px;
-  border-radius: var(--radius-lg);
+  padding: 10px 15px 10px 18px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.02);
-  opacity: 0.56;
+  background: rgba(255, 255, 255, 0.015);
   transition:
-    opacity 0.35s ease,
-    border-color 0.35s ease,
-    background-color 0.35s ease,
-    transform 0.45s var(--ease-out-expo),
-    box-shadow 0.4s ease;
+    border-color 0.32s ease,
+    background-color 0.32s ease,
+    transform 0.38s var(--ease-out-expo),
+    box-shadow 0.32s ease;
   cursor: pointer;
 }
 
@@ -2197,26 +2213,24 @@ button {
   content: "";
   position: absolute;
   left: 0;
-  top: 18px;
-  bottom: 18px;
+  top: 12px;
+  bottom: 12px;
   width: 3px;
   border-radius: 3px;
   background: var(--accent);
   transform: scaleY(0);
-  transition: transform 0.35s var(--ease-out-expo);
+  transition: transform 0.32s var(--ease-out-expo);
 }
 
 .tide-chapter-item:hover {
-  opacity: 0.88;
   border-color: var(--border-strong);
 }
 
 .tide-chapter-item.is-active {
-  opacity: 1;
   border-color: var(--border-accent);
   background: rgba(212, 255, 63, 0.065);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
-  transform: translateX(8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transform: translateX(6px);
 }
 
 .tide-chapter-item.is-active::before {
@@ -2228,21 +2242,24 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
 }
 
 .tide-chapter-title {
   font-family: var(--font-display);
-  font-size: clamp(1.18rem, 1.8vw, 1.5rem);
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: 1.08rem;
+  font-weight: 700;
 }
 
 .tide-chapter-desc {
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.84rem;
+  line-height: 1.5;
   color: var(--text-secondary);
-  margin-top: 10px;
+  margin-top: 6px;
+  display: none;
+}
+
+.tide-chapter-item.is-active .tide-chapter-desc {
+  display: block;
 }
 
 .scrolltide-cta-row {
@@ -2250,7 +2267,6 @@ button {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding-top: 8px;
 }
 
 .tide-scrub-rail {
@@ -2270,152 +2286,192 @@ button {
   transform: scaleX(var(--tide-stage-p, 0));
 }
 
-/* Right sticky circular orbit gallery column */
-.scrolltide-orbit-col {
-  position: sticky;
-  top: var(--nav-height);
-  height: calc(100vh - var(--nav-height));
+/* Right True 3D Cylinder Orb Carousel */
+.scrolltide-cylinder-col {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
 }
 
-.scrolltide-visual-stage {
+.cylinder-viewport {
   position: relative;
   width: 100%;
-  height: min(640px, calc(100vh - var(--nav-height) - 32px));
+  height: clamp(380px, 58vh, 520px);
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
 }
 
-/* Orbital rings centered toward the top-right to visually frame the circular path */
-.tide-ring-assembly {
+.cylinder-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.cylinder-glow {
   position: absolute;
-  top: -12%;
-  right: -26%;
-  width: 132%;
-  aspect-ratio: 1;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  will-change: transform;
-}
-
-.tide-ring {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.tide-ring--outer {
-  width: 100%;
-  aspect-ratio: 1;
-  border: 1px dashed rgba(212, 255, 63, 0.28);
-}
-
-.tide-ring--mid {
   width: 78%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left-color: rgba(212, 255, 63, 0.72);
-  border-top-color: rgba(212, 255, 63, 0.35);
-}
-
-.tide-ring--inner {
-  width: 54%;
-  aspect-ratio: 1;
-  border: 1px dashed rgba(212, 255, 63, 0.16);
-}
-
-.tide-orbit-node {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 11px;
-  height: 11px;
+  height: 60%;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 18px var(--accent), 0 0 36px var(--accent-glow);
-  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(212, 255, 63, 0.14), transparent 70%);
+  filter: blur(36px);
+  pointer-events: none;
 }
 
-/* Circular slider track */
-.tide-orbit-track {
+.cylinder-stage {
   position: relative;
   width: 100%;
   height: 100%;
-  perspective: 1200px;
+  perspective: 1280px;
+  perspective-origin: 50% 48%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.tide-slide {
+.cylinder-drum {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Individual 3D cylinder panels — larger & wider with zero image cropping */
+.cylinder-card {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(520px, 92%);
-  aspect-ratio: 4 / 3.2;
+  left: 0;
+  top: 0;
+  width: clamp(300px, 31vw, 460px);
+  aspect-ratio: 4 / 3.25;
   padding: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d0e14;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  background: rgba(12, 13, 18, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
-  transform: translate(-50%, -50%);
-  transform-origin: center center;
+  backface-visibility: visible;
+  transform-style: preserve-3d;
   will-change: transform, opacity;
-  pointer-events: none;
-  opacity: 0;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.32s ease, filter 0.35s ease;
 }
 
-.tide-slide.is-active {
-  border-color: rgba(212, 255, 63, 0.55);
+.cylinder-card.is-depth-back {
+  filter: brightness(0.62) saturate(0.75);
+}
+
+.cylinder-card.is-active {
+  border-color: rgba(212, 255, 63, 0.72);
   box-shadow:
-    0 34px 95px rgba(0, 0, 0, 0.78),
-    0 0 42px rgba(212, 255, 63, 0.14);
-  pointer-events: auto;
+    0 34px 90px rgba(0, 0, 0, 0.82),
+    0 0 42px rgba(212, 255, 63, 0.22);
 }
 
-.tide-slide img {
+.cylinder-card-media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #07080a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cylinder-card-media img {
   width: 100%;
   height: 100%;
-  min-height: 0;
-  flex: 1 1 auto;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  background: #07080a;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.tide-slide-caption {
+.cylinder-card-caption {
   flex: 0 0 auto;
-  padding: 11px 14px;
-  border-radius: var(--radius-md);
-  background: rgba(18, 19, 25, 0.96);
-  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(18, 19, 25, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Orbit Prev / Dots / Next controls */
+.cylinder-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cylinder-card-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cylinder-card-open {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.cylinder-card-open:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.cylinder-controls-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cylinder-hint {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Controls below cylinder */
 .tide-orbit-controls {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   padding: 6px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(12, 13, 18, 0.85);
+  background: rgba(12, 13, 18, 0.88);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-strong);
 }
@@ -2450,43 +2506,37 @@ button {
 }
 
 @media (max-width: 960px) {
+  .scrolltide-section {
+    height: auto;
+    padding: 3.5rem 0;
+  }
+
+  .scrolltide-sticky {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 0 20px;
+  }
+
+  .scrolltide-left-col {
+    padding: 0 0 12px;
+  }
+
   .scrolltide-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
   }
 
-  .scrolltide-text-col {
-    padding: 0;
+  .cylinder-viewport {
+    height: 360px;
   }
 
-  .scrolltide-chapters {
-    gap: 12px;
-    margin: 22px 0;
+  .cylinder-card {
+    width: min(295px, 78vw);
   }
 
-  .scrolltide-orbit-col {
-    position: relative;
-    top: 0;
-    height: auto;
-    padding-bottom: 18px;
-  }
-
-  .scrolltide-visual-stage {
-    height: clamp(320px, 68vw, 440px);
-  }
-
-  .tide-ring-assembly {
-    top: -14%;
-    right: -18%;
-    width: 118%;
-  }
-
-  .tide-slide {
-    width: min(440px, 94%);
-  }
-
-  .tide-orbit-controls {
-    bottom: -8px;
+  .cylinder-stage {
+    perspective: 950px;
   }
 }
 

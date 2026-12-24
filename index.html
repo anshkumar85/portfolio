@@ -119,61 +119,54 @@
     </div>
 
     <!-- =================================================================
-           SCROLLTIDE CIRCULAR ORBIT DISCIPLINE GALLERY (GSAP + ScrollTrigger)
+           SCROLLTIDE 3D CYLINDER DISCIPLINE CAROUSEL (Scroll + Drag Momentum)
            ================================================================= -->
     <section class="scrolltide-section" id="scrolltideSection" aria-label="Interactive Design Disciplines">
-      <div class="container scrolltide-grid">
-        <!-- Left text column scrolls normally -->
-        <div class="scrolltide-text-col">
-          <div class="scrolltide-intro">
+      <div class="scrolltide-sticky">
+        <div class="container scrolltide-grid">
+          <!-- Left sticky column: updates active discipline title & details as you scroll or drag -->
+          <div class="scrolltide-left-col">
             <span class="eyebrow">Scrolltide Motion Reel</span>
             <h2 class="section-heading" style="margin: 10px 0 12px">
               Five Disciplines.<br />One Visual Standard.
             </h2>
-            <p class="section-sub" style="font-size: 0.96rem; margin-bottom: 16px">
-              Scroll naturally through each discipline — the gallery orbits continuously along a circular path from the
-              top right.
-            </p>
             <div class="tide-scrub-rail" aria-hidden="true">
               <div class="tide-scrub-fill" id="tideScrubFill"></div>
             </div>
-          </div>
 
-          <div class="scrolltide-chapters" id="scrolltideChapters"></div>
+            <div class="scrolltide-chapters" id="scrolltideChapters"></div>
 
-          <div class="scrolltide-cta-row">
-            <a href="#categoriesSection" class="btn btn-primary btn-sm magnetic-btn">
-              Browse All Folders ↓
-            </a>
-            <span class="font-mono" style="font-size: 0.74rem; color: var(--text-muted)">
-              Scroll or click a discipline to orbit
-            </span>
-          </div>
-        </div>
-
-        <!-- Right circular orbit slider tracks scroll continuously -->
-        <div class="scrolltide-orbit-col">
-          <div class="scrolltide-visual-stage" id="scrolltideOrbitStage">
-            <div class="tide-ring-assembly" id="tideRingAssembly" aria-hidden="true">
-              <div class="tide-ring tide-ring--outer"></div>
-              <div class="tide-ring tide-ring--mid"></div>
-              <div class="tide-ring tide-ring--inner"></div>
-              <span class="tide-orbit-node"></span>
-            </div>
-
-            <div class="tide-orbit-track" id="scrolltideSlides" aria-live="polite"></div>
-
-            <div class="tide-orbit-controls">
-              <button type="button" class="btn-icon tide-orbit-btn" id="tideOrbitPrev"
-                aria-label="Previous discipline slide">←</button>
-              <div class="tide-orbit-dots" id="tideOrbitDots" role="tablist" aria-label="Select discipline"></div>
-              <button type="button" class="btn-icon tide-orbit-btn" id="tideOrbitNext"
-                aria-label="Next discipline slide">→</button>
+            <div class="scrolltide-cta-row">
+              <a href="#categoriesSection" class="btn btn-primary btn-sm magnetic-btn">
+                Browse All Folders ↓
+              </a>
+              <span class="font-mono" style="font-size: 0.72rem; color: var(--text-muted)">
+                Scroll or drag the 3D cylinder
+              </span>
             </div>
           </div>
-          <div class="tide-frame-stack" id="scrolltideSlides"></div>
+
+          <!-- Right column: true 3D Cylinder Orb Carousel (drag + scroll + momentum snap) -->
+          <div class="scrolltide-cylinder-col">
+            <div class="cylinder-viewport" id="cylinderViewport" aria-label="3D rotating discipline gallery">
+              <div class="cylinder-glow" aria-hidden="true"></div>
+              <div class="cylinder-stage" id="cylinderStage">
+                <div class="cylinder-drum" id="scrolltideSlides" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="cylinder-controls-wrap">
+              <div class="tide-orbit-controls">
+                <button type="button" class="btn-icon tide-orbit-btn" id="tideOrbitPrev"
+                  aria-label="Previous discipline">←</button>
+                <div class="tide-orbit-dots" id="tideOrbitDots" role="tablist" aria-label="Select discipline"></div>
+                <button type="button" class="btn-icon tide-orbit-btn" id="tideOrbitNext"
+                  aria-label="Next discipline">→</button>
+              </div>
+              <div class="cylinder-hint font-mono" aria-hidden="true">↔ Drag to rotate</div>
+            </div>
+          </div>
         </div>
-      </div>
       </div>
     </section>
 

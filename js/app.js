@@ -1167,21 +1167,20 @@
       }
     }
 
-    // Scrolltide Circular Orbit Discipline Gallery (GSAP + ScrollTrigger)
+    // Scrolltide True 3D Cylinder Carousel (Scroll-Linked + Mouse Drag Momentum & Snap)
     const chaptersWrap = document.getElementById("scrolltideChapters");
-    const slidesWrap = document.getElementById("scrolltideSlides");
+    const drumEl = document.getElementById("scrolltideSlides");
     const stageSection = document.getElementById("scrolltideSection");
+    const viewportEl = document.getElementById("cylinderViewport");
     const orbitDotsWrap = document.getElementById("tideOrbitDots");
     const orbitPrevBtn = document.getElementById("tideOrbitPrev");
     const orbitNextBtn = document.getElementById("tideOrbitNext");
-    const outerRing = document.querySelector(".tide-ring--outer");
-    const midRing = document.querySelector(".tide-ring--mid");
-    const innerRing = document.querySelector(".tide-ring--inner");
     const scrubFill = document.getElementById("tideScrubFill");
 
-    if (chaptersWrap && slidesWrap && categories.length) {
+    if (chaptersWrap && drumEl && categories.length) {
       const total = categories.length;
-      const maxProgress = Math.max(1, total - 1);
+      const stepDeg = 360 / total;
+      const maxScrollSpanDeg = stepDeg * (total - 1);
 
       chaptersWrap.innerHTML = categories
         .map(
@@ -1189,8 +1188,7 @@
           <div class="tide-chapter-item ${i === 0 ? "is-active" : ""}" data-tide-index="${i}">
             <div class="tide-chapter-top">
               <span class="tide-chapter-title">${escapeHtml(cat.title)}</span>
-              <span class="font-mono" style="font-size:0.74rem;color:var(--accent);">0${i + 1
-            } • ${cat.items.length} WORKS</span>
+              <span class="font-mono" style="font-size:0.74rem;color:var(--accent);">0${i + 1} • ${cat.items.length} WORKS</span>
             </div>
             <p class="tide-chapter-desc">${escapeHtml(cat.description)}</p>
           </div>
@@ -1198,23 +1196,22 @@
         )
         .join("");
 
-      slidesWrap.innerHTML = categories
+      drumEl.innerHTML = categories
         .map(
           (cat, i) => `
-          <div class="tide-slide ${i === 0 ? "is-active" : ""}" data-orbit-index="${i}">
-            <img src="${escapeHtml(encodeAssetPath(cat.bannerImage || cat.items[0]?.file || ""))}"
-                 alt="${escapeHtml(cat.title)}"
-                 loading="lazy" />
-            <div class="tide-slide-caption">
-              <div>
-                <div class="hero-caption-label">0${i + 1} / ${escapeHtml(
-            cat.navLabel || cat.folder
-          )}</div>
-                <div class="hero-caption-title">${escapeHtml(cat.title)}</div>
+          <div class="cylinder-card ${i === 0 ? "is-active" : ""}" data-cyl-index="${i}">
+            <div class="cylinder-card-media">
+              <img src="${escapeHtml(encodeAssetPath(cat.bannerImage || cat.items[0]?.file || ""))}"
+                   alt="${escapeHtml(cat.title)}"
+                   draggable="false"
+                   loading="lazy" />
+            </div>
+            <div class="cylinder-card-caption">
+              <div style="min-width:0;">
+                <div class="cylinder-card-label">0${i + 1} / ${escapeHtml(cat.navLabel || cat.folder)}</div>
+                <div class="cylinder-card-title">${escapeHtml(cat.title)}</div>
               </div>
-              <a href="${escapeHtml(getCategoryHref(cat))}" class="btn btn-primary btn-sm" data-nav-link>
-                Open Folder ↗
-              </a>
+              <a href="${escapeHtml(getCategoryHref(cat))}" class="cylinder-card-open" data-nav-link>Open ↗</a>
             </div>
           </div>
         `
@@ -1225,190 +1222,264 @@
         orbitDotsWrap.innerHTML = categories
           .map(
             (cat, i) =>
-              `<button type="button" class="tide-orbit-dot ${i === 0 ? "is-active" : ""
-              }" data-orbit-dot="${i}" role="tab" aria-selected="${i === 0 ? "true" : "false"
-              }" aria-label="View ${escapeHtml(cat.title)}"></button>`
+              `<button type="button" class="tide-orbit-dot ${i === 0 ? "is-active" : ""}" data-orbit-dot="${i}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" aria-label="View ${escapeHtml(cat.title)}"></button>`
           )
           .join("");
       }
 
       const chapterEls = Array.from(chaptersWrap.querySelectorAll(".tide-chapter-item"));
-      const slideEls = Array.from(slidesWrap.querySelectorAll(".tide-slide"));
+      const cardEls = Array.from(drumEl.querySelectorAll(".cylinder-card"));
       const dotEls = orbitDotsWrap
         ? Array.from(orbitDotsWrap.querySelectorAll(".tide-orbit-dot"))
         : [];
 
-      let currentOrbitP = 0;
-      let manualIdx = 0;
+      // Cylinder state with frame-rate-independent silky momentum & snap
+      let currentAngle = 0;
+      let targetAngle = 0;
+      let velocity = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragMoved = false;
+      let lastDragX = 0;
+      let lastDragTime = 0;
+      let dragOverrideUntil = 0;
+      let activeIdx = 0;
+      let rafRunning = false;
+      let lastTickTime = performance.now();
+      let cachedRadius = 360;
+      let cachedStageSpan = 1;
 
-      // Places every slide along a continuous circular arc entering from the top-right
-      // and sweeping out toward the bottom-right as scroll progress moves 0 -> (total - 1).
-      function applyCircularOrbit(progressValue) {
-        const clamped = Math.max(0, Math.min(maxProgress, progressValue));
-        currentOrbitP = clamped;
-
-        const isMobile = window.innerWidth <= 960;
-        const radius = isMobile ? 250 : Math.min(470, Math.max(330, window.innerWidth * 0.31));
-        const stepDeg = isMobile ? 32 : 38;
-        const normP = maxProgress > 0 ? clamped / maxProgress : 0;
-
-        if (scrubFill) {
-          scrubFill.style.transform = `scaleX(${normP.toFixed(4)})`;
+      function updateMetrics() {
+        cachedRadius =
+          window.innerWidth <= 960
+            ? 275
+            : Math.min(435, Math.max(330, window.innerWidth * 0.285));
+        if (stageSection) {
+          cachedStageSpan = Math.max(1, stageSection.offsetHeight - window.innerHeight);
         }
-        document.documentElement.style.setProperty("--tide-stage-p", normP.toFixed(4));
+      }
+      updateMetrics();
 
-        // Rotate orbital rings continuously with scroll
-        const rotOuter = normP * 165;
-        const rotMid = -normP * 240;
-        const rotInner = normP * 320;
-        if (window.gsap) {
-          if (outerRing) window.gsap.set(outerRing, { rotation: rotOuter });
-          if (midRing) window.gsap.set(midRing, { rotation: rotMid });
-          if (innerRing) window.gsap.set(innerRing, { rotation: rotInner });
-        } else {
-          if (outerRing) outerRing.style.transform = `rotate(${rotOuter.toFixed(1)}deg)`;
-          if (midRing) midRing.style.transform = `rotate(${rotMid.toFixed(1)}deg)`;
-          if (innerRing) innerRing.style.transform = `rotate(${rotInner.toFixed(1)}deg)`;
-        }
+      function normalizeIndexFromAngle(deg) {
+        const raw = Math.round(-deg / stepDeg);
+        return ((raw % total) + total) % total;
+      }
 
-        const activeIdx = Math.max(0, Math.min(total - 1, Math.round(clamped)));
-        chapterEls.forEach((c, idx) => c.classList.toggle("is-active", idx === activeIdx));
-        dotEls.forEach((d, idx) => {
-          d.classList.toggle("is-active", idx === activeIdx);
-          d.setAttribute("aria-selected", String(idx === activeIdx));
+      function syncActiveUi(idx) {
+        if (idx === activeIdx) return;
+        activeIdx = idx;
+        chapterEls.forEach((c, j) => c.classList.toggle("is-active", j === idx));
+        dotEls.forEach((d, j) => {
+          d.classList.toggle("is-active", j === idx);
+          d.setAttribute("aria-selected", String(j === idx));
+        });
+        cardEls.forEach((card, j) => card.classList.toggle("is-active", j === idx));
+      }
+
+      function renderCylinder(angleDeg) {
+        const radius = cachedRadius;
+        drumEl.style.transform = `translate3d(0, 0, ${(-radius * 0.72).toFixed(1)}px) rotateY(${angleDeg.toFixed(2)}deg)`;
+
+        cardEls.forEach((card, idx) => {
+          const itemAngle = idx * stepDeg;
+          const totalRad = ((itemAngle + angleDeg) * Math.PI) / 180;
+          const frontFactor = (Math.cos(totalRad) + 1) / 2; // 1 = front, 0 = back
+
+          const scale = 0.8 + frontFactor * 0.25; // 1.05 front, 0.80 back
+          const opacity = 0.16 + Math.pow(frontFactor, 1.4) * 0.84;
+          const zIndex = Math.round(frontFactor * 100);
+
+          // Pure GPU-composited transform + opacity (no expensive per-frame blur repaints!)
+          card.style.transform = `translate3d(-50%, -50%, 0) rotateY(${itemAngle}deg) translateZ(${radius}px) scale3d(${scale.toFixed(3)}, ${scale.toFixed(3)}, 1)`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(zIndex);
+          card.classList.toggle("is-depth-back", frontFactor < 0.42);
         });
 
-        slideEls.forEach((sl, idx) => {
-          const diff = idx - clamped; // +1 = incoming from top-right, 0 = active, -1 = exiting bottom-right
-          const absDiff = Math.abs(diff);
-          const thetaDeg = -diff * stepDeg;
-          const thetaRad = (thetaDeg * Math.PI) / 180;
+        // Smooth continuous progress bar directly from rotation (no root style recalc!)
+        const progressNorm = Math.max(0, Math.min(1, -angleDeg / Math.max(1, maxScrollSpanDeg)));
+        if (scrubFill) {
+          scrubFill.style.transform = `scaleX(${progressNorm.toFixed(4)})`;
+        }
+        syncActiveUi(normalizeIndexFromAngle(angleDeg));
+      }
 
-          // Circular path anchored off the top-right edge
-          const x = radius * (1 - Math.cos(thetaRad)) * (isMobile ? 1.15 : 1.38);
-          const y = radius * Math.sin(thetaRad) * (isMobile ? 0.85 : 1.05);
-          const rotate = thetaDeg * 0.36;
-          const rotateY = Math.max(-28, Math.min(28, -diff * 14));
-          const scale = Math.max(0.64, 1 - absDiff * 0.17);
-          const opacity = absDiff > 1.7 ? 0 : Math.max(0, 1 - absDiff * 0.52);
-          const zIndex = Math.round(30 - absDiff * 8);
+      function wakeCylinder() {
+        if (!rafRunning) {
+          rafRunning = true;
+          lastTickTime = performance.now();
+          requestAnimationFrame(tickCylinder);
+        }
+      }
 
-          sl.classList.toggle("is-active", idx === activeIdx);
-          sl.style.zIndex = String(zIndex);
+      // Frame-rate independent damped spring glide (smooth on 60Hz, 90Hz, 120Hz & 144Hz!)
+      function tickCylinder(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTickTime) / 1000));
+        lastTickTime = now;
 
-          if (window.gsap) {
-            window.gsap.set(sl, {
-              xPercent: -50,
-              yPercent: -50,
-              x,
-              y,
-              rotation: rotate,
-              rotationY: rotateY,
-              scale,
-              opacity,
-              transformPerspective: 1100
+        if (!isDragging) {
+          if (Math.abs(velocity) > 0.04) {
+            targetAngle += velocity * (dt * 60);
+            velocity *= Math.pow(0.92, dt * 60);
+            if (Math.abs(velocity) <= 0.32) {
+              targetAngle = Math.round(targetAngle / stepDeg) * stepDeg;
+              velocity = 0;
+            }
+          }
+          const smooth = REDUCED_MOTION ? 1 : 1 - Math.exp(-dt * 7.2);
+          currentAngle += (targetAngle - currentAngle) * smooth;
+        } else {
+          const dragSmooth = 1 - Math.exp(-dt * 18);
+          currentAngle += (targetAngle - currentAngle) * dragSmooth;
+        }
+
+        renderCylinder(currentAngle);
+
+        // Sleep RAF loop when settled so scrolling elsewhere stays effortlessly smooth
+        const delta = Math.abs(targetAngle - currentAngle);
+        if (isDragging || Math.abs(velocity) > 0.04 || delta > 0.03) {
+          requestAnimationFrame(tickCylinder);
+        } else {
+          currentAngle = targetAngle;
+          renderCylinder(currentAngle);
+          rafRunning = false;
+        }
+      }
+
+      function spinToIndex(idx) {
+        dragOverrideUntil = Date.now() + 2600;
+        const currNorm = normalizeIndexFromAngle(currentAngle);
+        let delta = idx - currNorm;
+        if (delta > total / 2) delta -= total;
+        if (delta < -total / 2) delta += total;
+        targetAngle = Math.round(currentAngle / stepDeg) * stepDeg - delta * stepDeg;
+        velocity = 0;
+        wakeCylinder();
+      }
+
+      // Scroll-linked glide: scrolling down steps smoothly through 01 -> 05
+      function syncFromScroll() {
+        if (!stageSection || window.innerWidth <= 960 || isDragging) return;
+        if (Date.now() < dragOverrideUntil) return;
+
+        const rect = stageSection.getBoundingClientRect();
+        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+          const stageP = Math.max(0, Math.min(1, -rect.top / cachedStageSpan));
+          targetAngle = -stageP * maxScrollSpanDeg;
+          wakeCylinder();
+        }
+      }
+
+      window.addEventListener("scroll", syncFromScroll, { passive: true });
+      window.addEventListener(
+        "resize",
+        () => {
+          updateMetrics();
+          renderCylinder(currentAngle);
+        },
+        { passive: true }
+      );
+
+      // Clicking a discipline chapter scrolls smoothly (desktop) or spins directly (mobile)
+      chapterEls.forEach((item) => {
+        item.addEventListener("click", () => {
+          const idx = Number(item.dataset.tideIndex);
+          if (window.innerWidth > 960 && !REDUCED_MOTION && stageSection) {
+            dragOverrideUntil = 0;
+            const stageTop = stageSection.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+              top: stageTop + cachedStageSpan * (idx / Math.max(1, total - 1)),
+              behavior: "smooth"
             });
           } else {
-            sl.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(
-              1
-            )}px)) perspective(1100px) rotate(${rotate.toFixed(1)}deg) rotateY(${rotateY.toFixed(
-              1
-            )}deg) scale(${scale.toFixed(3)})`;
-            sl.style.opacity = opacity.toFixed(3);
+            spinToIndex(idx);
           }
         });
-      }
-
-      function animateOrbitTo(idx) {
-        const targetIdx = Math.max(0, Math.min(total - 1, idx));
-        manualIdx = targetIdx;
-
-        if (window.innerWidth > 960 && !REDUCED_MOTION && chapterEls[targetIdx]) {
-          chapterEls[targetIdx].scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-
-        if (window.gsap && !REDUCED_MOTION) {
-          const proxy = { p: currentOrbitP };
-          window.gsap.to(proxy, {
-            p: targetIdx,
-            duration: 0.65,
-            ease: "power3.out",
-            onUpdate: () => applyCircularOrbit(proxy.p)
-          });
-        } else {
-          applyCircularOrbit(targetIdx);
-        }
-      }
-
-      chapterEls.forEach((item) => {
-        item.addEventListener("click", () => animateOrbitTo(Number(item.dataset.tideIndex)));
       });
+
       dotEls.forEach((dot) => {
-        dot.addEventListener("click", () => animateOrbitTo(Number(dot.dataset.orbitDot)));
+        dot.addEventListener("click", () => spinToIndex(Number(dot.dataset.orbitDot)));
       });
       if (orbitPrevBtn) {
-        orbitPrevBtn.addEventListener("click", () => {
-          const base = window.innerWidth > 960 ? Math.round(currentOrbitP) : manualIdx;
-          animateOrbitTo((base - 1 + total) % total);
-        });
+        orbitPrevBtn.addEventListener("click", () =>
+          spinToIndex((activeIdx - 1 + total) % total)
+        );
       }
       if (orbitNextBtn) {
-        orbitNextBtn.addEventListener("click", () => {
-          const base = window.innerWidth > 960 ? Math.round(currentOrbitP) : manualIdx;
-          animateOrbitTo((base + 1) % total);
-        });
+        orbitNextBtn.addEventListener("click", () =>
+          spinToIndex((activeIdx + 1) % total)
+        );
       }
 
-      applyCircularOrbit(0);
-
-      if (!REDUCED_MOTION) {
-        const setupScrollTrigger = () => {
-          if (window.gsap && window.ScrollTrigger) {
-            window.gsap.registerPlugin(window.ScrollTrigger);
-            const orbitProxy = { p: 0 };
-            window.gsap.matchMedia().add("(min-width: 961px)", () => {
-              const tween = window.gsap.to(orbitProxy, {
-                p: maxProgress,
-                ease: "none",
-                onUpdate: () => applyCircularOrbit(orbitProxy.p),
-                scrollTrigger: {
-                  trigger: chaptersWrap,
-                  start: "top 68%",
-                  end: "bottom 42%",
-                  scrub: 0.85,
-                  invalidateOnRefresh: true
-                }
-              });
-              return () => {
-                if (tween.scrollTrigger) tween.scrollTrigger.kill();
-                tween.kill();
-              };
-            });
-            window.addEventListener("resize", () => applyCircularOrbit(currentOrbitP), {
-              passive: true
-            });
-            return true;
+      // Click a visible side card to rotate it directly to the front
+      cardEls.forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (dragMoved) {
+            e.preventDefault();
+            return;
           }
-          return false;
+          const idx = Number(card.dataset.cylIndex);
+          if (idx !== activeIdx && !e.target.closest(".cylinder-card-open")) {
+            e.preventDefault();
+            spinToIndex(idx);
+          }
+        });
+      });
+
+      // Mouse / touch drag with velocity momentum & snap
+      if (viewportEl) {
+        viewportEl.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".cylinder-card-open")) return;
+          isDragging = true;
+          dragMoved = false;
+          dragStartX = e.clientX;
+          lastDragX = e.clientX;
+          lastDragTime = performance.now();
+          velocity = 0;
+          dragOverrideUntil = Date.now() + 4000;
+          viewportEl.classList.add("is-dragging");
+          wakeCylinder();
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - lastDragX;
+          if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
+
+          const now = performance.now();
+          const dt = Math.max(8, now - lastDragTime);
+          const degDelta = dx * 0.28;
+
+          targetAngle += degDelta;
+          velocity = (degDelta / dt) * 16;
+
+          lastDragX = e.clientX;
+          lastDragTime = now;
+          wakeCylinder();
+        });
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          viewportEl.classList.remove("is-dragging");
+          if (Math.abs(velocity) < 0.8) {
+            targetAngle = Math.round(targetAngle / stepDeg) * stepDeg;
+            velocity = 0;
+          }
+          dragOverrideUntil = Date.now() + 3000;
+          wakeCylinder();
+          setTimeout(() => {
+            dragMoved = false;
+          }, 40);
         };
 
-        if (!setupScrollTrigger()) {
-          const updateNative = () => {
-            if (window.innerWidth <= 960) return;
-            const rect = chaptersWrap.getBoundingClientRect();
-            const winH = window.innerHeight;
-            const start = winH * 0.68;
-            const end = winH * 0.42 - rect.height;
-            const denom = Math.min(-1, end - start);
-            const rawP = Math.max(0, Math.min(1, (rect.top - start) / denom));
-            applyCircularOrbit(rawP * maxProgress);
-          };
-          window.addEventListener("scroll", updateNative, { passive: true });
-          window.addEventListener("resize", updateNative, { passive: true });
-          updateNative();
-        }
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
       }
+
+      // Initialize once & sync immediately with initial scroll position
+      renderCylinder(0);
+      syncFromScroll();
     }
 
     // Home Figma UI/UX Prototypes Showcase
