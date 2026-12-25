@@ -266,15 +266,6 @@ window.CATEGORIES = [
           "Clean multi-surface outdoor mockup presentation including rooftop billboard, bus stop poster, and in-store display."
       },
       {
-        id: "ps-green-sneaker-ooh-raw",
-        title: "Nike Classic Retail Rollout (Original Edit)",
-        file: "photoshope/hvh nb.png",
-        tag: "Mockup",
-        tools: ["Adobe Photoshop"],
-        description:
-          "Earlier working composite of the Nike Classic outdoor and retail display presentation."
-      },
-      {
         id: "ps-hiking-boots",
         title: "Outdoor Hiking Boots Adventure Ad",
         file: "photoshope/hiking_boots_ad.png",
@@ -320,15 +311,6 @@ window.CATEGORIES = [
           "In-situ luxury boutique corridor installation displaying the Miss Dior vertical lightbox next to marble showcase vitrines."
       },
       {
-        id: "ps-miss-dior-boutique-raw",
-        title: "Miss Dior Boutique Display (Original Edit)",
-        file: "photoshope/tf mn.png",
-        tag: "Mockup",
-        tools: ["Adobe Photoshop"],
-        description:
-          "Pre-cleanup composite of the Miss Dior luxury retail corridor installation."
-      },
-      {
         id: "ps-wotton-mockup",
         title: "Wotton's Fragrance Mobile Story Mockup",
         file: "photoshope/Gemini_Generated_Image_zg6gnjzg6gnjzg6g-clean.png",
@@ -356,15 +338,6 @@ window.CATEGORIES = [
           "Nine-tile luxury fragrance campaign exploring underwater coral, ice-block suspension, macro bottle detail, and flat-lay styling."
       },
       {
-        id: "ps-bellavita-raw",
-        title: "Bellavita Ocean Man Grid (Original)",
-        file: "photoshope/watermarked_img_14965837236846976640.webp",
-        tag: "Campaign",
-        tools: ["Adobe Photoshop"],
-        description:
-          "Original draft of the Bellavita Ocean Man nine-tile campaign layout."
-      },
-      {
         id: "ps-medicube-clean",
         title: "Medicube+ Skincare Brand & Packaging Suite",
         file: "photoshope/watermarked_img_6495227072973553377-clean.png",
@@ -372,15 +345,6 @@ window.CATEGORIES = [
         tools: ["Adobe Photoshop", "Brand Packaging"],
         description:
           "Warm taupe & blush skincare brand system covering logo grid, color palette, serum splash, jar trio, and stationery."
-      },
-      {
-        id: "ps-medicube-raw",
-        title: "Medicube+ Skincare Suite (Original)",
-        file: "photoshope/watermarked_img_6495227072973553377.webp",
-        tag: "Campaign",
-        tools: ["Adobe Photoshop"],
-        description:
-          "Original working sheet for the Medicube+ skincare brand and packaging visual."
       },
       {
         id: "ps-stay-in-game",

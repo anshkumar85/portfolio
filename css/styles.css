@@ -2161,7 +2161,7 @@ button {
   padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(24px, 4vw, 56px);
 }
 
-.scrolltide-sticky > .container {
+.scrolltide-sticky>.container {
   width: min(var(--container-max), 100%);
   max-width: var(--container-max);
   margin-inline: auto;
@@ -4194,4 +4194,127 @@ body.ak-is-loading {
   .mag-pages-stack {
     transition: none !important;
   }
+}
+
+
+/* ==========================================================================
+   HALFTONE REVEAL PORTRAIT EFFECT (INDEX + ABOUT)
+   ========================================================================== */
+.portrait-frame.ht-frame {
+  --ht-x: 27%;
+  --ht-y: 31%;
+  --ht-r: 24%;
+
+  position: relative;
+  background: #070709;
+  cursor: crosshair;
+  isolation: isolate;
+}
+
+.portrait-frame.ht-frame:hover img {
+  transform: none;
+}
+
+.ht-base-semantic {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* CSS fallback monochrome halftone dot-matrix layers (works even on file://) */
+.ht-mono-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #070709;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.portrait-frame.ht-canvas-active .ht-mono-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ht-mono-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1) contrast(1.85) brightness(0.95);
+}
+
+.ht-dot-screen {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(7, 7, 9, 0.96) 28%, transparent 58%),
+    radial-gradient(circle, rgba(7, 7, 9, 0.96) 28%, transparent 58%);
+  background-size: 7px 7px;
+  background-position: 0 0, 3.5px 3.5px;
+  pointer-events: none;
+}
+
+/* True luminance halftone dot canvas (active on http/https) */
+.ht-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.portrait-frame.ht-canvas-active .ht-canvas {
+  opacity: 1;
+}
+
+/* Full-color portrait revealed smoothly through the circular spotlight */
+.ht-color-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  object-fit: cover;
+  object-position: center 20%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle calc(var(--ht-r) * 1.12) at var(--ht-x) var(--ht-y),
+      #000 0%,
+      #000 48%,
+      rgba(0, 0, 0, 0.45) 72%,
+      transparent 96%);
+  mask-image: radial-gradient(circle calc(var(--ht-r) * 1.12) at var(--ht-x) var(--ht-y),
+      #000 0%,
+      #000 48%,
+      rgba(0, 0, 0, 0.45) 72%,
+      transparent 96%);
+}
+
+.ht-hint {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 8, 10, 0.8);
+  border: 1px solid rgba(212, 255, 63, 0.38);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.portrait-frame.is-hovered .ht-hint {
+  opacity: 0;
+  transform: translateY(4px);
 }
