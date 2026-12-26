@@ -1149,10 +1149,8 @@
       }
     });
 
-    // Proactive greeting after short delay on first visit
-    if (!safeSessionGet(STORAGE_KEYS.greetingSeen)) {
-      setTimeout(showBubble, REDUCED_MOTION ? 600 : 1800);
-    }
+    // Keep popup bubble hidden on load — only show the chat box (with LinkedIn,
+    // Behance / Dribbble, Fiverr / Upwork, GitHub & Referral chips) when tapped.
 
     // Clean up timer on page unload
     window.addEventListener("beforeunload", () => {
