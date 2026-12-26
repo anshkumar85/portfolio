@@ -1562,3 +1562,26 @@
             animation: none !important;
         }
     }
+
+
+    /* Phone size: stop all stacked cards in a slide from dragging together */
+    @media (max-width: 767.98px) {
+        #phoneVariationCarousel,
+        #phoneVariationCarousel .carousel-inner,
+        #phoneVariationCarousel .carousel-item,
+        .phone-variation-card {
+            touch-action: pan-y;
+        }
+
+        #phoneVariationCarousel .carousel-inner {
+            overflow-x: clip;
+        }
+
+        .phone-variation-card:hover {
+            transform: none;
+        }
+
+        .phone-variation-card:hover .phone-img-wrapper img {
+            transform: none;
+        }
+    }

@@ -1688,10 +1688,28 @@
     <script>
         // Initialize Carousel
         const carouselElement = document.getElementById('phoneVariationCarousel');
+        const isPhoneViewport = window.matchMedia('(max-width: 767.98px)').matches;
         const carousel = new bootstrap.Carousel(carouselElement, {
             interval: false,
-            wrap: true
+            wrap: true,
+            touch: !isPhoneViewport
         });
+
+        // Keep phone swipe gestures from dragging all stacked cards together
+        carouselElement.addEventListener('touchstart', function (e) {
+            if (window.matchMedia('(max-width: 767.98px)').matches) {
+                e.stopPropagation();
+            }
+        }, { capture: true, passive: true });
+        carouselElement.addEventListener('touchmove', function (e) {
+            if (window.matchMedia('(max-width: 767.98px)').matches) {
+                e.stopPropagation();
+            }
+        }, { capture: true, passive: true });
+        window.addEventListener('resize', function () {
+            if (!carousel || !carousel._config) return;
+            carousel._config.touch = !window.matchMedia('(max-width: 767.98px)').matches;
+        }, { passive: true });
 
         const activeSlideNum = document.getElementById('activeSlideNum');
         const pillSlide0 = document.getElementById('pillSlide0');
