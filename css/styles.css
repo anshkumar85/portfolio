@@ -65,6 +65,8 @@ html {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -73,6 +75,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: clip;
+  max-width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -94,6 +97,9 @@ main {
   flex: 1 0 auto;
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img,
@@ -1390,7 +1396,7 @@ button {
    ========================================================================== */
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 22px;
 }
 
@@ -1605,7 +1611,7 @@ button {
 /* Interactive Prototype Highlight Cards (RedMagic HTML pages) */
 .prototypes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 18px;
   margin-bottom: 42px;
 }
@@ -3444,22 +3450,30 @@ button {
 @media (max-width: 520px) {
   .ak-bot-root {
     bottom: 16px;
-    right: 16px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+
+  .ak-bot-bubble {
+    width: min(296px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
   }
 
   .ak-bot-panel {
-    width: calc(100vw - 32px);
-    height: min(520px, calc(100vh - 104px));
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    height: min(500px, calc(100dvh - 104px));
   }
 
   .ak-bot-launcher {
-    width: 58px;
-    height: 58px;
+    width: 54px;
+    height: 54px;
   }
 
   .ak-bot-launcher svg {
-    width: 47px;
-    height: 47px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -3788,12 +3802,24 @@ body.ak-is-loading {
 @media (max-width: 520px) {
   .ak-music-pill {
     bottom: 16px;
-    left: 16px;
-    padding: 6px 11px 6px 6px;
-    gap: 8px;
+    left: 12px;
+    max-width: calc(100vw - 90px);
+    padding: 5px 10px 5px 5px;
+    gap: 7px;
+  }
+
+  .ak-music-toggle {
+    width: 32px;
+    height: 32px;
   }
 
   .ak-music-vol-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .ak-music-sub {
     display: none;
   }
 }
@@ -4317,4 +4343,313 @@ body.ak-is-loading {
 .portrait-frame.is-hovered .ht-hint {
   opacity: 0;
   transform: translateY(4px);
+}
+
+
+/* ==========================================================================
+   MOBILE ZERO-HORIZONTAL-SCROLL & FULL UNCROPPED IMAGE FIT
+   ========================================================================== */
+.section {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.site-header,
+.site-footer,
+.marquee-strip {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Keep magazine covers & editorial spreads fully visible (never cropped) */
+.project-card--magazine .project-thumb {
+  background: #0a0b0f;
+}
+
+.project-card--magazine .project-thumb img {
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+
+  .hero-title--stacked {
+    font-size: clamp(1.95rem, 9.8vw, 3.2rem);
+    max-width: 100%;
+  }
+
+  .hero-title--stacked .line {
+    padding-right: 0.12em;
+  }
+
+  /* Make every portfolio, prototype & featured image fit cleanly without cutting edges */
+  .project-thumb,
+  .prototype-card .project-thumb {
+    aspect-ratio: auto !important;
+    background: #0a0b0f;
+  }
+
+  .project-thumb img,
+  .prototype-card .project-thumb img,
+  .project-card:hover .project-thumb img,
+  .prototype-card:hover .project-thumb img,
+  [data-tide-card] .project-thumb img,
+  [data-tide-card]:hover .project-thumb img {
+    width: 100%;
+    height: auto !important;
+    max-height: 78vh;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+
+  /* Keep category card banner images neatly fitted & uncropped */
+  .category-card {
+    min-height: 300px;
+    padding: 20px;
+  }
+
+  .category-card-bg img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Contain magazine stacked-page layers strictly inside the phone width */
+  .project-card--magazine {
+    margin-top: 8px;
+  }
+
+  .mag-stack-layer--mid {
+    transform: translate(3px, -3px) rotate(0.5deg);
+  }
+
+  .mag-stack-layer--back {
+    transform: translate(6px, -6px) rotate(1deg);
+  }
+
+  .project-card--magazine:hover .mag-stack-layer--mid,
+  .project-card--magazine:hover .mag-stack-layer--back {
+    transform: translate(4px, -4px) rotate(0.6deg);
+  }
+
+  /* Ensure badge pills and titles wrap cleanly instead of pushing width */
+  .project-overlay {
+    padding: 14px;
+  }
+
+  .project-overlay-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-meta-bar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .project-meta-title {
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .badge-chip {
+    font-size: 0.62rem;
+    padding: 4px 9px;
+  }
+
+  /* Contain 3D cylinder strictly inside the phone viewport */
+  .scrolltide-section,
+  .scrolltide-cylinder-col,
+  .cylinder-viewport,
+  .cylinder-stage {
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .cylinder-card {
+    width: min(260px, 76vw);
+  }
+
+  /* Extra safe padding on nav bar for narrow phones */
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .nav-cta-desktop {
+    padding: 7px 13px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .ak-bot-bubble {
+    padding: 12px 13px 13px;
+  }
+
+  .ak-bot-bubble-text {
+    font-size: 0.82rem;
+  }
+
+  .ak-bot-chip {
+    font-size: 0.68rem;
+    padding: 5px 9px;
+  }
+}
+
+
+
+/* ==========================================================================
+   MOBILE ZERO-HORIZONTAL-SCROLL & FULL UNCROPPED IMAGE FIT
+   ========================================================================== */
+.section {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.site-header,
+.site-footer,
+.marquee-strip {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Keep magazine covers & editorial spreads fully visible (never cropped) */
+.project-card--magazine .project-thumb {
+  background: #0a0b0f;
+}
+
+.project-card--magazine .project-thumb img {
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+
+  .hero-title--stacked {
+    font-size: clamp(1.95rem, 9.8vw, 3.2rem);
+    max-width: 100%;
+  }
+
+  .hero-title--stacked .line {
+    padding-right: 0.12em;
+  }
+
+  /* Make every portfolio, prototype & featured image fit cleanly without cutting edges */
+  .project-thumb,
+  .prototype-card .project-thumb {
+    aspect-ratio: auto !important;
+    background: #0a0b0f;
+  }
+
+  .project-thumb img,
+  .prototype-card .project-thumb img,
+  .project-card:hover .project-thumb img,
+  .prototype-card:hover .project-thumb img,
+  [data-tide-card] .project-thumb img,
+  [data-tide-card]:hover .project-thumb img {
+    width: 100%;
+    height: auto !important;
+    max-height: 78vh;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+
+  /* Keep category card banner images neatly fitted & uncropped */
+  .category-card {
+    min-height: 300px;
+    padding: 20px;
+  }
+
+  .category-card-bg img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Contain magazine stacked-page layers strictly inside the phone width */
+  .project-card--magazine {
+    margin-top: 8px;
+  }
+
+  .mag-stack-layer--mid {
+    transform: translate(3px, -3px) rotate(0.5deg);
+  }
+
+  .mag-stack-layer--back {
+    transform: translate(6px, -6px) rotate(1deg);
+  }
+
+  .project-card--magazine:hover .mag-stack-layer--mid,
+  .project-card--magazine:hover .mag-stack-layer--back {
+    transform: translate(4px, -4px) rotate(0.6deg);
+  }
+
+  /* Ensure badge pills and titles wrap cleanly instead of pushing width */
+  .project-overlay {
+    padding: 14px;
+  }
+
+  .project-overlay-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-meta-bar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .project-meta-title {
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .badge-chip {
+    font-size: 0.62rem;
+    padding: 4px 9px;
+  }
+
+  /* Contain 3D cylinder strictly inside the phone viewport */
+  .scrolltide-section,
+  .scrolltide-cylinder-col,
+  .cylinder-viewport,
+  .cylinder-stage {
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .cylinder-card {
+    width: min(260px, 76vw);
+  }
+
+  /* Extra safe padding on nav bar for narrow phones */
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .nav-cta-desktop {
+    padding: 7px 13px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .ak-bot-bubble {
+    padding: 12px 13px 13px;
+  }
+
+  .ak-bot-bubble-text {
+    font-size: 0.82rem;
+  }
+
+  .ak-bot-chip {
+    font-size: 0.68rem;
+    padding: 5px 9px;
+  }
 }
